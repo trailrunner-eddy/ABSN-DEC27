@@ -110,6 +110,31 @@ window.PROGRAM = {
           lectureFolder: "../Sem 1/Patho/",
           lectureWebFolder: "nura340/lecture-guides/",
           lectureExam: "Exam 2",
+          /* Practice exams: full-length timed-style practice finals with end-of-exam study feedback.
+             Same fields as an exam entry; they show under "Practice exams & review" on the course page. */
+          practice: [
+            {
+              name: "Final · 3 Practice Exams", status: "ready", kind: "practice",
+              path: "nura340/final/practice-exams.html",
+              blurb: "Three non-overlapping 50-question practice finals weighted like the 340 Final blueprint (GI, endocrine, heme & neoplasia, neuro) in the instructor's formats. Rationales for every option after each answer, partial credit on select-all, and a results page with scores by section and topic that tells you what to study next.",
+              topics: ["GI", "Endocrine", "Heme & Neoplasia", "Neuro"],
+              stats: "150 questions · difficulty-rated · scores tracked Exam 1 → 3"
+            },
+            {
+              name: "Final · Group Exam", status: "ready", kind: "practice",
+              path: "nura340/final/group-exam.html",
+              blurb: "Practice Exam 4 for study groups of up to 6. One person shares their screen and enters everyone's answers; the answer and rationales appear once everyone locks in. Ends with a leaderboard and each person's own study feedback. No questions repeat Exams 1–3.",
+              topics: ["Up to 6 people", "Leaderboard", "Per-person feedback"],
+              stats: "50 new questions · group scoring"
+            },
+            {
+              name: "Final · Nightly Review", status: "ready", kind: "review",
+              path: "nura340/final/nightly-review.html",
+              blurb: "Every question from the 340 Final Exam Study Guide answered in 2–3 sentences of mechanism, unit by unit. Turn on Self-test to hide the answers, and check off what you know.",
+              topics: ["GI", "Endocrine", "Heme & Neoplasia", "Neuro"],
+              stats: "Searchable · self-test mode · lab ranges & term definitions"
+            }
+          ],
           /* Reading guides: read-through references built from assigned readings (not exam guides).
              Same fields as an exam entry; they show under "Reading guides" on the course page. */
           readings: [
@@ -175,6 +200,15 @@ window.PROGRAM = {
           lectureFolder: "../Sem 1/Pharm/",
           lectureWebFolder: "nura350/lecture-guides/",
           lectureExam: "Final Exam",
+          practice: [
+            {
+              name: "Final · 3 Practice Exams", status: "ready", kind: "practice",
+              path: "nura350/final/practice-exams.html",
+              blurb: "Three non-overlapping practice finals split like the N350 Final breakdown, with all 47 drugs in play on every exam. Rationales after each answer, a results page with scores by section and drug that tells you what to study next, plus full drug cards (study-guide wording highlighted) and a suffix chart.",
+              topics: ["Endocrine", "Heme/Cancer", "Neuro", "Prior mods", "Dosage calc"],
+              stats: "225 questions (3 × 75) · difficulty-rated · drug cards · suffix chart · scores tracked Exam 1 → 3"
+            }
+          ],
           lectureGuides: [
             { mod: "Exam 2 · Cardiac, Renal & GU", title: "Cardiovascular System, Part 1", file: "Exam 2/Lecture Guide/Pharm for the Cardiovascular System Pt 1 Lecture Guide.pdf", web: "exam2-cardiovascular-system-pt-1.pdf", topics: [] },
             { mod: "Exam 2 · Cardiac, Renal & GU", title: "Cardiovascular System, Part 2", file: "Exam 2/Lecture Guide/Pharm for the Cardiovascular System Pt 2 Lecture Guide.pdf", web: "exam2-cardiovascular-system-pt-2.pdf", topics: [] },

@@ -42,6 +42,17 @@ The engine doesn't shuffle multiple-choice options, so spread the correct answer
 
 Lecture guide PDFs we write (never instructor files) live in `<course>/lecture-guides/` and are listed under `lectureGuides` in `js/program.js` with a `web:` file name, which makes them downloadable from the course page.
 
+## Practice exams & review (per course)
+
+A course's `practice:` list in `js/program.js` (same fields as an exam, plus `kind: "practice"` or `"review"`) shows under "Practice exams & review" on the course page. Once an exam study guide is posted, each exam gets 3 non-overlapping practice exams built on it, each ending with scores by section and topic and what to study next. Section and topic labels stay hidden until a question is answered.
+
+- `nura340/final/practice-exams.html`: Patho Final, 3 × 50 questions on the 340 Final blueprint
+- `nura340/final/group-exam.html`: Patho Final Practice Exam 4 for study groups (up to 6 people, one shared screen, per-person scores and feedback)
+- `nura340/final/nightly-review.html`: every 340 Final study guide question answered, with a self-test mode
+- `nura350/final/practice-exams.html`: Pharm Final, 3 practice exams plus drug cards and a suffix chart
+
+Each is one self-contained page (its own questions, glossary, and lab ranges) with a small nav bar back to the hub and its course's other pages. Progress saves in the browser under its own key (`pathoFinalExams.v1`, `pathoFinalGroupExam4.v1`, `pf-done`, `pharmFinalExams.v1`).
+
 ## Name decoder (Pharm)
 
 `nura350/exam2/js/stems.js` lists drug-name stems (like `-olol` = beta blocker) with the exam drugs that match each one, plus `NO_STEM` for exam drugs whose names don't follow a stem. It powers the Study Guide's "Name decoder" page, the stem pill on each guide drug, and the Name Game's suffix mode. For a new pharm exam, copy the file and point `drugs` at that exam's drug ids.
