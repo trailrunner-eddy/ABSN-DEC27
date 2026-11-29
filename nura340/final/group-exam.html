@@ -1,0 +1,1663 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>.hubnav{max-width:900px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 14px system-ui,-apple-system,sans-serif}.hubnav a{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px solid transparent}.hubnav a:hover{opacity:1;border-bottom-color:currentColor}.hubnav a[aria-current]{opacity:1;border-bottom-color:currentColor}</style><nav class="hubnav" aria-label="Study hub"><a href="../../index.html#course/nura340">← Study hub</a><a href="index.html">Study lab</a><a href="practice-exams.html">Practice exams</a><a href="group-exam.html" aria-current="page">Group exam</a><a href="nightly-review.html">Nightly review</a></nav>
+<title>Patho Final Group Exam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single centered exam column (max 760px) like a testing console; home = exam cards + progress panel */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --sunk:#eaeef1; --ink:#16212c; --muted:#56636f; --line:#d9e0e5;
+  --accent:#0b6b74; --accent-soft:#dcefef; --on-accent:#ffffff;
+  --good:#1b7643; --good-soft:#e1f2e7; --bad:#b3261e; --bad-soft:#fbe5e3; --warn:#9a5800; --warn-soft:#fbefdc;
+  --gi:#a86400; --endo:#6648b0; --heme:#ae2439; --neuro:#1d5ca8;
+  --display:"Manrope",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141a; --surface:#16202a; --sunk:#1c2833; --ink:#e5ebf0; --muted:#9aa7b3; --line:#2b3743;
+  --accent:#55b6bf; --accent-soft:#163a3e; --on-accent:#06191b;
+  --good:#5dc98b; --good-soft:#15301f; --bad:#ff8f86; --bad-soft:#3a1a18; --warn:#f0b45c; --warn-soft:#3a2a12;
+  --gi:#e3a24c; --endo:#a98ff2; --heme:#f27b8e; --neuro:#70aaf2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#16202a; --sunk:#1c2833; --ink:#e5ebf0; --muted:#9aa7b3; --line:#2b3743;
+  --accent:#55b6bf; --accent-soft:#163a3e; --on-accent:#06191b;
+  --good:#5dc98b; --good-soft:#15301f; --bad:#ff8f86; --bad-soft:#3a1a18; --warn:#f0b45c; --warn-soft:#3a2a12;
+  --gi:#e3a24c; --endo:#a98ff2; --heme:#f27b8e; --neuro:#70aaf2; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+#app{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:800}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.sys-GI{color:var(--gi)} .sys-ENDO{color:var(--endo)} .sys-HEME{color:var(--heme)} .sys-NEURO{color:var(--neuro)}
+.d1{color:var(--good)} .d2{color:var(--accent)} .d3{color:var(--warn)} .d4{color:var(--bad)}
+.bars{display:inline-flex;gap:2px;align-items:flex-end}
+.bars i{display:block;width:4px;background:currentColor;border-radius:1px;opacity:.25}
+.bars i.on{opacity:1}
+
+/* home */
+.masthead{display:flex;flex-direction:column;gap:8px;padding-block:8px 6px}
+.masthead p{max-width:62ch;color:var(--muted)}
+.blueprint{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:2px;border-top:3px solid currentColor}
+.bp b{font-family:var(--display);font-size:1rem;color:var(--ink)}
+.bp span{font-size:.85rem;color:var(--muted)}
+.exams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.examcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.examcard .num{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--accent)}
+.examcard .status{font-size:.92rem;color:var(--muted);min-height:2.6em}
+.examcard .score{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--ink)}
+.examcard .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:14px}
+details.panel summary{cursor:pointer;font-family:var(--display);font-weight:700}
+details.panel[open] summary{margin-bottom:6px}
+.scoring-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.chartwrap{overflow-x:auto}
+.chart text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .lbl{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:currentColor}
+
+/* exam */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.progress{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtype{font-weight:700;font-size:.9rem;color:var(--muted)}
+.stem{font-size:1.06rem}
+.stem table,.rat table{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+.stem td,.stem th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.tablewrap{overflow-x:auto}
+.instr{font-size:.92rem;color:var(--muted);font-style:italic}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--surface);text-align:left;width:100%}
+.opt .line{display:flex;gap:12px;align-items:flex-start}
+.opt .mark{flex:none;width:22px;height:22px;border:2px solid var(--muted);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.opt.radio .mark{border-radius:50%}
+.opt.check .mark{border-radius:5px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .mark{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.opt:not(:disabled):hover{border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.missed{border-color:var(--good);border-style:dashed}
+.opt .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.opt.right .tag,.opt.missed .tag{color:var(--good)}
+.opt.wrong .tag{color:var(--bad)}
+.opt .rat{font-size:.94rem;color:var(--ink);padding-left:34px;border-top:1px dashed var(--line);padding-top:6px}
+.opt .rat.dim{color:var(--muted)}
+.cloze{font-size:1.06rem;line-height:2.3}
+.cloze select{font:inherit;font-size:.98rem;padding:4px 8px;border-radius:7px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);max-width:100%}
+.cloze select.right{border-color:var(--good);background:var(--good-soft)}
+.cloze select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.blankrats{display:flex;flex-direction:column;gap:12px}
+.blankrat{border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.blankrat ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.94rem}
+.blankrat li.ok{color:var(--good)}
+.blankrat li.ok span,.blankrat li span{color:var(--ink)}
+.feedback{border-radius:9px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.feedback.full{background:var(--good-soft)} .feedback.part{background:var(--warn-soft)} .feedback.zero{background:var(--bad-soft)}
+.feedback .pts{font-family:var(--display);font-weight:800}
+.takeaway{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.96rem}
+.navrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:10px}
+.navgrid button{height:34px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:.78rem}
+.navgrid button.full{background:var(--good-soft);border-color:var(--good)}
+.navgrid button.part{background:var(--warn-soft);border-color:var(--warn)}
+.navgrid button.zero{background:var(--bad-soft);border-color:var(--bad)}
+.navgrid button.cur{outline:2px solid var(--accent);outline-offset:1px}
+.navgrid button:disabled{opacity:.35;cursor:not-allowed}
+.lab{white-space:nowrap}
+.ref{font-family:var(--mono);font-size:.74em;color:var(--muted);background:var(--sunk);border-radius:4px;padding:1px 5px;margin-left:3px;white-space:nowrap}
+.term{text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 12px;font-size:.9rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
+#tip b{display:block;font-family:var(--display);margin-bottom:2px}
+
+/* results */
+.scorehero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{width:132px;height:132px}
+.ring text{font-family:var(--display);font-weight:800;fill:var(--ink)}
+.verdict{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.secbars{display:flex;flex-direction:column;gap:12px}
+.secbar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 64px;gap:10px;align-items:center}
+.secbar .track{height:12px;background:var(--sunk);border-radius:99px;overflow:hidden;position:relative}
+.secbar .track i{display:block;height:100%;background:currentColor;border-radius:99px}
+.secbar .track .goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.secbar .val{font-family:var(--mono);font-size:.85rem;text-align:right;color:var(--ink)}
+.delta{font-family:var(--mono);font-size:.78rem}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+table.topics{width:100%;border-collapse:collapse;font-size:.95rem}
+table.topics th{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.topics td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.topics td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.focus{display:flex;flex-direction:column;gap:12px}
+.focusitem{border:1px solid var(--line);border-left:4px solid currentColor;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.focusitem p,.focusitem li{color:var(--ink)}
+.focusitem ul{margin:0;padding-left:18px;font-size:.95rem}
+.confirm{background:var(--warn-soft);border-radius:9px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .exams{grid-template-columns:1fr}
+  .blueprint{grid-template-columns:repeat(2,1fr)}
+  .scorehero{grid-template-columns:1fr;justify-items:start}
+  .secbar{grid-template-columns:1fr 56px}
+  .secbar .name{grid-column:1/-1}
+  .qcard{padding:16px}
+  h1{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* group mode additions */
+:root{--p1:#1f6fd1;--p2:#c2410c;--p3:#15803d;--p4:#9333ea;--p5:#be185d;--p6:#0e7490}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--p1:#6aa8ff;--p2:#fb923c;--p3:#4ade80;--p4:#c084fc;--p5:#f472b6;--p6:#22d3ee}}
+:root[data-theme="dark"]{--p1:#6aa8ff;--p2:#fb923c;--p3:#4ade80;--p4:#c084fc;--p5:#f472b6;--p6:#22d3ee}
+#app{max-width:900px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pdot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;vertical-align:middle;margin-right:6px}
+.names{display:flex;flex-direction:column;gap:8px}
+.namerow{display:flex;align-items:center;gap:8px}
+.namerow input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-height:44px}
+.namerow input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.warnline{color:var(--bad);font-weight:600}
+.resume{border-left:4px solid var(--accent)}
+.board{display:flex;gap:6px;flex-wrap:wrap}
+.pchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.92rem}
+.pchip .pts{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.pchip .pct{font-family:var(--mono);font-size:.8rem;color:var(--ink);font-weight:500}
+.opt.static{cursor:default}
+.opt .mark.letter{border-radius:6px;border-width:1.5px;font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.opt.right .mark.letter{border-color:var(--good);background:var(--good);color:var(--surface)}
+.who{display:flex;gap:6px;flex-wrap:wrap;padding-left:34px}
+.who span{display:inline-flex;align-items:center;font-size:.8rem;border-radius:999px;padding:1px 9px 1px 6px;background:var(--sunk);color:var(--ink)}
+.who .pdot{width:8px;height:8px;margin-right:5px}
+.blankrat .who{padding-left:0;margin-top:4px}
+.blankslot{display:inline-block;border:1.5px dashed var(--accent);border-radius:7px;padding:0 10px;line-height:1.7;font-family:var(--mono);font-size:.8rem;color:var(--accent);background:var(--accent-soft)}
+.filled{font-weight:700;color:var(--good);background:var(--good-soft);border-radius:6px;padding:1px 6px}
+.cloze{line-height:2}
+ul.choices{list-style:none;padding-left:0}
+ul.choices li{padding:4px 0}
+ul.choices li.ok b{color:var(--good)}
+.crat{font-size:.92rem;color:var(--ink);margin-top:2px}
+ul.choices li:not(.ok) .crat{color:var(--muted)}
+.resp{margin-top:16px;border:2px solid var(--accent)}
+.prow{display:grid;grid-template-columns:minmax(100px,150px) 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pname{display:flex;align-items:center;min-width:0}
+.pname b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lbtn{min-width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font-family:var(--display);font-weight:800;font-size:1rem}
+.lbtn.sm{min-width:38px;height:40px;font-size:.95rem}
+.lbtn:hover{border-color:var(--accent)}
+.lbtn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bgroup{display:inline-flex;gap:4px;align-items:center;padding:3px 8px 3px 4px;border-radius:9px;background:var(--sunk);margin-right:4px}
+.blab{font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:0 4px}
+.pstate{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pstate.ok{color:var(--good)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.leader{display:flex;flex-direction:column;gap:8px}
+.lrow{display:grid;grid-template-columns:28px auto minmax(80px,170px) 1fr 56px 72px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px 12px;text-align:left}
+.lrow:hover{border-color:var(--accent)}
+.lrow .rank{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--muted)}
+.lrow .pdot{margin:0}
+.lrow .lname{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbar{height:12px;background:var(--sunk);border-radius:99px;overflow:hidden;position:relative}
+.lbar i{display:block;height:100%;border-radius:99px}
+.lbar .goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.lpct{font-family:var(--display);font-weight:800;text-align:right}
+.lpts{font-family:var(--mono);font-size:.8rem;text-align:right}
+table.grid th,table.grid td{text-align:center}
+table.grid th:first-child,table.grid td:first-child{text-align:left}
+.cell-good{color:var(--good)} .cell-warn{color:var(--warn)} .cell-bad{color:var(--bad)}
+tr.avg td{border-top:2px solid var(--line)}
+.tough{display:flex;flex-direction:column;gap:8px}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px 12px;text-align:left}
+.trow:hover{border-color:var(--accent)}
+.tnum{font-family:var(--mono);font-weight:500}
+.ttp{font-weight:600}
+.tp{font-family:var(--mono);font-size:.85rem}
+@media (max-width:640px){
+  .prow{grid-template-columns:1fr auto}
+  .prow .pbtns{grid-column:1/-1;grid-row:2}
+  .lrow{grid-template-columns:24px auto 1fr 52px}
+  .lrow .lbar,.lrow .lpts{display:none}
+}
+</style>
+<div id="app" aria-live="polite"></div>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+window.GUIDE = {
+ "GERD & esophagitis":{focus:"Tie each symptom to the failing LES barrier and acid on an unprotected esophageal lining. Know the complication ladder: esophagitis → stricture → Barrett's.",qs:["How does LES dysfunction contribute to GERD?","How does repeated acid exposure cause esophageal inflammation and injury?","What complications develop from chronic esophageal inflammation?"]},
+ "Gastritis & PUD":{focus:"Think balance: defenses (mucus, bicarbonate, blood flow, prostaglandins) versus acid. Gastritis and PUD differ by depth of injury.",qs:["How do H. pylori and NSAIDs contribute to gastritis and ulcers?","How do gastritis and PUD differ in the degree of tissue injury?","How can damage to the lining lead to bleeding or perforation?"]},
+ "GI bleeding":{focus:"Match blood appearance to location, then track volume: tachycardia first, hypotension later, Hgb lags behind, BUN rises with upper bleeds.",qs:["Common causes of upper versus lower GI bleeding?","How does location affect the appearance of blood?","Which clinical and lab findings show significant or worsening blood loss?"]},
+ "C. difficile":{focus:"Antibiotics wipe out normal flora, toxins inflame the colon, and watery diarrhea drains fluid, potassium, and bicarbonate. Watch for toxic megacolon.",qs:["How can antibiotics let C. difficile proliferate?","How do toxins cause inflammation and diarrhea?","How does severe diarrhea affect fluid and electrolytes?"]},
+ "Appendicitis":{focus:"Obstruction → pressure → bacterial overgrowth → ischemia → perforation. Periumbilical pain moving to the RLQ; sudden relief is a red flag.",qs:["How does obstruction of the appendix lead to inflammation and infection?","How can worsening inflammation lead to perforation or peritonitis?"]},
+ "Diverticular disease":{focus:"Diverticulosis = pouches (usually silent). Diverticulitis = inflamed pouches (LLQ pain, fever, high WBC). Diverticular bleeding = painless.",qs:["How do diverticulosis and diverticulitis differ?","How can worsening inflammation lead to perforation or peritonitis?"]},
+ "GI obstruction & ileus":{focus:"Mechanical (blockage, cramping waves, high-pitched sounds early) versus paralytic ileus (no blockage, quiet abdomen). Third spacing, vomiting, and strangulation drive the danger.",qs:["How do mechanical obstruction and impaired motility interfere with movement?","Why can obstruction cause dehydration and electrolyte imbalance?","How can prolonged obstruction compromise blood flow?"]},
+ "IBS vs. IBD":{focus:"IBS = gut-brain and motility problem with no tissue damage. Bleeding, weight loss, anemia, or fever point to IBD or another cause.",qs:["How does IBS differ from IBD in inflammation and structural damage?"]},
+ "Crohn's vs. UC":{focus:"Crohn's: mouth to anus, skip lesions, transmural (fistulas, strictures, B12 loss). UC: rectum up, continuous, mucosa only (bloody diarrhea, toxic megacolon).",qs:["How do Crohn's disease and UC differ in location and pattern?","How does intestinal inflammation explain diarrhea, pain, bleeding, and malabsorption?","What complications develop from chronic IBD?"]},
+ "Cholelithiasis":{focus:"Where the stone sits decides the picture: cystic duct = pain and cholecystitis without jaundice; common bile duct = jaundice, dark urine, pale stool, high ALP; ampulla = pancreatitis.",qs:["What factors contribute to gallstone formation?","How does impaired bile flow affect digestion and bilirubin elimination?","What complications develop if stones obstruct the biliary system?"]},
+ "Hepatitis":{focus:"A = fecal-oral, acute only. B = blood and body fluids, babies become chronic, vaccine. C = blood, often chronic, curable, no vaccine. Know HBsAg versus anti-HBs.",qs:["How do hepatitis A, B, and C differ in transmission and chronicity?","What lab findings indicate liver injury?","How can chronic hepatitis progress to cirrhosis?"]},
+ "Cirrhosis":{focus:"Sort every finding into lost liver function (albumin, clotting factors, bilirubin, ammonia) or portal hypertension (ascites, varices, splenomegaly, low platelets).",qs:["How does cirrhosis cause portal hypertension?","How do low albumin and portal hypertension cause ascites and edema?","Why does cirrhosis increase bleeding risk?","How does liver failure cause jaundice and hepatic encephalopathy?"]},
+ "Diabetes types & labs":{focus:"Glucose and A1C say whether it is diabetes; antibodies and C-peptide say which type. Know the cutoffs: fasting ≥126, A1C ≥6.5%, random or 2-hr OGTT ≥200.",qs:["How do the causes of T1DM and T2DM differ?","What is the significance of fasting glucose, A1C, C-peptide, and autoantibodies?","How does hyperglycemia explain polyuria, polydipsia, and dehydration?"]},
+ "DKA vs. HHS":{focus:"DKA is an acid problem (no insulin → ketones → Kussmaul breathing). HHS is a water problem (some insulin blocks ketones; extreme glucose and osmolality → neuro changes).",qs:["How do DKA and HHS differ in mechanism and lab findings?"]},
+ "Diabetes complications":{focus:"Chronic hyperglycemia damages small vessels (kidney, retina, nerves) and large vessels (heart, brain, limbs).",qs:["How does prolonged hyperglycemia damage blood vessels, kidneys, and nerves?"]},
+ "Pancreatitis":{focus:"Premature enzyme activation → autodigestion → capillary leak and third spacing. Lipase confirms but does not grade severity; perfusion does. Chronic = steatorrhea + diabetes.",qs:["What are common causes of acute pancreatitis?","Why can pancreatitis cause fluid shifts and systemic complications?","How does chronic pancreatitis affect digestion and blood glucose?"]},
+ "Hypothyroidism":{focus:"Everything slows. Primary disease: high TSH, low free T4 (healthy pituitary pushing). Hashimoto's antibodies destroy the gland. Worst case: myxedema coma.",qs:["How does the HPT axis regulate thyroid hormone?","What TSH and free T4 pattern is expected in primary hypothyroidism?","What complications develop from severe thyroid hormone deficiency?"]},
+ "Hyperthyroidism":{focus:"Everything speeds up. Primary disease: low TSH, high free T4. Graves' antibodies stimulate the TSH receptor. Watch for AFib and thyroid storm.",qs:["How do Graves' disease and Hashimoto's thyroiditis differ?","How do hormone levels explain heart rate, temperature, weight, and bowel changes?","What complications develop from severe thyroid hormone excess?"]},
+ "Hypopituitarism":{focus:"Low target hormone with a low or 'inappropriately normal' pituitary hormone = the pituitary is the problem. Several hormones down at once is a clue. Cortisol loss is the priority.",qs:["How does decreased pituitary hormone production affect other glands?","How does pituitary dysfunction differ from target-gland dysfunction?","How can hormone levels and feedback identify pituitary dysfunction?"]},
+ "Cushing's":{focus:"Cortisol excess: hyperglycemia, central fat, proximal weakness, thin skin and striae, bone loss, infection risk, hypertension. Disease = pituitary ACTH adenoma; syndrome = any cause.",qs:["How does excess ACTH lead to increased cortisol?","How does excess cortisol affect glucose, fat, and protein?","How does Cushing's disease differ from Cushing's syndrome?"]},
+ "Addison's":{focus:"Whole cortex lost: low cortisol (hypoglycemia, fatigue) and low aldosterone (low Na+, high K+, hypotension), with high ACTH (bronze skin). Adrenal crisis = shock under stress.",qs:["How does primary adrenal insufficiency affect cortisol and aldosterone?","What lab findings are expected in primary adrenal insufficiency?","What happens physiologically during an adrenal crisis?"]},
+ "Hematopoiesis & CBC":{focus:"Stem cells make all three lines; EPO (kidney) drives RBCs, TPO (liver) drives platelets. All three lines low means the marrow itself is the problem.",qs:["How does erythropoietin regulate RBC production?","What do Hgb, Hct, WBC, and platelet count tell you?","How do changes in production or function show up on the CBC?"]},
+ "Anemias":{focus:"Use MCV first: small cells = iron (hemoglobin can't be built), large cells = B12/folate (DNA can't be built). Neuro signs = B12. Ferritin separates iron deficiency from chronic disease.",qs:["How does anemia affect oxygen transport?","How do iron-deficiency and B12-deficiency anemia differ in mechanism?","Why can B12 deficiency cause neurologic manifestations?"]},
+ "Sickle cell disease":{focus:"HbS polymerizes when deoxygenated → rigid cells → hemolysis plus vaso-occlusion. Triggers lower O2 or concentrate blood. Fever is an emergency; acute chest syndrome is the top killer.",qs:["How does an inherited hemoglobin abnormality cause sickling?","What factors trigger or worsen sickling?","What complications develop from impaired blood flow and oxygen delivery?"]},
+ "Leukemias":{focus:"Useless cells crowd the marrow → anemia, infection, bleeding. A high WBC does not mean good immunity. Acute = blasts, fast; chronic = maturing cells, slow.",qs:["How does leukemia interfere with normal marrow function?","Why does leukemia cause anemia, infection risk, and bleeding?","How do acute and chronic leukemias differ?"]},
+ "Lymphomas":{focus:"Lymphoma starts in lymph nodes and forms masses; leukemia starts in the marrow. Hodgkin = Reed-Sternberg cells, orderly spread. B symptoms: fever, night sweats, weight loss.",qs:["How does lymphoma differ from leukemia?","What findings suggest a hematologic malignancy?"]},
+ "Myelodysplastic neoplasms":{focus:"Ineffective hematopoiesis: a full marrow but low blood counts because cells die before release. Can progress to AML.",qs:["Why can MDS lower RBCs, WBCs, or platelets?","How can MDS progress to leukemia?"]},
+ "Thrombocytopenia":{focus:"Four mechanisms: less production, more destruction (ITP, HIT), sequestration (big spleen), dilution. PT and aPTT stay normal. HIT = low platelets with clots.",qs:["What can cause abnormally low platelet counts?","How does thrombocytopenia increase bleeding risk?"]},
+ "Thrombocytosis":{focus:"Primary (essential thrombocythemia, marrow-driven, high clot risk) versus reactive (infection, inflammation, iron deficiency, splenectomy). Extremely high counts can cause bleeding via low vWF activity.",qs:["What causes high platelet counts?","How can thrombocytosis cause clotting or, sometimes, bleeding?"]},
+ "Platelet dysfunction":{focus:"Normal count, normal PT/aPTT, but bleeding: think aspirin (COX-1, lasts the platelet's life), uremia, liver disease. History is the key.",qs:["How can acquired platelet dysfunction interfere with clotting when counts are normal?","What findings indicate a platelet disorder?"]},
+ "Neoplasia & cancer":{focus:"Oncogenes = stuck gas pedal, lost tumor suppressors = failed brakes. Benign compresses; malignant invades and metastasizes. Grade = how cells look; stage = how far it spread.",qs:["How do benign and malignant neoplasms differ?","What are invasion and metastasis?","Why does cancer cause fatigue, weight loss, and anemia?"]},
+ "Cancer complications":{focus:"Neutropenia hides infection (fever may be the only sign). Tumor lysis: high K+, phosphate, uric acid and low Ca2+ → dysrhythmias and AKI.",qs:["Why is infection especially concerning with neutropenia?","How can rapid destruction of cancer cells disrupt electrolytes and kidney function?"]},
+ "ICP & cerebral perfusion":{focus:"Monro-Kellie: one volume up, another must go down or ICP rises. CPP = MAP − ICP (keep ≥60). Earliest sign is a change in LOC; Cushing's triad is late.",qs:["How can increased ICP reduce cerebral perfusion?","What changes indicate worsening brain injury?"]},
+ "Parkinson's":{focus:"Dopamine loss leaves acetylcholine unopposed: resting tremor, rigidity, bradykinesia, postural instability. Death usually comes from aspiration or falls.",qs:["How does decreased dopamine explain tremor, rigidity, and slowed movement?","Why does Parkinson's affect balance and coordination?"]},
+ "Multiple sclerosis":{focus:"T cells attack CNS myelin → slowed, failed conduction. Signs depend on plaque location; heat worsens them. MRI plaques and CSF oligoclonal bands support it.",qs:["How does demyelination interfere with impulse transmission?","Why do manifestations vary with lesion location?","How do inflammation and demyelination cause relapses?"]},
+ "ALS":{focus:"Upper and lower motor neurons die; sensation and cognition stay intact. Respiratory failure (respiratory acidosis) is the usual cause of death.",qs:["How do motor neuron changes explain weakness and atrophy?","How does ALS differ from sensory disorders?","Why can motor neuron loss affect swallowing and breathing?"]},
+ "Meningitis & encephalitis":{focus:"Meningitis = meninges (stiff neck, Kernig, Brudzinski); encephalitis = brain tissue (confusion, behavior change, seizures). Bacterial CSF: cloudy, neutrophils, low glucose, high protein.",qs:["How do meningitis and encephalitis differ in the structures affected?","How does inflammation explain fever, headache, stiff neck, and altered mental status?","What diagnostic findings support CNS infection?"]},
+ "TIA & ischemic stroke":{focus:"Same mechanism; a TIA resolves before infarction and warns of stroke. Thrombotic = local plaque; embolic = clot from the heart (AFib). Deficits match the territory. CT first.",qs:["How do thrombosis and embolism cause ischemic stroke?","How does a TIA differ from an ischemic stroke?","Why do manifestations vary by area affected?"]},
+ "Hemorrhagic stroke & aneurysm":{focus:"Intracerebral = hypertension, bleed into tissue. Subarachnoid = ruptured berry aneurysm, 'worst headache of my life,' stiff neck, vasospasm later.",qs:["How does vessel rupture cause hemorrhagic stroke?","What factors drive aneurysm formation and rupture?","What manifestations indicate intracranial bleeding?"]},
+ "TBI":{focus:"Primary injury happens at impact; secondary injury (edema, hypoxia, hypotension, high ICP) comes later and is preventable. Falling GCS is the key trend.",qs:["How do primary and secondary brain injuries differ?","How do edema and bleeding raise ICP?","What neuro changes indicate worsening injury?"]},
+ "Spinal cord injury":{focus:"Loss is below the level. Neurogenic shock (early, T6 and above) = low BP, low HR, warm dry skin. Autonomic dysreflexia (later) = very high BP from a trigger below the injury.",qs:["How does the level of injury affect function?","How do complete and incomplete injuries differ?","How does sympathetic disruption cause neurogenic shock?","What causes autonomic dysreflexia?"]},
+ "Seizures":{focus:"Excess synchronized firing. Focal = one area (may keep awareness); generalized = both hemispheres. Low Na+, glucose, Ca2+ and alkalosis lower the threshold. Status epilepticus ≥5 min.",qs:["How do focal and generalized seizures differ?","How can electrolyte or metabolic problems contribute to seizures?","Why can prolonged seizures cause serious complications?"]},
+ "Autonomic dysfunction":{focus:"Diabetic autonomic neuropathy loses vagal fibers first: resting tachycardia, fixed HR, orthostatic hypotension, gastroparesis, neurogenic bladder, silent MI.",qs:["How can autonomic dysfunction affect HR, BP, and GI function?","What causes orthostatic hypotension?","How does impaired autonomic regulation interfere with homeostasis?"]}
+};
+window.GLOSS = {
+ "LES":"Lower esophageal sphincter: the muscle ring between the esophagus and stomach that keeps stomach contents from flowing back up.",
+ "GERD":"Gastroesophageal reflux disease: reflux that causes troublesome, recurrent symptoms or injury.",
+ "Barrett's esophagus":"Long-term reflux changes the lining of the lower esophagus to a different cell type, raising the risk of adenocarcinoma.",
+ "stricture":"Narrowing of a passage (such as the esophagus or bowel) from scar tissue.",
+ "dysphagia":"Difficulty swallowing.",
+ "odynophagia":"Painful swallowing.",
+ "regurgitation":"Stomach contents rising into the throat or mouth without vomiting.",
+ "eosinophilic esophagitis":"Allergic-type immune inflammation of the esophagus with eosinophils in the tissue.",
+ "H. pylori":"Helicobacter pylori: a bacterium that lives in the stomach's mucus layer, makes urease, and causes chronic gastritis and ulcers.",
+ "urease":"An enzyme that breaks urea into ammonia, letting H. pylori neutralize the acid around it.",
+ "NSAIDs":"Nonsteroidal anti-inflammatory drugs (ibuprofen, naproxen, aspirin). They block prostaglandins, weakening the stomach's defenses.",
+ "NSAID":"Nonsteroidal anti-inflammatory drug. Blocks prostaglandins, weakening the stomach's defenses.",
+ "prostaglandins":"Local chemical messengers that, in the stomach, maintain mucus, bicarbonate, and blood flow.",
+ "PUD":"Peptic ulcer disease: a break in the stomach or duodenal lining that goes deeper than the mucosa.",
+ "peritonitis":"Inflammation of the peritoneum (lining of the abdominal cavity), usually from a perforation or infection.",
+ "perforation":"A hole through the full thickness of an organ wall.",
+ "hematemesis":"Vomiting blood.",
+ "coffee-ground emesis":"Vomit containing blood that has been darkened by stomach acid.",
+ "melena":"Black, tarry stool from digested blood, usually an upper GI source.",
+ "hematochezia":"Bright red or maroon blood from the rectum, usually a lower GI source.",
+ "Mallory-Weiss tear":"A tear in the lining where the esophagus meets the stomach, caused by forceful vomiting or retching.",
+ "varices":"Enlarged, fragile veins (often in the esophagus) caused by portal hypertension. They can rupture and bleed heavily.",
+ "BUN":"Blood urea nitrogen: a waste product of protein breakdown cleared by the kidneys. Rises with dehydration, kidney injury, and digested blood in the gut.",
+ "hypovolemic shock":"Shock from too little circulating volume (bleeding or fluid loss), so organs are underperfused.",
+ "C. difficile":"Clostridioides difficile: a spore-forming bacterium that overgrows after antibiotics and releases toxins that inflame the colon.",
+ "pseudomembranes":"Yellow-white inflammatory plaques on the colon lining seen in severe C. difficile infection.",
+ "toxic megacolon":"Severe dilation of the colon that stops working and can perforate; a complication of C. difficile and UC.",
+ "McBurney's point":"A spot in the right lower quadrant (one third of the way from the hip bone to the navel) where appendicitis pain localizes.",
+ "RLQ":"Right lower quadrant of the abdomen.",
+ "LLQ":"Left lower quadrant of the abdomen.",
+ "RUQ":"Right upper quadrant of the abdomen.",
+ "LUQ":"Left upper quadrant of the abdomen.",
+ "periumbilical":"Around the navel.",
+ "diverticula":"Small pouches that bulge out through weak spots in the colon wall.",
+ "diverticulosis":"Having diverticula, usually without symptoms.",
+ "diverticulitis":"Inflammation or infection of diverticula.",
+ "fistula":"An abnormal tunnel between two structures (for example, bowel to bladder or skin).",
+ "abscess":"A walled-off pocket of pus.",
+ "adhesions":"Bands of scar tissue, often after surgery, that can kink or trap bowel.",
+ "paralytic ileus":"Loss of intestinal movement without any physical blockage.",
+ "ileus":"Slowed or stopped intestinal movement without a physical blockage.",
+ "strangulated":"Describes a trapped segment of bowel whose blood supply is cut off.",
+ "third spacing":"Fluid shifting out of the blood vessels into tissues or body cavities, where it can't support circulation.",
+ "metabolic alkalosis":"High blood pH from bicarbonate gain or acid loss (such as vomiting stomach acid).",
+ "metabolic acidosis":"Low blood pH from acid gain or bicarbonate loss (such as ketones or diarrhea).",
+ "respiratory acidosis":"Low blood pH from retained CO2 because breathing is inadequate.",
+ "IBS":"Irritable bowel syndrome: a gut-brain and motility disorder with no visible tissue damage.",
+ "IBD":"Inflammatory bowel disease: immune-mediated inflammation that damages the bowel (Crohn's disease and ulcerative colitis).",
+ "UC":"Ulcerative colitis: IBD limited to the colon and rectum, continuous from the rectum upward, mucosa only.",
+ "skip lesions":"Patches of inflamed bowel separated by normal tissue, typical of Crohn's disease.",
+ "transmural":"Through the full thickness of an organ wall.",
+ "tenesmus":"A constant, painful urge to pass stool even when the rectum is empty.",
+ "malabsorption":"Poor absorption of nutrients from the intestine.",
+ "terminal ileum":"The last part of the small intestine, where B12 and bile salts are absorbed.",
+ "cholelithiasis":"Gallstones in the gallbladder.",
+ "cholecystitis":"Inflammation of the gallbladder, usually from a stone blocking the cystic duct.",
+ "choledocholithiasis":"A gallstone in the common bile duct.",
+ "cholangitis":"Infection of the bile ducts, often behind a blocking stone.",
+ "cystic duct":"The duct that drains the gallbladder into the common bile duct.",
+ "common bile duct":"The duct that carries bile from the liver and gallbladder to the duodenum.",
+ "CBD":"Common bile duct: carries bile from the liver and gallbladder to the duodenum.",
+ "steatorrhea":"Bulky, greasy, foul-smelling stools from poorly digested fat.",
+ "jaundice":"Yellow skin and sclera from bilirubin buildup.",
+ "bilirubin":"A yellow pigment from broken-down hemoglobin. The liver conjugates it and excretes it in bile.",
+ "conjugated bilirubin":"Water-soluble bilirubin processed by the liver; it can spill into urine and darken it.",
+ "unconjugated bilirubin":"Bilirubin not yet processed by the liver; rises with hemolysis.",
+ "stercobilin":"The pigment that gives stool its brown color, made from bilirubin in the gut.",
+ "ALP":"Alkaline phosphatase: an enzyme that rises with bile duct obstruction (and bone disease).",
+ "GGT":"Gamma-glutamyl transferase: a liver enzyme that rises with bile duct obstruction and alcohol use.",
+ "AST":"Aspartate aminotransferase: an enzyme released from injured liver (and muscle) cells.",
+ "ALT":"Alanine aminotransferase: an enzyme released mainly from injured liver cells.",
+ "INR":"International normalized ratio: a standardized PT. A high INR means blood takes longer to clot.",
+ "PT":"Prothrombin time: tests the extrinsic and common clotting pathways (factors II, V, VII, X).",
+ "aPTT":"Activated partial thromboplastin time: tests the intrinsic and common clotting pathways.",
+ "HBsAg":"Hepatitis B surface antigen: shows current hepatitis B infection.",
+ "anti-HBs":"Antibody to hepatitis B surface antigen: shows immunity from vaccination or a cleared infection.",
+ "HCV RNA":"Hepatitis C viral genetic material in the blood: confirms current infection.",
+ "cirrhosis":"Permanent replacement of healthy liver tissue with scar tissue and nodules after long-term injury.",
+ "fibrosis":"Buildup of scar tissue.",
+ "portal hypertension":"High pressure in the portal vein system because scarred liver resists blood flow.",
+ "ascites":"Fluid collecting in the abdominal cavity.",
+ "splenomegaly":"Enlarged spleen.",
+ "hepatic encephalopathy":"Confusion, behavior change, and drowsiness up to coma from ammonia the failing liver can't clear.",
+ "asterixis":"A flapping tremor of the outstretched hands, seen in hepatic encephalopathy.",
+ "albumin":"The main protein made by the liver; it holds fluid inside blood vessels (oncotic pressure).",
+ "oncotic pressure":"The pull of proteins (mainly albumin) that keeps fluid inside blood vessels.",
+ "hydrostatic pressure":"The pushing force of fluid against vessel walls.",
+ "ammonia":"A toxic waste product of protein breakdown that the liver converts to urea.",
+ "T1DM":"Type 1 diabetes mellitus: autoimmune destruction of beta cells, so no insulin is made.",
+ "T2DM":"Type 2 diabetes mellitus: insulin resistance with gradual beta-cell decline.",
+ "A1C":"Hemoglobin A1C: the percentage of hemoglobin with glucose attached; reflects average glucose over about 3 months.",
+ "C-peptide":"A fragment released with the body's own insulin. Injected insulin has none, so it measures the body's own production.",
+ "OGTT":"Oral glucose tolerance test: glucose measured 2 hours after drinking 75 g of glucose.",
+ "beta cells":"Pancreatic islet cells that make insulin.",
+ "alpha cells":"Pancreatic islet cells that make glucagon, which raises blood glucose.",
+ "osmotic diuresis":"Glucose spilling into the urine pulls water with it, causing large urine output.",
+ "polyuria":"Passing large amounts of urine.",
+ "polydipsia":"Excessive thirst.",
+ "polyphagia":"Excessive hunger.",
+ "DKA":"Diabetic ketoacidosis: severe insulin lack → fat breakdown → ketones → metabolic acidosis.",
+ "HHS":"Hyperosmolar hyperglycemic state: extreme glucose and dehydration with little or no ketosis.",
+ "ketones":"Acids made by the liver when fat is burned for fuel without insulin.",
+ "Kussmaul respirations":"Deep, rapid breathing that blows off CO2 to compensate for metabolic acidosis.",
+ "anion gap":"A calculated value; a high gap means unmeasured acids (like ketones or lactate) are present.",
+ "serum osmolality":"Concentration of particles in the blood; very high in HHS.",
+ "nephropathy":"Kidney damage.",
+ "retinopathy":"Damage to the retina's blood vessels.",
+ "neuropathy":"Nerve damage.",
+ "lipase":"A pancreatic enzyme; a high level supports acute pancreatitis but does not show severity.",
+ "amylase":"A digestive enzyme from the pancreas and salivary glands; less specific than lipase.",
+ "autodigestion":"Pancreatic enzymes activated too early digest the pancreas itself.",
+ "TSH":"Thyroid-stimulating hormone: made by the anterior pituitary; tells the thyroid to make T3 and T4.",
+ "TRH":"Thyrotropin-releasing hormone: made by the hypothalamus; tells the pituitary to release TSH.",
+ "free T4":"Thyroxine not bound to protein, the best measure of thyroid output.",
+ "T3":"Triiodothyronine: the most active thyroid hormone, made mostly by converting T4 in tissues.",
+ "T4":"Thyroxine: the main hormone the thyroid releases.",
+ "Hashimoto's thyroiditis":"Autoimmune destruction of the thyroid, the most common cause of hypothyroidism.",
+ "Graves' disease":"Autoimmune disease where antibodies stimulate the TSH receptor, causing hyperthyroidism.",
+ "myxedema coma":"Life-threatening severe hypothyroidism with hypothermia, hypoventilation, and altered consciousness.",
+ "myxedema":"Puffy, nonpitting swelling of the skin and tissues in severe hypothyroidism.",
+ "thyroid storm":"Life-threatening thyroid hormone excess with high fever, marked tachycardia, and mental status changes.",
+ "exophthalmos":"Bulging eyes, from inflammation behind the eyes in Graves' disease.",
+ "goiter":"An enlarged thyroid gland.",
+ "AFib":"Atrial fibrillation: the atria quiver instead of contracting, so blood pools and can clot.",
+ "ACTH":"Adrenocorticotropic hormone: made by the anterior pituitary; tells the adrenal cortex to make cortisol.",
+ "ADH":"Antidiuretic hormone: tells the kidneys to hold on to water.",
+ "diabetes insipidus":"Loss of ADH effect, causing large amounts of dilute urine and thirst.",
+ "hypopituitarism":"The pituitary releases too little of one or more hormones.",
+ "pituitary adenoma":"A usually benign tumor of the pituitary that can make excess hormone or compress nearby tissue.",
+ "bitemporal hemianopia":"Loss of the outer (peripheral) visual field in both eyes, from pressure on the optic chiasm.",
+ "optic chiasm":"Where the optic nerves cross, just above the pituitary.",
+ "cortisol":"An adrenal steroid hormone that raises glucose, supports blood pressure, and dampens inflammation during stress.",
+ "aldosterone":"An adrenal hormone that makes the kidneys keep sodium and water and excrete potassium.",
+ "RAAS":"Renin-angiotensin-aldosterone system: the hormone chain that raises blood pressure and triggers aldosterone release.",
+ "Cushing's disease":"Cushing syndrome caused specifically by an ACTH-secreting pituitary adenoma.",
+ "Cushing syndrome":"The effects of long-term cortisol excess from any cause.",
+ "striae":"Stretch marks; wide purple striae are typical of cortisol excess.",
+ "buffalo hump":"A fat pad on the upper back from cortisol excess.",
+ "moon face":"A round, full face from cortisol excess.",
+ "Addison's disease":"Primary adrenal insufficiency: the adrenal cortex is destroyed, so cortisol and aldosterone fall.",
+ "adrenal crisis":"Life-threatening shock when cortisol can't meet a sudden stress, often with low sodium, high potassium, and low glucose.",
+ "hyperpigmentation":"Darkened skin; in Addison's it comes from high ACTH acting on pigment cells.",
+ "hyponatremia":"Low blood sodium.",
+ "hypernatremia":"High blood sodium.",
+ "hyperkalemia":"High blood potassium; can cause dangerous heart rhythms.",
+ "hypokalemia":"Low blood potassium; causes weakness, ileus, and dysrhythmias.",
+ "hypocalcemia":"Low blood calcium; causes tingling, muscle spasms, tetany, and seizures.",
+ "hypoglycemia":"Low blood glucose.",
+ "hyperglycemia":"High blood glucose.",
+ "orthostatic hypotension":"A drop in blood pressure on standing (systolic down 20 or more, or diastolic down 10 or more, within 3 minutes).",
+ "EPO":"Erythropoietin: a kidney hormone that tells the bone marrow to make red blood cells.",
+ "erythropoietin":"A kidney hormone that tells the bone marrow to make red blood cells.",
+ "TPO":"Thrombopoietin: a hormone made mainly by the liver that drives platelet production.",
+ "thrombopoietin":"A hormone made mainly by the liver that drives platelet production.",
+ "hematopoiesis":"Production of blood cells in the bone marrow.",
+ "megakaryocytes":"Large bone marrow cells that break apart into platelets.",
+ "Hgb":"Hemoglobin: the oxygen-carrying protein in red blood cells.",
+ "Hct":"Hematocrit: the percentage of blood volume made up of red blood cells.",
+ "MCV":"Mean corpuscular volume: the average size of red blood cells.",
+ "WBC":"White blood cell (count).",
+ "RBC":"Red blood cell.",
+ "ANC":"Absolute neutrophil count: how many infection-fighting neutrophils are actually circulating.",
+ "reticulocytes":"Young red blood cells; a high count means the marrow is responding.",
+ "reticulocyte":"A young red blood cell; a high count means the marrow is responding.",
+ "ferritin":"The storage form of iron; low in iron deficiency, normal or high in chronic inflammation.",
+ "TIBC":"Total iron-binding capacity: rises in iron deficiency as the body makes more transferrin.",
+ "microcytic":"Small red blood cells (low MCV).",
+ "macrocytic":"Large red blood cells (high MCV).",
+ "hypochromic":"Pale red blood cells with less hemoglobin.",
+ "intrinsic factor":"A protein from stomach parietal cells needed to absorb vitamin B12.",
+ "pernicious anemia":"Autoimmune loss of intrinsic factor, so B12 can't be absorbed.",
+ "pancytopenia":"Low red cells, white cells, and platelets at the same time.",
+ "hemolysis":"Destruction of red blood cells.",
+ "pica":"Craving non-food items such as ice or clay, seen in iron deficiency.",
+ "koilonychia":"Spoon-shaped nails, seen in long-standing iron deficiency.",
+ "paresthesias":"Numbness, tingling, or pins-and-needles feelings.",
+ "HbS":"Hemoglobin S: the abnormal hemoglobin in sickle cell disease that polymerizes when deoxygenated.",
+ "vaso-occlusion":"Blockage of small blood vessels, as by sickled red cells.",
+ "acute chest syndrome":"A sickle cell complication: vaso-occlusion in the lungs with a new infiltrate, fever, chest pain, and hypoxia.",
+ "splenic sequestration":"Sudden pooling of blood in the spleen in sickle cell disease, causing a sharp Hgb drop and shock.",
+ "aplastic crisis":"Temporary shutdown of red cell production (often from parvovirus), with low reticulocytes.",
+ "functional asplenia":"The spleen is present but no longer works, raising the risk of serious infection.",
+ "dactylitis":"Painful swelling of the hands and feet; often the first sign of sickle cell disease in infants.",
+ "priapism":"A prolonged, painful erection; an emergency in sickle cell disease.",
+ "avascular necrosis":"Bone death from lost blood supply.",
+ "leukemia":"Cancer of blood-forming cells in the bone marrow.",
+ "blasts":"Immature white blood cells; many in the blood suggests acute leukemia.",
+ "ALL":"Acute lymphoblastic leukemia: the most common childhood cancer.",
+ "AML":"Acute myeloid leukemia: fast-growing leukemia of myeloid cells, mostly in older adults.",
+ "CLL":"Chronic lymphocytic leukemia: slow leukemia of mature-looking but faulty B cells in older adults.",
+ "CML":"Chronic myeloid leukemia: slow myeloid leukemia linked to the Philadelphia chromosome.",
+ "Philadelphia chromosome":"A swap between chromosomes 9 and 22 (BCR-ABL) that drives CML.",
+ "smudge cells":"Fragile lymphocytes that smear on a slide, typical of CLL.",
+ "Auer rods":"Needle-like structures inside blasts, typical of AML.",
+ "leukostasis":"Huge numbers of leukemia cells clogging small vessels in the lungs and brain.",
+ "neutropenia":"A low neutrophil count, raising the risk of serious infection.",
+ "febrile neutropenia":"Fever with a low neutrophil count; a medical emergency.",
+ "lymphoma":"Cancer of lymphocytes that starts in lymph nodes or lymphatic tissue.",
+ "Reed-Sternberg cells":"Large abnormal 'owl's eye' cells that define Hodgkin lymphoma.",
+ "B symptoms":"Unexplained fever, drenching night sweats, and unintended weight loss in lymphoma.",
+ "lymphadenopathy":"Enlarged lymph nodes.",
+ "MDS":"Myelodysplastic neoplasms: abnormal marrow stem cells cause ineffective blood cell production.",
+ "ineffective hematopoiesis":"The marrow makes cells but they develop abnormally and die before entering the blood.",
+ "thrombocytopenia":"A platelet count below 150,000/mm³.",
+ "thrombocytosis":"A platelet count above 400,000/mm³.",
+ "essential thrombocythemia":"A marrow disorder (myeloproliferative neoplasm) that makes too many platelets.",
+ "ITP":"Immune thrombocytopenia: antibodies coat platelets and the spleen removes them.",
+ "HIT":"Heparin-induced thrombocytopenia: antibodies against heparin-platelet complexes activate platelets, lowering the count and causing clots.",
+ "DIC":"Disseminated intravascular coagulation: widespread clotting that uses up platelets and factors, causing both clots and bleeding.",
+ "petechiae":"Pinpoint red or purple spots from tiny bleeds under the skin.",
+ "purpura":"Larger purple patches from bleeding under the skin.",
+ "epistaxis":"Nosebleed.",
+ "hemostasis":"The process that stops bleeding: vessel spasm, platelet plug, then a fibrin clot.",
+ "vWF":"Von Willebrand factor: a protein that bridges platelets to an injured vessel wall.",
+ "von Willebrand factor":"A protein that bridges platelets to an injured vessel wall.",
+ "COX-1":"Cyclooxygenase-1: the enzyme platelets use to make thromboxane A2; aspirin blocks it permanently.",
+ "thromboxane A2":"A platelet chemical that triggers aggregation and vessel constriction.",
+ "uremia":"Buildup of waste products in the blood from kidney failure; it impairs platelet function.",
+ "neoplasm":"An abnormal growth of cells (tumor), benign or malignant.",
+ "neoplasia":"Abnormal, uncontrolled cell growth.",
+ "proto-oncogenes":"Normal genes that promote cell growth; mutated into oncogenes, they push growth nonstop.",
+ "oncogenes":"Mutated growth genes stuck in the 'on' position.",
+ "tumor suppressor genes":"Genes that brake cell division and trigger repair or apoptosis (for example, p53).",
+ "apoptosis":"Programmed cell death.",
+ "angiogenesis":"Growth of new blood vessels, which tumors trigger to feed themselves.",
+ "metastasis":"Spread of cancer to a distant site through blood or lymph.",
+ "carcinoma":"A malignant tumor of epithelial tissue.",
+ "sarcoma":"A malignant tumor of connective tissue.",
+ "differentiated":"How closely cells resemble their normal tissue; poorly differentiated cells look primitive and behave aggressively.",
+ "cachexia":"Wasting of muscle and fat driven by cancer-related cytokines.",
+ "TLS":"Tumor lysis syndrome: dying cancer cells release potassium, phosphate, and uric acid, causing dysrhythmias and kidney injury.",
+ "tumor lysis syndrome":"Dying cancer cells release potassium, phosphate, and uric acid; calcium falls. Risks dysrhythmias and kidney injury.",
+ "AKI":"Acute kidney injury.",
+ "ICP":"Intracranial pressure: pressure inside the skull (normal 5–15 mm Hg).",
+ "CPP":"Cerebral perfusion pressure = MAP − ICP; needs to be at least 60 mm Hg.",
+ "MAP":"Mean arterial pressure: the average pressure pushing blood through the arteries.",
+ "Monro-Kellie":"The rule that the skull holds a fixed volume of brain, blood, and CSF; if one grows, another must shrink or ICP rises.",
+ "GCS":"Glasgow Coma Scale (3–15) for eye opening, verbal, and motor response; 8 or less is severe.",
+ "LOC":"Level of consciousness.",
+ "Cushing's triad":"Rising systolic BP with widening pulse pressure, bradycardia, and irregular breathing: a late sign of herniation.",
+ "herniation":"Brain tissue pushed out of position by high pressure, compressing the brainstem.",
+ "decorticate":"Abnormal flexion posture (arms bent toward the core) from brain injury.",
+ "decerebrate":"Abnormal extension posture from severe brain injury; worse than decorticate.",
+ "CSF":"Cerebrospinal fluid: cushions the brain and spinal cord.",
+ "dopamine":"A neurotransmitter; in the basal ganglia it smooths and scales voluntary movement.",
+ "acetylcholine":"A neurotransmitter used by motor nerves and the parasympathetic system.",
+ "basal ganglia":"Deep brain structures that start, scale, and stop movement.",
+ "substantia nigra":"Midbrain area whose dopamine neurons are lost in Parkinson's disease.",
+ "bradykinesia":"Slowness of movement.",
+ "Lewy bodies":"Clumps of misfolded protein inside neurons, seen in Parkinson's disease.",
+ "myelin":"The fatty insulation around nerve fibers that speeds signal conduction.",
+ "demyelination":"Loss of the myelin sheath, slowing or blocking nerve signals.",
+ "oligodendrocytes":"Cells that make myelin in the central nervous system.",
+ "saltatory conduction":"Nerve impulses jumping node to node along a myelinated fiber.",
+ "oligoclonal bands":"Antibody bands in CSF that support a diagnosis of multiple sclerosis.",
+ "optic neuritis":"Inflammation of the optic nerve causing blurred vision and eye pain.",
+ "MS":"Multiple sclerosis: autoimmune T-cell attack on CNS myelin.",
+ "ALS":"Amyotrophic lateral sclerosis: progressive death of upper and lower motor neurons with sensation spared.",
+ "fasciculations":"Visible muscle twitches from dying lower motor neurons.",
+ "Babinski":"Toes fanning upward when the sole is stroked; abnormal in adults and a sign of upper motor neuron damage.",
+ "hyperreflexia":"Overactive reflexes, a sign of upper motor neuron damage.",
+ "spasticity":"Stiff, tight muscles from upper motor neuron damage.",
+ "EMG":"Electromyography: measures muscle electrical activity; shows denervation in ALS.",
+ "phrenic nerve":"The nerve (C3–C5) that drives the diaphragm.",
+ "nuchal rigidity":"Neck stiffness and pain on flexing the neck, a sign of meningeal irritation.",
+ "Kernig's sign":"Pain or resistance when straightening the knee with the hip flexed; a sign of meningitis.",
+ "Brudzinski's sign":"Flexing the neck makes the hips and knees bend; a sign of meningitis.",
+ "photophobia":"Pain or discomfort from light.",
+ "meningitis":"Inflammation of the meninges, the membranes covering the brain and spinal cord.",
+ "encephalitis":"Inflammation of the brain tissue itself, usually viral.",
+ "HSV":"Herpes simplex virus.",
+ "lumbar puncture":"A needle placed in the lower back to measure pressure and sample CSF.",
+ "TIA":"Transient ischemic attack: a brief episode of focal neuro deficit from ischemia without infarction.",
+ "infarct":"An area of tissue death from lost blood supply.",
+ "penumbra":"Stunned but salvageable brain tissue around a stroke's core.",
+ "embolus":"A clot or debris that travels through the blood and lodges in a smaller vessel.",
+ "thrombus":"A clot that forms in place on a vessel wall.",
+ "aphasia":"Trouble producing or understanding language.",
+ "hemiparesis":"Weakness on one side of the body.",
+ "neglect":"Ignoring one side of the body or space, typical of right-hemisphere stroke.",
+ "berry aneurysm":"A small saccular bulge at a branch point of the circle of Willis; its rupture causes subarachnoid hemorrhage.",
+ "aneurysm":"A weakened, bulging section of an artery wall.",
+ "subarachnoid hemorrhage":"Bleeding into the CSF space around the brain, usually from a ruptured berry aneurysm.",
+ "intracerebral hemorrhage":"Bleeding into brain tissue, usually from chronic hypertension.",
+ "vasospasm":"Narrowing of an artery from muscle spasm; after subarachnoid hemorrhage it can cause delayed stroke.",
+ "circle of Willis":"The ring of arteries at the base of the brain that links the front and back circulations.",
+ "TBI":"Traumatic brain injury.",
+ "concussion":"A mild traumatic brain injury.",
+ "SCI":"Spinal cord injury.",
+ "quadriplegia":"Paralysis of all four limbs (tetraplegia), from a cervical spinal cord injury.",
+ "tetraplegia":"Paralysis of all four limbs, from a cervical spinal cord injury.",
+ "paraplegia":"Paralysis of the legs, from a thoracic or lumbar spinal cord injury.",
+ "neurogenic shock":"Loss of sympathetic tone after a high spinal cord injury: hypotension, bradycardia, warm dry skin.",
+ "autonomic dysreflexia":"A massive sympathetic surge triggered below a spinal cord injury at T6 or above: severe hypertension, headache, flushing above the injury.",
+ "spinal shock":"Temporary loss of all reflexes below a spinal cord injury.",
+ "status epilepticus":"A seizure lasting about 5 minutes or more, or repeated seizures without recovery between them.",
+ "postictal":"The recovery period after a seizure: confusion, fatigue, headache, sleepiness.",
+ "aura":"A warning sensation just before a seizure.",
+ "EEG":"Electroencephalogram: records the brain's electrical activity.",
+ "automatisms":"Repetitive, purposeless movements (lip smacking, picking) during a focal seizure.",
+ "absence seizure":"A generalized seizure with brief staring and loss of awareness.",
+ "tonic-clonic":"A generalized seizure with stiffening (tonic) then rhythmic jerking (clonic).",
+ "DAN":"Diabetic autonomic neuropathy: damage to involuntary nerves from chronic hyperglycemia.",
+ "gastroparesis":"Delayed stomach emptying from nerve damage.",
+ "anhidrosis":"Inability to sweat.",
+ "baroreceptors":"Pressure sensors in the carotid arteries and aorta that adjust heart rate and vessel tone.",
+ "vagus nerve":"The main parasympathetic nerve; it slows the heart and drives digestion.",
+ "polyol pathway":"Excess glucose is turned into sorbitol, which builds up in nerve cells and causes damage.",
+ "silent MI":"A heart attack without typical chest pain, common when diabetic neuropathy dulls pain fibers.",
+ "neurogenic bladder":"Bladder dysfunction from nerve damage: poor sensation, incomplete emptying, overflow.",
+ "PRN":"As needed (pro re nata).",
+ "SpO2":"Oxygen saturation measured by pulse oximetry.",
+ "PaCO2":"Partial pressure of carbon dioxide in arterial blood (normal 35–45 mm Hg).",
+ "HCO3":"Bicarbonate, the main blood buffer (normal 22–26 mEq/L).",
+ "ABG":"Arterial blood gas: measures pH, PaCO2, PaO2, and bicarbonate.",
+ "CBC":"Complete blood count: hemoglobin, hematocrit, white cells, platelets, and red cell indices.",
+ "CT":"Computed tomography scan.",
+ "MRI":"Magnetic resonance imaging.",
+ "NG tube":"Nasogastric tube: passed through the nose into the stomach to drain or feed.",
+ "IL-6":"Interleukin-6: an inflammatory cytokine that raises hepcidin and drives fever and cachexia.",
+ "hepcidin":"A liver hormone that blocks iron absorption and traps iron in storage during inflammation.",
+ "cytokines":"Chemical messengers released by immune cells that drive inflammation and fever.",
+ "chemotherapy":"Drugs that kill rapidly dividing cells, including cancer cells and bone marrow precursors.",
+ "tachycardia":"Heart rate above 100/min.",
+ "bradycardia":"Heart rate below 60/min.",
+ "hypotension":"Low blood pressure.",
+ "tachypnea":"Rapid breathing.",
+ "pallor":"Unusually pale skin.",
+ "hepatomegaly":"Enlarged liver.",
+ "parietal cells":"Stomach cells that make hydrochloric acid and intrinsic factor.",
+ "Valsalva":"Bearing down against a closed airway, which raises abdominal and intrathoracic pressure.",
+ "hyperosmolar":"Having a high concentration of dissolved particles, which pulls water out of cells."
+};
+
+Object.assign(window.GLOSS, {
+ "laryngopharyngeal reflux":"Stomach contents reaching the larynx and throat, causing hoarseness, cough, and throat clearing.",
+ "fecalith":"A hardened piece of stool that can block the opening of the appendix.",
+ "cholecystokinin":"A hormone released when fat enters the duodenum; it makes the gallbladder contract.",
+ "CCK":"Cholecystokinin: a hormone released when fat enters the duodenum; it makes the gallbladder contract.",
+ "biliary colic":"Pain from the gallbladder contracting against a stone blocking its outlet.",
+ "caput medusae":"Swollen veins radiating from the navel, a sign of portal hypertension.",
+ "lactate":"A product of anaerobic metabolism; a high level suggests tissue is not getting enough oxygen.",
+ "acanthosis nigricans":"Dark, velvety skin in body folds (such as the neck), a sign of insulin resistance.",
+ "GAD65":"An autoantibody against beta cells; positive results support type 1 diabetes.",
+ "albuminuria":"Albumin in the urine, an early sign of kidney filter damage.",
+ "saponification":"Fatty acids binding calcium to form soap-like deposits, which lowers serum calcium in pancreatitis.",
+ "ARDS":"Acute respiratory distress syndrome: leaky lung capillaries flood the alveoli, causing severe hypoxemia.",
+ "polycythemia":"Too many red blood cells, which thickens the blood.",
+ "secondary polycythemia":"Extra red blood cell production driven by a signal, usually high EPO from chronic hypoxemia.",
+ "folate":"A B vitamin needed to make DNA; deficiency causes large red cells but no nerve damage.",
+ "BCR-ABL":"The fusion gene made by the Philadelphia chromosome; it signals myeloid cells to keep multiplying.",
+ "splenectomy":"Surgical removal of the spleen.",
+ "fibrinogen":"A clotting protein converted to fibrin; it drops when clotting is used up, as in DIC.",
+ "D-dimer":"A fragment released when a fibrin clot breaks down; high levels show active clotting and clot breakdown.",
+ "p53":"A tumor suppressor gene that pauses the cell cycle to repair DNA or triggers apoptosis.",
+ "uric acid":"A waste product of DNA breakdown; high levels can form crystals in the kidneys.",
+ "hypercapnia":"A high level of CO2 in the blood.",
+ "hypoxemia":"A low level of oxygen in the blood.",
+ "festinating gait":"Short, quickening steps as if chasing the body's center of gravity, seen in Parkinson's disease.",
+ "postural instability":"Impaired balance reflexes, so a person cannot recover from a stumble.",
+ "intention tremor":"A tremor that worsens as the hand approaches a target, from cerebellar damage.",
+ "ataxia":"Uncoordinated movement and an unsteady gait, usually from cerebellar damage.",
+ "epidural hematoma":"Arterial bleeding between the skull and the dura, often after a temporal bone fracture.",
+ "subdural hematoma":"Venous bleeding between the dura and the brain from torn bridging veins.",
+ "lucid interval":"A period of normal alertness between a brief loss of consciousness and a later decline.",
+ "middle meningeal artery":"An artery under the temporal bone; tearing it causes an epidural hematoma.",
+ "bridging veins":"Veins crossing from the brain surface to the dura; they tear in subdural hematomas.",
+ "rhabdomyolysis":"Breakdown of muscle tissue that releases myoglobin, which can injure the kidneys.",
+ "detrusor":"The bladder wall muscle that contracts to empty urine.",
+ "oculomotor nerve":"Cranial nerve III; it constricts the pupil. Pressure on it causes a dilated pupil."
+});
+window.EXAM4 = {qs:[
+/* ================= GI (15) ================= */
+{t:'sata',s:'GI',tp:'GERD & esophagitis',d:2,
+q:`A client with long-standing GERD has never had much heartburn but reports several other symptoms. Which findings can be caused by acid reflux reaching above the esophagus or being aspirated? Select all that apply.`,
+o:[[`+Chronic hoarseness that is worst in the morning`,`Correct. Refluxed acid that reaches the larynx (laryngopharyngeal reflux) irritates the vocal cords, especially after a night lying flat.`],
+[`+Chronic dry cough`,`Correct. Small amounts of aspirated acid, and acid irritating the lower esophagus, trigger a cough reflex.`],
+[`Burning pain with urination`,`Dysuria points to a urinary tract infection. Reflux does not cause it.`],
+[`Yellowing of the skin and eyes`,`Jaundice reflects a liver or bile duct problem (high bilirubin), not acid reflux.`],
+[`Bright red blood in the stool`,`Hematochezia points to a lower GI source. Reflux does not cause it.`],
+[`Right lower quadrant pain`,`RLQ pain suggests appendicitis or other lower abdominal causes, not reflux.`]],
+k:`GERD does not always cause heartburn. Acid that travels high enough or is aspirated causes hoarseness, cough, wheezing, sore throat, and dental erosion.`},
+
+{t:'mc',s:'GI',tp:'GERD & esophagitis',d:3,
+q:`A client with 20 years of untreated GERD reports that food now "sticks" behind the breastbone. It started with steak and bread, and now it happens with soft foods too. Liquids still go down easily. Which mechanism best explains this change?`,
+o:[[`+Repeated acid injury and healing have laid down scar tissue that narrows the lower esophagus.`,`Correct. This is a peptic stricture. Chronic inflammation heals with fibrosis, and the scar contracts the lumen. Solids get stuck first, and dysphagia slowly progresses as the narrowing tightens.`],
+[`The lower esophageal sphincter has become too tight to open during swallowing.`,`GERD comes from a sphincter that relaxes too easily or is weak, not one that will not open.`],
+[`Acid has caused the esophageal veins to dilate and press on the lumen.`,`Dilated esophageal veins are varices from portal hypertension. They do not come from reflux and do not cause gradual dysphagia.`],
+[`An allergic reaction to the foods has caused swelling of the esophagus.`,`Food allergy (eosinophilic esophagitis) can cause food sticking, but the 20-year reflux history and slow progression point to an acid-induced stricture.`]],
+k:`Complications of chronic esophageal inflammation: esophagitis → ulceration → scarring and stricture (progressive dysphagia to solids) or Barrett's esophagus (cancer risk).`},
+
+{t:'mc',s:'GI',tp:'Gastritis & PUD',d:2,
+q:`Two clients have peptic ulcer disease. Which description is more typical of a gastric ulcer than a duodenal ulcer?`,
+o:[[`+"My stomach burns soon after I eat, so I have been eating less and I've lost weight."`,`Correct. Food stimulates acid in the stomach and bathes a gastric ulcer, so pain often starts 30–60 minutes after eating. Clients eat less and lose weight.`],
+[`"The pain wakes me up around 2 a.m., and eating something makes it go away."`,`Night pain relieved by food is the classic duodenal pattern. Food and bicarbonate buffer acid entering the duodenum.`],
+[`"The pain starts 2 to 3 hours after meals and gets better when I eat."`,`Pain when the stomach empties and relief with food is the classic duodenal ulcer pattern.`],
+[`"I've gained weight because eating calms the pain."`,`Weight gain from eating to relieve pain fits a duodenal ulcer, not a gastric one.`]],
+k:`Pain patterns are classic but unreliable. Gastric ulcer: pain with eating, weight loss. Duodenal ulcer: pain 2–3 hours after meals and at night, relieved by food. Both are mainly caused by H. pylori and NSAIDs.`},
+
+{t:'sata',s:'GI',tp:'GI bleeding',d:2,
+q:`A nurse is reviewing common sources of GI bleeding. Which conditions are LOWER GI bleeding sources (beyond the ligament of Treitz)? Select all that apply.`,
+o:[[`+Diverticulosis`,`Correct. Diverticular bleeding is a leading cause of painless lower GI bleeding in older adults.`],
+[`+Colorectal cancer`,`Correct. Colon tumors bleed slowly (often hidden in stool, causing iron-deficiency anemia) or visibly.`],
+[`+Hemorrhoids`,`Correct. Hemorrhoids cause bright red blood on the stool or toilet paper.`],
+[`Gastritis`,`Gastritis inflames the stomach lining, an upper GI source.`],
+[`Esophageal varices`,`Varices are in the esophagus, an upper GI source.`],
+[`Mallory-Weiss tear`,`A tear at the gastroesophageal junction is an upper GI source.`],
+[`Duodenal ulcer`,`The duodenum before the ligament of Treitz is an upper GI source; peptic ulcers are the most common upper GI bleed.`]],
+k:`Upper GI (esophagus, stomach, duodenum): PUD, varices, Mallory-Weiss tear, gastritis, esophagitis. Lower GI: diverticulosis, colorectal cancer, IBD, hemorrhoids, angiodysplasia.`},
+
+{t:'tr',s:'GI',tp:'GI bleeding',d:3,
+q:`A 60-year-old who takes ibuprofen daily for back pain reports 2 days of fatigue and dizziness when standing. Vital signs: HR 108/min, BP 104/66 mm Hg.
+|Lab|Result|
+|Hgb|[[10.2 g/dL|M 14–18]]|
+|BUN|[[46 mg/dL|10–20]]|
+|Creatinine|[[1.0 mg/dL|0.6–1.2]]|
+Complete the statement.`,
+c:`The client most likely has {1}, as evidenced by {2} and {3}.`,
+b:[[[`+an upper GI bleed from an NSAID-related ulcer`,`Correct. Daily NSAID use removes prostaglandin protection, an ulcer bleeds, and the blood is digested as it moves through the gut.`],
+    [`a lower GI bleed from diverticulosis`,`Diverticular bleeding causes bright red or maroon stool, and digested blood would not raise BUN this much.`],
+    [`prerenal acute kidney injury from dehydration`,`Creatinine is normal, so the kidneys are filtering normally. The high BUN has another source.`]],
+   [[`+black, tarry stools`,`Correct. Melena is blood that was digested on the way down, which points to an upper GI source.`],
+    [`bright red blood coating the stool`,`Bright red blood on the stool suggests a low source such as hemorrhoids.`],
+    [`flank pain with decreased urine output`,`Flank pain and oliguria suggest a kidney problem, not GI bleeding.`]],
+   [[`+a BUN that is high while the creatinine stays normal`,`Correct. Blood proteins digested in the small intestine are absorbed and converted to urea, and volume loss adds to it. A high BUN to creatinine ratio supports an upper GI bleed.`],
+    [`a hemoglobin that is low but stable`,`Hgb falls with blood loss, but it does not show where the bleeding is coming from.`],
+    [`a normal creatinine showing no blood loss`,`A normal creatinine says the kidneys are working; it says nothing about blood loss.`]]],
+k:`Upper GI bleed clues: hematemesis or coffee-ground emesis, melena, and a BUN that rises out of proportion to creatinine (digested blood protein plus low volume).`},
+
+{t:'mc',s:'GI',tp:'C. difficile',d:4,
+q:`A client with severe C. difficile infection had 12 watery stools a day. Today the client has had only 1 stool, but the abdomen is markedly distended and tender. Temperature is 39.4°C (102.9°F), HR 128/min, and WBC [[34,000/mm³|5,000–10,000]]. An x-ray shows a colon diameter of 9 cm. Which interpretation is correct?`,
+o:[[`+The colon has stopped moving and dilated (toxic megacolon), and it is at risk of perforating.`,`Correct. Severe toxin-driven inflammation paralyzes the colon wall. Stool output drops because the colon is not pushing contents along, not because the infection is improving. Fever, tachycardia, and a very high WBC show systemic toxicity.`],
+[`The infection is resolving because the number of stools has dropped.`,`Fewer stools with worsening distention, fever, and tachycardia is a warning sign, not improvement.`],
+[`The client has developed constipation from dehydration.`,`Constipation does not cause high fever, a WBC of 34,000, and a 9 cm colon.`],
+[`A new mechanical obstruction from adhesions has formed.`,`Nothing suggests adhesions. Colon dilation during severe colitis points to toxic megacolon.`]],
+k:`In C. difficile and UC, a sudden drop in stools plus a distended, tender abdomen and systemic toxicity suggests toxic megacolon, which can perforate.`},
+
+{t:'mc',s:'GI',tp:'Appendicitis',d:1,
+q:`What most commonly starts the process that leads to acute appendicitis?`,
+o:[[`+Blockage of the appendix opening, often by a hardened piece of stool (fecalith)`,`Correct. Obstruction traps mucus, pressure rises, bacteria overgrow, and blood flow to the wall falls. That sets up ischemia, necrosis, and possible perforation.`],
+[`Reflux of stomach acid into the appendix`,`Gastric acid does not reach the appendix.`],
+[`An autoimmune attack on the appendix lining`,`Appendicitis is not autoimmune.`],
+[`Rupture of a blood vessel inside the appendix wall`,`Appendicitis starts with obstruction, not bleeding.`]],
+k:`Appendicitis sequence: obstruction (fecalith, lymphoid swelling) → pressure → bacterial overgrowth → ischemia → necrosis → perforation → peritonitis.`},
+
+{t:'mc',s:'GI',tp:'Diverticular disease',d:2,
+q:`A client asks how diverticula form. Which explanation is most accurate?`,
+o:[[`+A low-fiber diet makes small, hard stools, so the colon squeezes harder. The high pressure pushes the lining out through weak spots where blood vessels pass through the wall.`,`Correct. High pressure inside the lumen, especially in the narrow sigmoid colon, causes the mucosa to herniate at weak points where vessels enter the wall.`],
+[`Bacteria infect the colon wall and dissolve small sections of muscle.`,`Infection causes diverticulitis after pouches already exist. It does not create them.`],
+[`Excess fiber stretches the colon until pouches form.`,`Fiber is protective. Low fiber raises pressure inside the colon.`],
+[`Autoimmune inflammation creates deep ulcers that become pouches.`,`That describes IBD ulcers, not diverticula.`]],
+k:`Diverticulosis = pouches from high intraluminal pressure (low fiber, aging, constipation), mostly in the sigmoid. It is usually silent until the pouches bleed or become inflamed.`},
+
+{t:'sata',s:'GI',tp:'GI obstruction & ileus',d:3,
+q:`A client with a small bowel obstruction from adhesions has had crampy, intermittent pain for a day. The nurse is monitoring for strangulation. Which findings suggest the trapped bowel is losing its blood supply? Select all that apply.`,
+o:[[`+Pain changes from crampy waves to constant, severe pain`,`Correct. Constant, severe pain out of proportion to the exam suggests ischemia, not just bowel contracting against a blockage.`],
+[`+Lactate [[4.8 mmol/L|0.5–2.2]]`,`Correct. Ischemic tissue switches to anaerobic metabolism and produces lactic acid.`],
+[`+Fever and HR 126/min`,`Correct. Dying bowel lets bacteria and toxins cross the wall, triggering a systemic inflammatory response.`],
+[`+WBC [[19,500/mm³|5,000–10,000]]`,`Correct. Leukocytosis reflects inflammation and tissue necrosis.`],
+[`High-pitched bowel sounds with cramping`,`High-pitched sounds and cramping are expected in early simple mechanical obstruction.`],
+[`Pain relieved after passing flatus`,`Passing gas suggests the obstruction is partial or easing, not strangulating.`]],
+k:`Strangulation = blocked blood flow. Watch for constant severe pain, fever, tachycardia, high WBC, rising lactate, and peritoneal signs. It can progress to necrosis, perforation, and sepsis.`},
+
+{t:'cz',s:'GI',tp:'GI obstruction & ileus',d:3,
+q:`Client A has an obstruction in the upper small bowel. Client B has an obstruction in the sigmoid colon from a tumor. Complete the statement.`,
+c:`Client A is more likely to have {1}. Client B is more likely to have {2}. In both clients, fluid is lost into the bowel lumen and wall, so the nurse expects {3}.`,
+b:[[[`+early, frequent vomiting with little abdominal distention`,`Correct. A high obstruction blocks fluid close to the stomach, so it comes back up early and there is little bowel above the blockage to distend.`],
+    [`late, foul-smelling (feculent) vomiting`,`Feculent vomiting happens late in distal obstruction, after contents have sat and bacteria have grown.`],
+    [`no symptoms until perforation`,`Small bowel obstruction causes early symptoms.`]],
+   [[`+marked abdominal distention with vomiting that appears late`,`Correct. A large length of bowel fills above a distal blockage, so distention dominates and vomiting comes late.`],
+    [`early bilious vomiting with a flat abdomen`,`That describes a high (proximal) obstruction.`],
+    [`watery diarrhea as the main sign`,`A complete distal obstruction stops stool. A small amount of liquid stool can leak around a partial blockage, but it is not the main sign.`]],
+   [[`+signs of dehydration, such as tachycardia and low urine output`,`Correct. Intestinal fluid keeps being secreted but is not absorbed, so it is sequestered in the bowel (third spacing). With vomiting, this causes hypovolemia.`],
+    [`fluid overload with edema`,`Fluid moves out of circulation into the bowel, so volume is low, not high.`],
+    [`a low BUN from dilution`,`Dehydration concentrates the blood and usually raises BUN.`]]],
+k:`High obstruction: early vomiting, little distention. Low obstruction: big distention, late vomiting. All obstructions sequester fluid (third spacing) and cause dehydration and electrolyte losses.`},
+
+{t:'sn',s:'GI',tp:'IBS vs. IBD',d:2,n:3,
+q:`A 28-year-old has abdominal symptoms for 8 months. Colonoscopy and labs are normal. Which three findings are consistent with irritable bowel syndrome? Select 3.`,
+o:[[`+Abdominal pain that improves after a bowel movement`,`Correct. Pain linked to defecation is a core feature of IBS.`],
+[`+Episodes that alternate between diarrhea and constipation`,`Correct. Altered motility can swing in both directions.`],
+[`+Symptoms that flare during periods of stress`,`Correct. IBS is a disorder of gut-brain interaction; stress changes motility and pain sensitivity.`],
+[`Diarrhea that wakes the client from sleep`,`Nighttime diarrhea is a red flag for organic disease such as IBD.`],
+[`Unintentional weight loss of 6 kg (13 lb)`,`Weight loss is a red flag that points to IBD, malabsorption, or cancer.`],
+[`Iron-deficiency anemia`,`Anemia suggests blood loss or malabsorption, which IBS does not cause.`]],
+k:`IBS = real symptoms with no tissue damage (altered motility and gut sensitivity). Red flags that point away from IBS: bleeding, anemia, weight loss, fever, nighttime symptoms, onset after 50.`},
+
+{t:'mc',s:'GI',tp:'Crohn\'s vs. UC',d:2,
+q:`A client has had Crohn's disease of the ileum for 12 years. The client now has crampy pain after meals, abdominal distention, and vomiting. Which explanation is most likely?`,
+o:[[`+Years of transmural inflammation have caused fibrous scarring that narrows the bowel (a stricture).`,`Correct. Inflammation through the whole wall heals with fibrosis. Repeated cycles thicken and narrow the lumen, causing partial obstruction after meals.`],
+[`Continuous mucosal inflammation has caused toxic megacolon.`,`Toxic megacolon is a complication of colitis (UC or C. difficile) with high fever and toxicity, not post-meal cramping in the ileum.`],
+[`Bile reflux into the stomach has caused gastritis.`,`Gastritis does not cause distention and obstruction symptoms.`],
+[`The client has developed IBS on top of Crohn's disease.`,`IBS does not cause vomiting and obstruction. A structural cause must be considered.`]],
+k:`Because Crohn's inflammation is transmural, its chronic complications are structural: strictures (obstruction), fistulas, and abscesses. UC is mucosal: bleeding, toxic megacolon, and colon cancer risk.`},
+
+{t:'mc',s:'GI',tp:'Cholelithiasis',d:2,
+q:`A client with gallstones asks why the pain comes on about an hour after eating a fatty meal. Which explanation is accurate?`,
+o:[[`+Fat in the duodenum releases a hormone (cholecystokinin) that makes the gallbladder contract against a stone blocking its outlet.`,`Correct. CCK triggers gallbladder contraction. If a stone blocks the cystic duct, the contracting gallbladder pushes against the blockage, causing biliary colic.`],
+[`Fat irritates the stomach lining, and the pain is referred to the gallbladder.`,`The pain comes from the gallbladder contracting against an obstruction, not from stomach irritation.`],
+[`Fatty foods dissolve the gallstones, releasing painful crystals.`,`Fat does not dissolve gallstones.`],
+[`Fat stops bile production, so the gallbladder shrinks painfully.`,`Fat stimulates bile release; it does not stop bile production.`]],
+k:`Biliary colic = gallbladder contracting (CCK, after fatty meals) against a stone in the cystic duct. RUQ or epigastric pain that may radiate to the right shoulder.`},
+
+{t:'sata',s:'GI',tp:'Hepatitis',d:1,
+q:`A client newly diagnosed with hepatitis B asks how they could have caught it. Which items from the client's history are risk factors for hepatitis B? Select all that apply.`,
+o:[[`+Injected drugs with shared needles several years ago`,`Correct. HBV is carried in blood, and shared needles are a major route of spread.`],
+[`Was bitten by mosquitoes while camping last summer`,`Insects do not transmit hepatitis B.`],
+[`Donated blood at a blood drive last year`,`Donors are not exposed, because every needle is sterile and used once. Receiving unscreened blood is the risk, not giving it.`],
+[`Works next to a coworker who had hepatitis A`,`Hepatitis A spreads by the fecal-oral route, is not spread by working nearby, and does not turn into hepatitis B.`],
+[`Ate raw oysters on a recent beach trip`,`Contaminated shellfish spread hepatitis A (fecal-oral), not hepatitis B.`],
+[`Shares drinking glasses with a roommate`,`Casual contact and shared utensils do not spread hepatitis B.`]],
+k:`Hepatitis A: fecal-oral, acute only. Hepatitis B: blood, sex, birth; vaccine available; infants often become chronic. Hepatitis C: mostly blood (injection drug use); often chronic; no vaccine.`},
+
+{t:'mc',s:'GI',tp:'Cirrhosis',d:2,
+q:`A client with cirrhosis asks why they developed swollen veins in the esophagus and around the navel. Which explanation is correct?`,
+o:[[`+Scar tissue in the liver blocks blood flow from the portal vein, so pressure backs up and blood reroutes through smaller veins that swell.`,`Correct. Fibrosis and regenerating nodules increase resistance in the liver (portal hypertension). Blood takes collateral routes (esophageal varices, caput medusae, rectal veins), which dilate and can rupture.`],
+[`The liver makes too many clotting factors, which block the veins.`,`A failing liver makes fewer clotting factors, not more.`],
+[`Low albumin weakens the vein walls so they balloon outward.`,`Low albumin contributes to ascites and edema, but varices come from portal pressure.`],
+[`High ammonia levels dilate veins throughout the body.`,`Ammonia causes hepatic encephalopathy, not varices.`]],
+k:`Cirrhosis findings come in two groups. Portal hypertension: varices, ascites, splenomegaly, low platelets. Lost liver function: low albumin, high INR, jaundice, high ammonia.`},
+/* ================= ENDOCRINE & PANCREAS (10) ================= */
+{t:'mc',s:'ENDO',tp:'Diabetes types & labs',d:1,
+q:`A client's A1C is [[8.4%|4.0–5.6%; diabetes ≥6.5%]]. The client asks why this test reflects the past few months instead of today's glucose. Which explanation is accurate?`,
+o:[[`+Glucose attaches to hemoglobin inside red blood cells, and it stays attached for the cell's lifespan of about 120 days.`,`Correct. The higher the average glucose, the more hemoglobin becomes glycated. Because red cells live about 3 months, A1C reflects average glucose over that period.`],
+[`The test measures glucose stored in the liver over the past 3 months.`,`A1C measures glycated hemoglobin in red blood cells, not liver glycogen.`],
+[`The test measures how much insulin the pancreas made over the past 3 months.`,`C-peptide reflects insulin production. A1C reflects glucose exposure.`],
+[`The test counts glucose spilled into the urine over the past 3 months.`,`A1C is a blood test. Urine glucose is a separate, less accurate measure.`]],
+k:`A1C = percent of hemoglobin with glucose attached (about a 3-month average). Diagnostic for diabetes at ≥6.5%. Fasting glucose ≥126 mg/dL and random or 2-hour OGTT ≥200 mg/dL also meet the threshold.`},
+
+{t:'dy',s:'ENDO',tp:'Diabetes types & labs',d:3,
+q:`A 52-year-old with a BMI of 36 has dark, velvety skin on the back of the neck. Results:
+|Test|Result|
+|Fasting glucose (two occasions)|[[138 mg/dL|70–99]] and [[142 mg/dL|70–99]]|
+|A1C|[[7.1%|4.0–5.6%]]|
+|C-peptide|[[3.8 ng/mL|0.5–2.0]]|
+|Islet autoantibodies (GAD65)|Negative|
+Complete the statement.`,
+c:`The client most likely has {1} because {2}.`,
+b:[[[`+type 2 diabetes`,`Correct. Obesity, acanthosis nigricans (a skin sign of insulin resistance), high C-peptide, and negative autoantibodies fit type 2 diabetes.`],
+    [`type 1 diabetes`,`Type 1 diabetes destroys beta cells, so C-peptide is low and autoantibodies are usually positive.`],
+    [`prediabetes`,`A fasting glucose ≥126 mg/dL on two occasions and an A1C ≥6.5% meet the diabetes threshold.`]],
+   [[`+the high C-peptide shows the pancreas is still making insulin, but the tissues resist it`,`Correct. C-peptide is released with the body's own insulin. A high level with hyperglycemia means insulin resistance, not insulin absence.`],
+    [`the negative autoantibodies show the pancreas has stopped making insulin`,`Negative autoantibodies argue against autoimmune beta-cell destruction. They do not show insulin has stopped.`],
+    [`the elevated A1C proves the cause is autoimmune`,`A1C shows average glucose. It cannot tell you the cause or type of diabetes.`]]],
+k:`Glucose and A1C tell you whether a client has diabetes. C-peptide and autoantibodies tell you which type: type 1 = low C-peptide, antibodies positive; type 2 = normal or high C-peptide, antibodies negative.`},
+
+{t:'mc',s:'ENDO',tp:'Diabetes complications',d:3,
+q:`A client with type 1 diabetes for 15 years has a urine albumin-to-creatinine ratio of [[85 mg/g|<30]]. Blood pressure is rising. Which explanation of this finding is most accurate?`,
+o:[[`+Chronic hyperglycemia has thickened and damaged the glomerular capillaries, so the filter now leaks albumin.`,`Correct. Glucose damages small vessels: the glomerular basement membrane thickens, the glomeruli are overworked (hyperfiltration), and the filter becomes leaky. Albuminuria is an early sign of diabetic nephropathy, which can progress to CKD.`],
+[`High glucose in the urine has infected the bladder, releasing protein.`,`A UTI can cause transient protein, but steady albuminuria in long-standing diabetes reflects glomerular damage.`],
+[`The liver is making too much albumin because of high insulin doses.`,`Albumin in urine reflects a leaky kidney filter, not overproduction.`],
+[`The kidneys are excreting albumin to correct a high blood pH.`,`The kidneys do not use albumin to regulate pH.`]],
+k:`Microvascular complications of chronic hyperglycemia: nephropathy (albuminuria → CKD), retinopathy, neuropathy. Macrovascular: coronary artery disease, stroke, peripheral artery disease.`},
+
+{t:'mc',s:'ENDO',tp:'DKA vs. HHS',d:3,
+q:`A 74-year-old with type 2 diabetes is brought in with lethargy and new confusion. Glucose is [[1,050 mg/dL|70–110]], serum osmolality [[362 mOsm/kg|285–295]], and the client is not acidotic. Which mechanism best explains the neurologic changes?`,
+o:[[`+The very high osmolality pulls water out of brain cells, so the neurons shrink and stop working normally.`,`Correct. Extreme glucose makes the blood hyperosmolar. Water moves out of cells by osmosis, and dehydrated neurons cause confusion, seizures, and coma. Osmotic diuresis worsens dehydration.`],
+[`Ketones cross into the brain and directly poison neurons.`,`HHS has little or no ketosis. Ketoacidosis is the DKA mechanism.`],
+[`Low blood glucose deprives the brain of fuel.`,`The glucose is extremely high, not low.`],
+[`Kussmaul breathing lowers CO2 and constricts brain vessels.`,`Kussmaul breathing is a response to metabolic acidosis, which is absent here.`]],
+k:`HHS is a water problem: enough insulin to block ketones, but extreme glucose → osmotic diuresis → severe dehydration → hyperosmolality → neuro changes. DKA is an acid problem.`},
+
+{t:'sata',s:'ENDO',tp:'Pancreatitis',d:3,
+q:`A client has severe acute pancreatitis. Which systemic complications are explained by the release of activated enzymes and inflammatory mediators? Select all that apply.`,
+o:[[`+Calcium [[7.1 mg/dL|8.5–10.5]] with muscle twitching`,`Correct. Lipase breaks down fat around the pancreas, and the free fatty acids bind calcium (saponification), lowering serum calcium.`],
+[`Glucose [[54 mg/dL|70–110]]`,`Pancreatitis tends to raise glucose (damaged islet cells release less insulin, and stress hormones rise), not lower it.`],
+[`+BP 82/48 mm Hg and HR 130/min`,`Correct. Capillary leak moves fluid into the abdomen and tissues (third spacing), causing hypovolemic shock.`],
+[`Abdominal pain relieved by lying flat`,`Pancreatitis pain is typically worse lying flat and eased by sitting up and leaning forward. Pain pattern is not a systemic complication.`],
+[`Calcium [[11.8 mg/dL|8.5–10.5]]`,`Severe pancreatitis lowers calcium; it does not raise it.`],
+[`Bradycardia from fluid overload`,`Fluid moves out of the vessels, causing tachycardia, not overload.`]],
+k:`Acute pancreatitis = premature enzyme activation → autodigestion → inflammation, capillary leak, third spacing. Systemic results: shock, ARDS, AKI, hypocalcemia, hyperglycemia. Lipase confirms the diagnosis but not the severity.`},
+
+{t:'cz',s:'ENDO',tp:'Hyperthyroidism',d:2,
+q:`A nurse is comparing the two most common autoimmune thyroid diseases. Complete the statement.`,
+c:`In Hashimoto's thyroiditis, antibodies {1}. In Graves' disease, antibodies {2}. As a result, the TSH level is {3}.`,
+b:[[[`+destroy thyroid tissue, so hormone production falls`,`Correct. Lymphocytes and anti-thyroid antibodies destroy the gland, causing hypothyroidism.`],
+    [`stimulate the TSH receptor, so hormone production rises`,`That describes Graves' disease.`],
+    [`block the pituitary from releasing TSH`,`Neither disease targets the pituitary. Both are primary thyroid diseases.`]],
+   [[`+bind and stimulate the TSH receptor, so hormone production rises`,`Correct. Graves' antibodies act like TSH, turning the gland on nonstop and causing hyperthyroidism, goiter, and exophthalmos.`],
+    [`destroy thyroid tissue, so hormone production falls`,`That describes Hashimoto's thyroiditis.`],
+    [`cause the pituitary to release excess TSH`,`In Graves' disease, high thyroid hormone suppresses pituitary TSH.`]],
+   [[`+high in Hashimoto's and low in Graves'`,`Correct. Low thyroid hormone removes negative feedback, so the pituitary raises TSH. High thyroid hormone in Graves' suppresses TSH.`],
+    [`low in Hashimoto's and high in Graves'`,`This is reversed. In primary thyroid disease, TSH moves opposite to thyroid hormone.`],
+    [`normal in both, because the problem is in the thyroid`,`Because the pituitary is healthy, it responds to the abnormal hormone levels, so TSH changes.`]]],
+k:`Primary thyroid disease: TSH moves opposite to free T4. Hashimoto's = high TSH, low free T4. Graves' = low TSH, high free T4.`},
+
+{t:'mc',s:'ENDO',tp:'Hyperthyroidism',d:3,
+q:`A client with poorly controlled Graves' disease is admitted with pneumonia. Within hours, the client has a temperature of 40.6°C (105.1°F), HR 164/min, vomiting, diarrhea, and agitation that progresses to delirium. Which explanation is most accurate?`,
+o:[[`+The stress of infection triggered thyroid storm, a sudden, extreme rise in thyroid hormone effects on metabolism and the heart.`,`Correct. Thyroid hormone raises the metabolic rate (heat production, fever) and increases sensitivity to catecholamines (extreme tachycardia). Infection, surgery, or trauma can tip a poorly controlled client into this life-threatening state.`],
+[`Sepsis alone explains these findings, and the thyroid disease is unrelated.`,`Sepsis can cause fever and tachycardia, but in uncontrolled Graves' disease this picture must be treated as thyroid storm.`],
+[`The client has developed myxedema coma from thyroid exhaustion.`,`Myxedema coma is extreme hypothyroidism (hypothermia, bradycardia), the opposite of these findings.`],
+[`The pneumonia has caused the thyroid to stop producing hormone.`,`Stopping hormone production would slow metabolism, not cause fever and a HR of 164/min.`]],
+k:`Thyroid storm = life-threatening hormone excess: high fever, marked tachycardia or AFib, GI losses, and agitation up to delirium or coma. Triggers include infection, surgery, and trauma.`},
+
+{t:'mc',s:'ENDO',tp:'Hypothyroidism',d:2,
+q:`A client with Hashimoto's thyroiditis has hypothyroidism and an enlarged thyroid. The client asks, "How can my thyroid be bigger if it isn't working?" Which explanation is accurate?`,
+o:[[`+Low thyroid hormone signals the pituitary to release more TSH, and TSH stimulates the gland to grow. Immune cells filling the gland also add to its size.`,`Correct. Negative feedback is lost, so TSH rises. TSH drives thyroid growth (goiter), and lymphocytic infiltration also enlarges the gland, even as hormone output falls.`],
+[`The thyroid is storing extra hormone it cannot release.`,`The gland is being destroyed. It is not storing excess hormone.`],
+[`The pituitary is releasing less TSH, so the thyroid swells.`,`In primary hypothyroidism TSH is high, not low.`],
+[`The enlargement is a thyroid cancer caused by Hashimoto's.`,`A goiter in Hashimoto's is usually from TSH stimulation and inflammation, not cancer.`]],
+k:`HPT axis: hypothalamus (TRH) → pituitary (TSH) → thyroid (T4/T3). Low T4 removes negative feedback, so TSH rises. A high TSH can enlarge the gland (goiter).`},
+
+{t:'sata',s:'ENDO',tp:'Cushing\'s',d:2,
+q:`A client has had excess cortisol for over a year. Which findings are explained by cortisol's effects on glucose, fat, protein, and immunity? Select all that apply.`,
+o:[[`+Fasting glucose [[168 mg/dL|70–99]]`,`Correct. Cortisol stimulates gluconeogenesis in the liver and causes insulin resistance, raising glucose.`],
+[`+Thin, fragile skin that bruises easily, with wide purple striae`,`Correct. Cortisol breaks down protein, including collagen, so skin thins, tears, and bruises.`],
+[`+Weakness in the thighs when rising from a chair`,`Correct. Muscle protein breakdown causes proximal muscle weakness and thin limbs.`],
+[`+Wounds that heal slowly and frequent infections`,`Correct. Cortisol suppresses inflammation and immune responses.`],
+[`+Bone loss with a vertebral compression fracture`,`Correct. Cortisol reduces bone formation and calcium absorption, causing osteoporosis.`],
+[`Weight loss with darkened skin`,`Weight loss and hyperpigmentation suggest Addison's disease (low cortisol, high ACTH).`],
+[`Fasting glucose [[52 mg/dL|70–99]]`,`Hypoglycemia is a sign of cortisol deficiency, not excess.`]],
+k:`Cortisol excess: hyperglycemia, central fat (moon face, buffalo hump), protein breakdown (thin skin, striae, proximal weakness), bone loss, infection risk, and hypertension.`},
+
+{t:'mc',s:'ENDO',tp:'Addison\'s',d:3,
+q:`A client who took prednisone 30 mg daily for 8 months stopped it abruptly 4 days ago. The client now has weakness, vomiting, BP 78/46 mm Hg, sodium [[129 mEq/L|135–145]], and glucose [[54 mg/dL|70–110]]. Potassium is normal. Which explanation is most accurate?`,
+o:[[`+Long-term steroid use suppressed ACTH, so the adrenal glands atrophied and cannot make enough cortisol now that the drug is gone.`,`Correct. Exogenous glucocorticoids shut down CRH and ACTH through negative feedback. The understimulated adrenal cortex shrinks, and stopping suddenly leaves the body without cortisol, causing adrenal crisis. Aldosterone is controlled mainly by RAAS, so potassium often stays normal.`],
+[`The prednisone destroyed the adrenal glands through an autoimmune reaction.`,`Prednisone suppresses the HPA axis; it does not cause autoimmune destruction. Autoimmune destruction is the usual cause of Addison's disease.`],
+[`The client has Cushing syndrome from the prednisone.`,`Cushing syndrome comes from too much cortisol. These findings show too little.`],
+[`The pituitary is now overproducing ACTH, which blocks cortisol.`,`ACTH stimulates cortisol; it does not block it. After long-term steroid use, ACTH is suppressed.`]],
+k:`Adrenal crisis = cortisol cannot meet stress demands → hypotension and shock, hypoglycemia, hyponatremia. Causes include Addison's disease and abruptly stopping long-term steroids. In primary disease, potassium is also high because aldosterone is lost.`},
+/* ================= HEME & NEOPLASIA (10) ================= */
+{t:'mc',s:'HEME',tp:'Hematopoiesis & CBC',d:2,
+q:`A 66-year-old man with severe COPD has a resting SpO2 of [[86%|95–100%]]. His Hgb is [[19.4 g/dL|M 14–18]] and Hct [[59%|M 42–52%]]. Which mechanism best explains these results?`,
+o:[[`+The kidneys sense chronically low oxygen and release more erythropoietin, which drives the marrow to make more red blood cells.`,`Correct. This is secondary polycythemia, a compensation that raises oxygen-carrying capacity. The thicker blood raises the risk of clots and increases the heart's workload.`],
+[`A bone marrow cancer is producing red blood cells without any signal.`,`Marrow-driven overproduction (polycythemia vera) is possible, but chronic hypoxemia is a clear trigger here.`],
+[`Dehydration from COPD medications has concentrated the blood.`,`Dehydration raises Hct a little. A Hgb this high with chronic hypoxemia reflects true RBC overproduction.`],
+[`The liver is releasing thrombopoietin, which increases red cell production.`,`Thrombopoietin drives platelet production, not red cells.`]],
+k:`EPO (from the kidney) drives RBC production in response to low tissue oxygen. Chronic hypoxemia → more EPO → secondary polycythemia. Kidney failure → less EPO → anemia.`},
+
+{t:'dy',s:'HEME',tp:'Anemias',d:3,
+q:`A 49-year-old with alcohol use disorder and a poor diet has fatigue and a sore, smooth tongue. Sensation, balance, and memory are normal.
+|Test|Result|
+|Hgb|[[9.6 g/dL|M 14–18]]|
+|MCV|[[112 fL|80–100]]|
+|Serum folate|[[1.8 ng/mL|>4.0]]|
+|Vitamin B12|[[520 pg/mL|200–900]]|
+Complete the statement.`,
+c:`The client most likely has {1}, and the lack of neurologic findings is explained by {2}.`,
+b:[[[`+folate-deficiency anemia`,`Correct. Large red cells (high MCV) with a low folate and a normal B12 point to folate deficiency, which is common with alcohol use and poor intake.`],
+    [`iron-deficiency anemia`,`Iron deficiency causes small cells (low MCV), not large ones.`],
+    [`pernicious anemia`,`Pernicious anemia is B12 deficiency from lost intrinsic factor. The B12 level here is normal.`]],
+   [[`+folate being needed for DNA synthesis but not for maintaining myelin, unlike B12`,`Correct. Both vitamins are needed to make DNA, so both cause macrocytic anemia. Only B12 is also needed to maintain myelin, so neuro deficits point to B12.`],
+    [`folate deficiency affecting only the peripheral nerves`,`Folate deficiency does not cause the demyelinating neuropathy seen with B12 deficiency.`],
+    [`the anemia being too mild to affect the nerves`,`B12 deficiency can damage nerves even with mild anemia. The vitamin involved explains the difference, not severity.`]]],
+k:`Small cells = iron (can't build hemoglobin). Large cells = B12 or folate (can't build DNA). Neuro signs (paresthesias, poor balance, memory loss) = B12, because it is needed for myelin.`},
+
+{t:'mc',s:'HEME',tp:'Sickle cell disease',d:2,
+q:`A 6-year-old with sickle cell disease suddenly develops weakness of the left arm and leg and slurred speech. Which explanation of this complication is most accurate?`,
+o:[[`+Sickled red cells have blocked a cerebral artery, and years of sickling had already damaged and narrowed the vessel wall, causing an ischemic stroke.`,`Correct. Rigid, sticky sickled cells cause vaso-occlusion, and chronic injury to the arterial lining narrows large cerebral vessels. Children with sickle cell disease have a high stroke risk.`],
+[`A brain abscess has formed because the spleen no longer works.`,`Functional asplenia raises infection risk, but sudden one-sided weakness suggests a vascular event.`],
+[`Severe anemia has caused the brain to swell.`,`Anemia reduces oxygen delivery but does not cause sudden focal deficits on one side of the body.`],
+[`Bilirubin from hemolysis has deposited in the brain.`,`Bilirubin deposition in the brain (kernicterus) is a newborn problem, not a cause of sudden stroke in a child.`]],
+k:`Sickle cell complications come from two processes. Hemolysis causes anemia and jaundice. Vaso-occlusion causes pain crises, acute chest syndrome, stroke, splenic infarction, priapism, and avascular necrosis.`},
+
+{t:'sn',s:'HEME',tp:'Leukemias',d:2,n:3,
+q:`A 52-year-old has fatigue and feels full after eating small amounts. The spleen is enlarged. WBC is [[165,000/mm³|5,000–10,000]], with neutrophils at every stage of maturation and few blasts. Testing finds the Philadelphia chromosome. Which three statements about this condition are accurate? Select 3.`,
+o:[[`+This is chronic myeloid leukemia, which usually progresses slowly in its early phase.`,`Correct. Many maturing myeloid cells, few blasts, and the Philadelphia chromosome define CML. The chronic phase can last years.`],
+[`+The enlarged spleen, packed with leukemic cells, explains feeling full after small meals.`,`Correct. Splenomegaly presses on the stomach, causing early satiety and LUQ fullness.`],
+[`+A gene fusion (BCR-ABL) signals the myeloid cells to keep multiplying.`,`Correct. The 9;22 swap creates an always-on growth signal, so myeloid cells multiply uncontrollably.`],
+[`The very high WBC means the client is well protected against infection.`,`Leukemic cells are abnormal and crowd out healthy ones. A high count does not mean good immunity.`],
+[`This is the most common cancer in children.`,`ALL is the most common childhood cancer. CML mainly affects adults.`],
+[`Reed-Sternberg cells in the marrow confirm the diagnosis.`,`Reed-Sternberg cells define Hodgkin lymphoma, not CML.`]],
+k:`Acute leukemia = blasts, rapid onset. Chronic leukemia = more mature cells, slow onset. CML = Philadelphia chromosome (BCR-ABL), splenomegaly. CLL = older adults, smudge cells.`},
+
+{t:'mc',s:'HEME',tp:'Thrombocytosis',d:3,
+q:`Two weeks after a splenectomy for a ruptured spleen, a client's platelet count is [[820,000/mm³|150,000–400,000]]. Iron studies are normal, and the client had no prior blood disorder. Which explanation is most likely?`,
+o:[[`+Reactive thrombocytosis, because the spleen normally holds about one-third of the platelets and clears old ones`,`Correct. Without a spleen, platelets that would have been stored or removed stay in circulation. The marrow is normal, and the count usually settles over weeks to months.`],
+[`Essential thrombocythemia from a marrow neoplasm`,`Essential thrombocythemia is a primary marrow disorder. It is diagnosed only after reactive causes such as splenectomy are ruled out.`],
+[`Immune thrombocytopenia recovering after surgery`,`ITP causes a low platelet count, not a high one.`],
+[`Dilution from the IV fluids given during surgery`,`IV fluids dilute and lower platelet counts; they do not raise them.`]],
+k:`Thrombocytosis is either primary (marrow-driven essential thrombocythemia, with high clot risk) or reactive (infection, inflammation, iron deficiency, blood loss, or splenectomy).`},
+
+{t:'mc',s:'HEME',tp:'Myelodysplastic neoplasms',d:3,
+q:`A 72-year-old has had myelodysplastic neoplasm (MDS) for 2 years. Over 3 months, the bone marrow blasts have risen from [[6%|<5%]] to [[24%|<5%]], and transfusions are needed more often. Which explanation is most accurate?`,
+o:[[`+The abnormal stem cell clone has gained more mutations and progressed to acute myeloid leukemia.`,`Correct. In MDS, abnormal stem cells already produce cells that die before maturing. With added mutations, the clone stops maturing at all and blasts accumulate. Blasts of 20% or more in the marrow defines AML.`],
+[`The marrow is recovering, and blasts are the first sign of new healthy cells.`,`Rising blasts with worsening counts is progression, not recovery.`],
+[`MDS has turned into chronic lymphocytic leukemia.`,`MDS is a myeloid disorder. It progresses to AML, not CLL.`],
+[`The transfusions have caused iron overload, which raised the blast count.`,`Repeated transfusions can cause iron overload, but iron overload does not create blasts.`]],
+k:`MDS = ineffective hematopoiesis (a full marrow but low blood counts because cells die before release). It can progress to AML as the clone stops maturing and blasts reach 20% or more.`},
+
+{t:'sata',s:'HEME',tp:'Platelet dysfunction',d:3,
+q:`Several clients have easy bruising and prolonged bleeding after minor cuts. Each has a normal platelet count, a normal PT, and a normal aPTT. Which conditions could explain bleeding from platelet dysfunction? Select all that apply.`,
+o:[[`+Daily low-dose aspirin`,`Correct. Aspirin irreversibly blocks COX-1, so platelets cannot make thromboxane A2 for the rest of their 7–10-day life.`],
+[`+End-stage kidney disease with uremia`,`Correct. Uremic toxins interfere with platelet adhesion and aggregation, even when the count is normal.`],
+[`+Regular high-dose ibuprofen`,`Correct. NSAIDs block COX-1 too, but reversibly, so the effect wears off as the drug clears.`],
+[`Warfarin therapy`,`Warfarin lowers vitamin K–dependent clotting factors and prolongs the PT and INR. It is not a platelet problem.`],
+[`Hemophilia A`,`Hemophilia A is a factor VIII deficiency and prolongs the aPTT.`],
+[`Immune thrombocytopenia`,`ITP lowers the platelet count. These clients have normal counts.`]],
+k:`Normal platelet count + normal PT and aPTT + bleeding = think platelet dysfunction: aspirin, other NSAIDs, uremia, liver disease. The history is the key clue.`},
+
+{t:'mc',s:'HEME',tp:'Thrombocytopenia',d:4,
+q:`A client in septic shock is oozing blood from IV sites and the gums, and several fingertips are dusky and cool.
+|Test|Result|
+|Platelets|[[38,000/mm³|150,000–400,000]]|
+|PT|[[19 seconds|11–12.5]]|
+|aPTT|[[58 seconds|30–40]]|
+|Fibrinogen|[[90 mg/dL|200–400]]|
+|D-dimer|[[6.2 mcg/mL|<0.5]]|
+Which explanation best fits these findings?`,
+o:[[`+Widespread clotting throughout small vessels has used up platelets and clotting factors, so the client both forms clots and bleeds.`,`Correct. This is DIC. Sepsis triggers clotting everywhere: microclots block small vessels (dusky fingertips), and consuming platelets, fibrinogen, and factors prolongs PT and aPTT and causes bleeding. Clot breakdown raises the D-dimer.`],
+[`Antibodies are destroying platelets, but clotting factors are unaffected.`,`ITP lowers platelets but leaves PT, aPTT, and fibrinogen normal. It does not cause clots in the fingertips.`],
+[`Heparin has triggered antibodies that activate platelets.`,`HIT can cause low platelets with clots, but it does not lower fibrinogen and prolong both PT and aPTT this way. The stem does not mention heparin.`],
+[`The marrow has stopped producing platelets because of sepsis.`,`Low production would not explain the prolonged PT and aPTT, low fibrinogen, and high D-dimer.`]],
+k:`Thrombocytopenia mechanisms: less production, more destruction (ITP, HIT), consumption (DIC), sequestration (enlarged spleen), and dilution. DIC = clotting and bleeding at the same time, with low fibrinogen and high D-dimer.`},
+
+{t:'cz',s:'HEME',tp:'Neoplasia & cancer',d:2,
+q:`A nurse is explaining how genetic changes lead to cancer. Complete the statement.`,
+c:`Proto-oncogenes normally {1}. When they mutate into oncogenes, they act like {2}. Tumor suppressor genes such as p53 normally {3}.`,
+b:[[[`+promote normal cell growth and division when the body signals for it`,`Correct. Proto-oncogenes are normal growth genes that are switched on only when needed.`],
+    [`stop the cell cycle when DNA is damaged`,`That is the job of tumor suppressor genes.`],
+    [`build new blood vessels for tumors`,`Angiogenesis supports a tumor, but it is not the normal role of proto-oncogenes.`]],
+   [[`+a gas pedal stuck down, driving growth nonstop`,`Correct. Oncogenes keep sending growth signals even without a trigger. One mutated copy is enough.`],
+    [`brakes that no longer work`,`Failed brakes describe loss of tumor suppressor genes.`],
+    [`a signal that makes damaged cells self-destruct`,`Triggering apoptosis is a protective job that cancer cells avoid.`]],
+   [[`+pause the cell cycle to repair damaged DNA, or trigger apoptosis if the damage cannot be fixed`,`Correct. When tumor suppressors are lost (usually both copies), damaged cells keep dividing and collect more mutations.`],
+    [`speed up cell division to replace damaged cells`,`That is the opposite of what tumor suppressors do.`],
+    [`help cancer cells invade nearby tissue`,`Invasion results from other changes, such as lost cell adhesion and secreted enzymes.`]]],
+k:`Oncogenes = stuck gas pedal (gain of function). Lost tumor suppressors (p53, BRCA1, RB) = failed brakes. Cancer usually needs several hits that add up over time.`},
+
+{t:'mc',s:'HEME',tp:'Cancer complications',d:3,
+q:`A client starting chemotherapy for a bulky leukemia is at high risk for tumor lysis syndrome. The client asks why this can damage the kidneys. Which explanation is accurate?`,
+o:[[`+Breaking down so many cancer cells releases nucleic acids that become uric acid, and the uric acid and calcium phosphate form crystals that block the kidney tubules.`,`Correct. Dying cells release DNA (purines → uric acid), phosphate, and potassium. Uric acid and calcium phosphate crystals precipitate in the tubules, causing AKI, which then makes it harder to clear potassium and phosphate.`],
+[`The chemotherapy directly attacks kidney cells because they divide rapidly.`,`Kidney tubule cells are not a rapidly dividing tissue like marrow or GI lining. TLS damage comes from cell contents.`],
+[`Cancer cells travel to the kidneys and form new tumors.`,`That would be metastasis, which is not what TLS is.`],
+[`Low potassium from cell breakdown causes the kidneys to shut down.`,`Cell breakdown raises potassium; it does not lower it.`]],
+k:`Tumor lysis syndrome: high potassium, high phosphate, high uric acid, low calcium (calcium binds phosphate). Risks: dysrhythmias, tetany, seizures, and AKI from crystals in the tubules.`},
+/* ================= NEURO (15) ================= */
+{t:'sata',s:'NEURO',tp:'ICP & cerebral perfusion',d:3,
+q:`A client with a large brain contusion has an ICP of [[18 mm Hg|5–15]]. Which conditions would raise the ICP further? Select all that apply.`,
+o:[[`+PaCO2 [[56 mm Hg|35–45]] from shallow breathing`,`Correct. CO2 is a powerful cerebral vasodilator. More blood volume in the skull raises ICP.`],
+[`+SpO2 [[84%|95–100%]]`,`Correct. Hypoxemia dilates cerebral vessels and worsens cellular swelling.`],
+[`+Temperature 39.6°C (103.3°F)`,`Correct. Fever raises the brain's metabolic demand, which increases blood flow and volume.`],
+[`+Repeated coughing and straining`,`Correct. Coughing and Valsalva raise intrathoracic pressure, which slows venous drainage out of the skull.`],
+[`+The head turned sharply to one side with the neck flexed`,`Correct. Neck flexion or rotation compresses the jugular veins, trapping blood in the skull.`],
+[`Head of bed at 30 degrees with the head midline`,`This position promotes venous drainage and lowers ICP.`],
+[`PaCO2 [[38 mm Hg|35–45]]`,`A normal PaCO2 does not dilate cerebral vessels.`]],
+k:`Monro-Kellie: brain + blood + CSF share a fixed space. Anything that adds blood volume (high CO2, low O2, fever, blocked venous outflow, Valsalva) raises ICP once compensation is used up.`},
+
+{t:'mc',s:'NEURO',tp:'ICP & cerebral perfusion',d:3,
+q:`A slow-growing brain tumor reached a large size before the client had any symptoms. Then, over just a few days, the client became drowsy and confused. Which explanation is most accurate?`,
+o:[[`+At first the skull compensated by moving CSF and venous blood out. Once that reserve ran out, each small increase in volume caused a sharp rise in ICP.`,`Correct. Under the Monro-Kellie principle, early compensation keeps ICP near normal. When compliance is exhausted, the pressure-volume curve turns steep, and small changes cause rapid deterioration.`],
+[`The tumor suddenly doubled in size over a few days.`,`A slow-growing tumor rarely changes size suddenly. The loss of compensation explains the rapid change.`],
+[`The skull expanded to make room for the tumor until it could not stretch anymore.`,`The adult skull is rigid and cannot expand. Only infants with open sutures have that reserve.`],
+[`Brain tissue does not respond to pressure until it reaches a set point.`,`ICP rises because the skull's reserve is used up, not because the brain ignores pressure.`]],
+k:`The skull is a closed box. Early compensation hides an expanding mass, and late decompensation is sudden. The earliest sign of rising ICP is a change in LOC. CPP = MAP − ICP.`},
+
+{t:'mc',s:'NEURO',tp:'Parkinson\'s',d:2,
+q:`The family of a client with Parkinson's disease asks why the client falls so often even though leg strength is normal. Which explanation is accurate?`,
+o:[[`+Losing dopamine in the basal ganglia impairs the automatic reflexes that keep balance, so the client takes small shuffling steps, freezes, and cannot correct a stumble.`,`Correct. Postural instability, shuffling and festinating gait, freezing, and rigidity make falls common in later stages. Strength is preserved.`],
+[`Damage to the cerebellum causes a wide-based, staggering gait.`,`Cerebellar damage causes ataxia and intention tremor. Parkinson's is a basal ganglia disorder.`],
+[`Loss of sensation in the feet means the client cannot feel the floor.`,`Parkinson's is a motor disorder. Sensation is generally intact.`],
+[`Motor neurons in the spinal cord are dying, causing the legs to give way.`,`Motor neuron death describes ALS, which causes real weakness.`]],
+k:`Parkinson's = dopamine loss in the substantia nigra → resting tremor, rigidity, bradykinesia, postural instability. Death usually comes from falls or aspiration pneumonia.`},
+
+{t:'mc',s:'NEURO',tp:'Multiple sclerosis',d:2,
+q:`A client with multiple sclerosis has a new MRI showing an active plaque in the cerebellum. Which new finding would the nurse expect?`,
+o:[[`+A tremor that worsens as the hand reaches toward a target, plus an unsteady, wide-based gait`,`Correct. The cerebellum coordinates movement. Demyelination there causes intention tremor and ataxia. MS findings depend on where the plaque is.`],
+[`Loss of vision in one eye with pain on eye movement`,`That is optic neuritis, from a plaque on the optic nerve.`],
+[`A resting tremor that disappears with purposeful movement`,`A resting tremor is typical of Parkinson's disease.`],
+[`Muscle twitching and wasting in the hands`,`Fasciculations and atrophy are lower motor neuron signs, as in ALS. MS affects CNS myelin.`]],
+k:`MS = T-cell attack on CNS myelin, so conduction slows or fails. Signs match the plaque's location: optic nerve (vision), cerebellum (ataxia, intention tremor), spinal cord (weakness, numbness, bladder), brainstem (double vision).`},
+
+{t:'sn',s:'NEURO',tp:'Multiple sclerosis',d:3,n:3,
+q:`A 29-year-old had blurred vision in one eye 18 months ago that resolved, and now has numbness and weakness in one leg. Which three findings would most strongly support a diagnosis of multiple sclerosis? Select 3.`,
+o:[[`+MRI showing white matter plaques of different ages around the ventricles and in the spinal cord`,`Correct. Plaques in several places (dissemination in space) at different stages (dissemination in time) are the hallmark of MS.`],
+[`+Oligoclonal bands in the CSF that are not in the blood`,`Correct. They show antibody production inside the CNS.`],
+[`+Two separate episodes affecting different parts of the nervous system`,`Correct. The optic nerve episode followed by a spinal cord episode shows lesions separated in time and space.`],
+[`CSF with many neutrophils and a low glucose`,`That pattern suggests bacterial meningitis.`],
+[`EMG showing widespread fasciculations`,`Widespread fasciculations on EMG suggest motor neuron disease (ALS).`],
+[`A low vitamin B12 level`,`B12 deficiency can cause neuro symptoms, but it argues for another cause rather than MS.`]],
+k:`MS diagnosis rests on lesions separated in time and space (history plus MRI) and supporting CSF findings (oligoclonal bands).`},
+
+{t:'mc',s:'NEURO',tp:'ALS',d:3,
+q:`A client is being evaluated for possible amyotrophic lateral sclerosis. Which finding would argue AGAINST this diagnosis?`,
+o:[[`+Numbness and loss of vibration sense in both feet`,`Correct. ALS destroys only motor neurons (upper and lower). Sensory pathways are spared, so sensory loss points to another diagnosis, such as a neuropathy.`],
+[`Twitching (fasciculations) of the tongue`,`Fasciculations are a lower motor neuron sign, consistent with ALS.`],
+[`Brisk reflexes with a positive Babinski sign`,`Hyperreflexia and Babinski are upper motor neuron signs, consistent with ALS.`],
+[`Wasting of the small muscles of the hands`,`Atrophy reflects lower motor neuron loss, consistent with ALS.`]],
+k:`ALS = both upper motor neuron signs (spasticity, hyperreflexia, Babinski) and lower motor neuron signs (weakness, atrophy, fasciculations). Sensation, cognition (in most), and bowel and bladder control are spared.`},
+
+{t:'sn',s:'NEURO',tp:'Meningitis & encephalitis',d:2,n:3,
+q:`A 22-year-old has fever, headache, photophobia, and a stiff neck. The provider suspects viral (aseptic) meningitis. Which three CSF findings are expected? Select 3.`,
+o:[[`+Clear CSF`,`Correct. Viral meningitis usually leaves the CSF clear or only slightly hazy.`],
+[`+White cells that are mostly lymphocytes`,`Correct. Viruses trigger a lymphocyte-predominant response.`],
+[`+Normal CSF glucose`,`Correct. Viruses do not consume glucose the way bacteria and neutrophils do.`],
+[`Cloudy CSF with mostly neutrophils`,`Cloudy fluid with neutrophils suggests bacterial meningitis.`],
+[`Very low CSF glucose`,`Low glucose suggests bacterial meningitis, from bacteria and neutrophils consuming it.`],
+[`Gram-positive diplococci on the Gram stain`,`Organisms on the Gram stain point to bacterial meningitis (such as pneumococcus).`]],
+k:`CSF patterns. Bacterial: cloudy, neutrophils, low glucose, high protein, high opening pressure. Viral: clear, lymphocytes, normal glucose, mildly high protein.`},
+
+{t:'mc',s:'NEURO',tp:'TIA & ischemic stroke',d:3,
+q:`A client arrives 50 minutes after the sudden onset of right-sided weakness from an ischemic stroke. Why does the team treat restoring blood flow as an emergency?`,
+o:[[`+Around the core of dead tissue is a zone of underperfused but still living neurons that can be saved if flow returns quickly.`,`Correct. The ischemic penumbra survives for a limited time on collateral flow. Every minute of delay lets more of it die, so the infarct grows.`],
+[`Blood flow must be restored before the clot turns into a hemorrhage.`,`Clots can undergo hemorrhagic change, but the main reason for urgency is saving the penumbra.`],
+[`Neurons that have already died can regrow if oxygen returns within a few hours.`,`Neurons in the infarct core are dead and do not regrow.`],
+[`The clot will travel to the heart if it is not removed quickly.`,`A clot in a cerebral artery is downstream of the heart. It does not travel back.`]],
+k:`Ischemic stroke = core (dead tissue) plus penumbra (salvageable). Time is brain. A noncontrast CT first rules out bleeding before clot-dissolving treatment.`},
+
+{t:'tr',s:'NEURO',tp:'TBI',d:4,
+q:`A 17-year-old was hit in the temple by a baseball, was unconscious for about a minute, then woke up and talked normally for 2 hours. Now the client has a severe headache, is vomiting, and is hard to arouse. The right pupil is dilated and slow to react. CT shows a lens-shaped collection of blood under a fracture of the right temporal bone. Complete the statement.`,
+c:`The client most likely has {1}, as evidenced by {2} and {3}.`,
+b:[[[`+an epidural hematoma`,`Correct. A temporal fracture tears the middle meningeal artery, and arterial blood quickly strips the dura off the skull, forming a lens-shaped (biconvex) collection.`],
+    [`a chronic subdural hematoma`,`A chronic subdural hematoma comes from slow venous bleeding over weeks, usually in older adults.`],
+    [`a concussion`,`A concussion does not show bleeding on CT and does not cause a fixed, dilating pupil.`]],
+   [[`+a lucid interval between the brief loss of consciousness and the decline`,`Correct. The client wakes up after the impact, and then the expanding arterial bleed raises ICP within hours.`],
+    [`slowly worsening confusion over several weeks`,`A weeks-long decline fits a chronic subdural hematoma, not this rapid arterial bleed.`],
+    [`immediate, permanent unconsciousness`,`This client recovered consciousness before declining.`]],
+   [[`+a dilated pupil on the same side as the bleed`,`Correct. The expanding mass pushes the temporal lobe against the oculomotor nerve (CN III), a sign of herniation.`],
+    [`pinpoint pupils on both sides`,`Pinpoint pupils suggest a pons injury or opioids.`],
+    [`a dilated pupil on the side opposite the bleed`,`Pupil dilation from uncal herniation is usually on the same side as the mass.`]]],
+k:`Epidural = arterial, fast, lucid interval, lens-shaped. Subdural = venous (bridging veins), slower, crescent-shaped, common in older adults and anticoagulated clients. Both are primary injuries that drive secondary injury from high ICP.`},
+
+{t:'mc',s:'NEURO',tp:'TBI',d:3,
+q:`An 81-year-old who takes an anticoagulant bumped their head on a cabinet 3 weeks ago. Over the past week, the client has become more confused and forgetful, with headaches and an unsteady gait. Which mechanism best explains this?`,
+o:[[`+Slow venous bleeding from torn bridging veins has gradually collected between the brain and the dura (a chronic subdural hematoma).`,`Correct. Brain atrophy with age stretches the bridging veins, so minor trauma can tear them. Anticoagulation lets the slow bleed continue, and symptoms creep in over weeks.`],
+[`An artery tore at the time of injury and caused immediate unconsciousness.`,`An arterial bleed causes rapid decline within hours, not weeks.`],
+[`Alzheimer's disease has suddenly progressed.`,`Alzheimer's does not progress over a week after head trauma. A treatable bleed must be ruled out.`],
+[`A berry aneurysm ruptured into the subarachnoid space.`,`Aneurysm rupture causes a sudden "worst headache of my life," not gradual confusion.`]],
+k:`In an older adult, new confusion weeks after even minor head trauma, especially with anticoagulants, suggests a chronic subdural hematoma.`},
+
+{t:'sata',s:'NEURO',tp:'Hemorrhagic stroke & aneurysm',d:2,
+q:`A client on warfarin with an INR of [[4.8|0.8–1.1; therapeutic on warfarin 2–3]] is being monitored. Which findings would suggest bleeding inside the skull? Select all that apply.`,
+o:[[`+Sudden, severe headache`,`Correct. Blood irritates the meninges and raises ICP.`],
+[`Pupils equal, round, and briskly reactive to light`,`Normal pupils are reassuring. A dilated or sluggish pupil would suggest rising ICP pressing on cranial nerve III.`],
+[`+Increasing drowsiness`,`Correct. A declining LOC is the earliest sign of rising ICP.`],
+[`+New weakness of one arm and leg`,`Correct. Blood compressing or destroying brain tissue causes focal deficits that match its location.`],
+[`A mild, pressing headache on both sides that improves with acetaminophen`,`This pattern fits a tension headache, not intracranial bleeding.`],
+[`Bruising on the forearms`,`Bruising reflects the high INR, but it does not show bleeding inside the skull.`]],
+k:`Intracranial bleeding: sudden severe headache, vomiting, falling LOC, focal deficits, and seizures; with subarachnoid hemorrhage, a stiff neck. Hypertension, anticoagulants, and aneurysms are major risk factors.`},
+
+{t:'cz',s:'NEURO',tp:'Spinal cord injury',d:3,
+q:`A nurse is explaining spinal cord injuries to a new graduate. Complete the statement.`,
+c:`A complete injury means {1}. An incomplete injury means {2}. An injury at C3 to C5 threatens breathing because {3}.`,
+b:[[[`+there is no motor or sensory function below the level of injury, including the lowest sacral segments`,`Correct. A complete injury cuts off all signals across the injury site.`],
+    [`the spinal cord has been cut all the way through`,`A complete injury is defined by function, not by whether the cord is physically severed.`],
+    [`both arms and legs are affected`,`Involvement of all four limbs depends on the level (cervical), not on whether the injury is complete.`]],
+   [[`+some motor or sensory function is preserved below the level of injury`,`Correct. Some pathways still cross the injury, so recovery potential is greater.`],
+    [`the client will fully recover within weeks`,`Recovery after an incomplete injury varies and is often only partial.`],
+    [`only the bones are injured, not the cord`,`An incomplete injury is still a cord injury.`]],
+   [[`+the phrenic nerve, which controls the diaphragm, comes from those levels`,`Correct. "C3, 4, 5 keeps the diaphragm alive." Injuries at or above this level can cause respiratory failure.`],
+    [`the intercostal muscles are controlled at C3 to C5`,`The intercostal muscles are controlled by thoracic nerves. They are lost with any cervical injury, but the diaphragm depends on C3–C5.`],
+    [`swelling at that level blocks the trachea`,`The trachea is not inside the spinal canal. The threat is loss of diaphragm innervation.`]]],
+k:`Loss is below the level of injury. Cervical = tetraplegia; thoracic and lumbar = paraplegia. C3–C5 = diaphragm. Injury at T6 or higher risks neurogenic shock early and autonomic dysreflexia later.`},
+
+{t:'sata',s:'NEURO',tp:'Seizures',d:3,
+q:`A client has been in generalized tonic-clonic status epilepticus for 20 minutes. Which complications result from the prolonged seizure activity? Select all that apply.`,
+o:[[`+Hypoxemia from ineffective breathing`,`Correct. Sustained muscle contraction and loss of airway control impair ventilation while oxygen demand is very high.`],
+[`+Lactic acidosis`,`Correct. Muscles working nonstop outrun their oxygen supply and switch to anaerobic metabolism.`],
+[`+Hyperthermia`,`Correct. Continuous muscle activity generates heat.`],
+[`+Dark urine from muscle breakdown with a risk of kidney injury`,`Correct. Rhabdomyolysis releases myoglobin, which can damage the kidney tubules.`],
+[`+Permanent neuron injury`,`Correct. Prolonged excessive firing causes excitotoxic injury and cell death even when oxygen is supported.`],
+[`Hypothermia`,`Continuous muscle activity raises body temperature.`],
+[`Respiratory alkalosis from hyperventilation`,`During status epilepticus, ventilation is impaired, so CO2 rises (respiratory acidosis) on top of lactic acidosis.`]],
+k:`Status epilepticus = a seizure lasting 5 minutes or longer, or repeated seizures without recovery in between. Danger comes from hypoxia, acidosis, hyperthermia, rhabdomyolysis, and excitotoxic neuron injury.`},
+
+{t:'mc',s:'NEURO',tp:'Seizures',d:3,
+q:`A client's seizure begins with twitching of the right hand. The twitching spreads up the right arm to the face, and then the client loses consciousness and stiffens and jerks in all four limbs. Which explanation is correct?`,
+o:[[`+The seizure began in one area of the left motor cortex and then spread to involve both hemispheres.`,`Correct. This is a focal-onset seizure that became a bilateral tonic-clonic seizure. Spread along the motor strip matches the march from hand to arm to face, and awareness is lost once both hemispheres are involved.`],
+[`The seizure was generalized from the start, because it ended with jerking of all four limbs.`,`A generalized seizure involves both hemispheres from onset. A focal start shows it began in one area.`],
+[`The seizure began in the right motor cortex, because the right hand twitched first.`,`The motor cortex controls the opposite side of the body, so right-hand twitching starts in the left hemisphere.`],
+[`This was an absence seizure followed by fainting.`,`Absence seizures are brief staring spells without a motor march or tonic-clonic activity.`]],
+k:`Focal seizures start in one area, and signs match that area (the opposite side of the body). They can spread to both hemispheres and become bilateral tonic-clonic seizures. Generalized seizures involve both hemispheres from onset.`},
+
+{t:'mc',s:'NEURO',tp:'Autonomic dysfunction',d:3,
+q:`A client with type 1 diabetes for 24 years has had three UTIs this year. The client reports a weak urine stream and rarely feels the urge to urinate. A bladder scan after voiding shows [[450 mL|<100 mL]]. Which explanation is most accurate?`,
+o:[[`+Autonomic neuropathy has damaged the nerves that sense bladder filling and trigger it to contract, so urine is retained and stagnant urine grows bacteria.`,`Correct. This is a neurogenic bladder. Without sensation of fullness and with weak detrusor contraction, the bladder overfills and empties poorly, and the residual urine favors infection.`],
+[`High glucose in the urine has scarred the urethra closed.`,`Glucose in urine feeds bacteria, but it does not scar the urethra.`],
+[`The kidneys are producing less urine because of nephropathy.`,`The problem is emptying, not production. 450 mL remains after voiding.`],
+[`An enlarged prostate is blocking the outlet.`,`Prostate enlargement can cause retention, but loss of the urge to void in long-standing diabetes points to autonomic neuropathy.`]],
+k:`Diabetic autonomic neuropathy affects many organs: resting tachycardia, orthostatic hypotension, gastroparesis, neurogenic bladder (retention, UTIs), anhidrosis, and silent MI.`},
+]};
+</script>
+<script>
+(function(){
+'use strict';
+var SYS = {
+  GI:{name:'GI', long:'Gastrointestinal', bp:'26–34%', target:15},
+  ENDO:{name:'Endocrine & Pancreas', long:'Endocrine & Pancreas', bp:'18–24%', target:10},
+  HEME:{name:'Hematology & Neoplasia', long:'Hematology & Neoplasia', bp:'18–24%', target:10},
+  NEURO:{name:'Neuro', long:'Neurological', bp:'26–34%', target:15}
+};
+var SYS_ORDER = ['GI','ENDO','HEME','NEURO'];
+var DIFF = {1:'Easy',2:'Medium',3:'Hard',4:'Very hard'};
+var TYPE = {
+  mc:{name:'Multiple choice', max:1, instr:'Select one answer.'},
+  sata:{name:'Select all that apply', max:2, instr:'Select all that apply.'},
+  sn:{name:'Select N', max:2, instr:''},
+  cz:{name:'Drop-down cloze', max:2, instr:'Choose one option for each drop-down.'},
+  dy:{name:'Rationale dyad', max:2, instr:'Choose one option for each drop-down. Both must be correct to earn points.'},
+  tr:{name:'Rationale triad', max:3, instr:'Choose one option for each drop-down.'}
+};
+var KEY = 'pathoFinalGroupExam4.v1';
+var MAXP = 6;
+var app = document.getElementById('app');
+var tip = document.getElementById('tip');
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+// [[value|ref]] -> lab chip ; **x** -> bold ; table rows "||a|b||"
+function fmt(s){
+  if(s==null) return '';
+  var h = esc(s);
+  h = h.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, function(_,v,r){ return '<span class="lab">'+v+'<span class="ref">ref '+r+'</span></span>'; });
+  h = h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  h = h.replace(/\n/g,'<br>');
+  return h;
+}
+function stemHtml(s){
+  // support simple tables: lines starting with | are table rows; first row = header
+  var lines = s.split('\n'), out = [], tbl = null;
+  function flush(){ if(tbl){ out.push('<div class="tablewrap"><table>'+tbl.join('')+'</table></div>'); tbl=null; } }
+  lines.forEach(function(l){
+    if(/^\|/.test(l)){
+      var cells = l.replace(/^\||\|$/g,'').match(/(\[\[[^\]]*\]\]|[^|])+/g) || [];
+      if(!tbl){ tbl=[]; tbl.push('<tr>'+cells.map(function(c){return '<th>'+fmt(c.trim())+'</th>';}).join('')+'</tr>'); }
+      else tbl.push('<tr>'+cells.map(function(c){return '<td>'+fmt(c.trim())+'</td>';}).join('')+'</tr>');
+    } else { flush(); if(l.trim()) out.push('<p>'+fmt(l)+'</p>'); }
+  });
+  flush();
+  return out.join('');
+}
+function seeded(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return function(){ h+=0x6D2B79F5; var t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+function perm(n, key){ var a=[]; for(var i=0;i<n;i++) a.push(i); var r=seeded(key); for(var j=n-1;j>0;j--){ var k=Math.floor(r()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; } return a; }
+function isRight(o){ return o[0].charAt(0)==='+'; }
+function otext(o){ return isRight(o) ? o[0].slice(1) : o[0]; }
+function r2(x){ return Math.round(x*100)/100; }
+function pct(p,m){ return m ? Math.round(p/m*1000)/10 : 0; }
+function fmtPts(x){ return (Math.round(x*100)/100).toString(); }
+
+
+
+/* ---------- exam prep ---------- */
+var E = window.EXAM4;
+E.qs.forEach(function(q,i){ q.id='g4q'+(i+1); q.max = q.t==='sata' ? q.o.filter(isRight).length : TYPE[q.t].max; if(q.t==='sn') q.q=q.q.replace(/\s*Select \d\.\s*$/,''); });
+E.list = perm(E.qs.length,'order-group-exam-4').map(function(i){ return E.qs[i]; });
+var N = E.list.length;
+function isCloze(q){ return q.t==='cz'||q.t==='dy'||q.t==='tr'; }
+
+function score(q, r){
+  if(r==null) return 0;
+  if(q.t==='mc') return isRight(q.o[r]) ? 1 : 0;
+  if(q.t==='sata'){
+    var nC = q.o.filter(isRight).length, c=0, w=0;
+    r.forEach(function(i){ if(isRight(q.o[i])) c++; else w++; });
+    return Math.max(0,c-w);
+  }
+  if(q.t==='sn'){ var cc=0; r.forEach(function(i){ if(isRight(q.o[i])) cc++; }); return r2(cc/q.n*2); }
+  var ok = q.b.map(function(bl,i){ return r[i]!=null && r[i]>=0 && isRight(bl[r[i]]); });
+  if(q.t==='cz'){ return r2(ok.filter(Boolean).length/ok.length*2); }
+  if(q.t==='dy'){ return (ok[0]&&ok[1]) ? 2 : 0; }
+  if(q.t==='tr'){ return (ok[0]?1:0) + ((ok[0]&&ok[1])?1:0) + ((ok[0]&&ok[2])?1:0); }
+  return 0;
+}
+function scoreNote(q, r, pts){
+  if(q.t==='sata'){
+    var nC=q.o.filter(isRight).length,c=0,w=0; r.forEach(function(i){ if(isRight(q.o[i])) c++; else w++; });
+    return 'NCLEX +/− scoring: '+c+' correct pick'+(c===1?'':'s')+' minus '+w+' incorrect pick'+(w===1?'':'s')+' = '+Math.max(0,c-w)+' of '+nC+' possible.';
+  }
+  if(q.t==='sn'){ var cc=0; r.forEach(function(i){ if(isRight(q.o[i])) cc++; }); return '0/1 scoring: '+cc+' of '+q.n+' picks correct. Wrong picks earn 0 but do not subtract.'; }
+  if(q.t==='cz'){ var k=q.b.filter(function(bl,i){return r[i]>=0&&isRight(bl[r[i]]);}).length; return '0/1 scoring per drop-down: '+k+' of '+q.b.length+' correct.'; }
+  if(q.t==='dy') return 'Rationale scoring: the dyad earns credit only when both drop-downs are correct.';
+  if(q.t==='tr') return 'Rationale scoring: 1 pt for the condition, plus 1 pt for each finding that is correctly paired with a correct condition.';
+  return '';
+}
+
+
+
+/* ---------- storage ---------- */
+function blank(){ return {players:[], resp:{}, rev:{}, cur:0, phase:'setup', started:null, ended:null}; }
+function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s && s.players) return s; }catch(e){} return blank(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+var S = load();
+var draftNames = S.players.length ? S.players.slice() : ['',''];
+function R(q){ if(!S.resp[q.id]) S.resp[q.id]={}; return S.resp[q.id]; }
+
+/* ---------- helpers for group ---------- */
+var LET='ABCDEFGHIJ', let2='abcdefghij';
+function optOrder(q){ return perm(q.o.length, q.id); }
+function blankOrders(q){ return q.b.map(function(bl,bi){ return perm(bl.length, q.id+'-b'+bi); }); }
+function pColor(pi){ return 'var(--p'+(pi+1)+')'; }
+function pDot(pi){ return '<i class="pdot" style="background:'+pColor(pi)+'"></i>'; }
+function ansLabel(q, r){
+  if(r==null) return '<span class="muted">No answer</span>';
+  if(q.t==='mc'){ return LET.charAt(optOrder(q).indexOf(r)); }
+  if(q.t==='sata'||q.t==='sn'){ if(!r.length) return '<span class="muted">No answer</span>'; var o=optOrder(q); return r.map(function(i){ return LET.charAt(o.indexOf(i)); }).sort().join(', '); }
+  var bo=blankOrders(q); return r.map(function(x,bi){ return (bi+1)+(x>=0?let2.charAt(bo[bi].indexOf(x)):'–'); }).join(' · ');
+}
+function revealedList(){ return E.list.filter(function(q){ return S.rev[q.id]; }); }
+function playerStats(pi){
+  var res={pts:0,max:0,n:0,sys:{},topic:{},diff:{},type:{},missed:[],sataWrong:0,sataPicks:0};
+  SYS_ORDER.forEach(function(k){ res.sys[k]=[0,0]; });
+  E.list.forEach(function(q,idx){
+    if(!S.rev[q.id]) return;
+    var r=(S.resp[q.id]||{})[pi], p=score(q,r);
+    res.n++; res.pts+=p; res.max+=q.max; res.sys[q.s][0]+=p; res.sys[q.s][1]+=q.max;
+    var tk=q.s+'|'+q.tp; if(!res.topic[tk]) res.topic[tk]=[0,0,0]; res.topic[tk][0]+=p; res.topic[tk][1]+=q.max; res.topic[tk][2]++;
+    if(!res.diff[q.d]) res.diff[q.d]=[0,0]; res.diff[q.d][0]+=p; res.diff[q.d][1]+=q.max;
+    if(!res.type[q.t]) res.type[q.t]=[0,0]; res.type[q.t][0]+=p; res.type[q.t][1]+=q.max;
+    if(p<q.max) res.missed.push(idx);
+    if(q.t==='sata' && r){ r.forEach(function(i){ res.sataPicks++; if(!isRight(q.o[i])) res.sataWrong++; }); }
+  });
+  res.pts=r2(res.pts); return res;
+}
+function verdict(p){
+  if(p>=85) return ['On track','var(--good)','Strong, consistent understanding. Keep sharpening the hard and very hard items.'];
+  if(p>=77) return ['Near the passing line','var(--accent)','Right around the score most nursing programs require to pass an exam (about 77–80%; check your syllabus). Close the gaps below to build a margin.'];
+  if(p>=65) return ['Below the passing line','var(--warn)','Targeted review will move this quickly. Start with the topics flagged below.'];
+  return ['Needs foundational review','var(--bad)','Go back to the mechanism → cues → complications chain for the topics below.'];
+}
+function chipSys(k){ return '<span class="chip sys-'+k+'"><span class="dot"></span>'+SYS[k].name+'</span>'; }
+function diffChip(d){ return '<span class="chip d'+d+'"><span class="bars">'+[1,2,3,4].map(function(i){return '<i class="'+(i<=d?'on':'')+'" style="height:'+(3+i*2)+'px"></i>';}).join('')+'</span>'+DIFF[d]+'</span>'; }
+
+/* ---------- routing ---------- */
+var view={name: S.phase==='exam' ? 'exam' : (S.phase==='results' ? 'results' : 'setup')};
+var resTab = 'group';
+function go(v){ view=v; hideTip(); render(); window.scrollTo(0,0); }
+function render(){
+  if(view.name==='setup') renderSetup();
+  else if(view.name==='exam') renderExam(false);
+  else if(view.name==='review') renderExam(true);
+  else if(view.name==='results') renderResults();
+  linkTerms(app);
+}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+  var h='<header class="masthead"><div class="eyebrow">NURA 340 · Pathophysiology · Final exam</div><h1>Patho Final Group Exam</h1>'+
+    '<p>Practice Exam 4, built for study groups. One person shares their screen and enters everyone\'s answers. The answer and a rationale for every option appear only after everyone has locked in, and each person gets their own score and feedback at the end. None of these 50 questions repeat Exams 1–3.</p></header>';
+  h+='<div class="blueprint">'+SYS_ORDER.map(function(k){ return '<div class="bp sys-'+k+'"><b>'+SYS[k].name+'</b><span>'+SYS[k].target+' questions · blueprint '+SYS[k].bp+'</span></div>'; }).join('')+'</div>';
+  var inProg = S.phase==='exam' && S.players.length;
+  if(inProg){
+    var nr=revealedList().length;
+    h+='<section class="panel resume"><div><h2>Session in progress</h2><p class="muted">'+S.players.map(esc).join(', ')+' · '+nr+' of '+N+' questions revealed</p></div><div class="row"><button class="btn primary" id="resume">Resume session</button><button class="btn" id="endnow">End and see results</button></div></section>';
+  } else if(S.phase==='results' && S.players.length){
+    h+='<section class="panel resume"><div><h2>Last session</h2><p class="muted">'+S.players.map(esc).join(', ')+'</p></div><div class="row"><button class="btn primary" id="lastres">See results</button></div></section>';
+  }
+  h+='<section class="panel"><div><h2>'+(inProg?'Or start a new session':'Who\'s playing?')+'</h2><p class="muted">Add 1 to 6 people. Names only show on this screen.</p></div><div class="names">';
+  draftNames.forEach(function(n,i){
+    h+='<div class="namerow">'+pDot(i)+'<label class="sr" for="pn'+i+'">Player '+(i+1)+' name</label><input id="pn'+i+'" data-n="'+i+'" type="text" maxlength="18" autocomplete="off" placeholder="Player '+(i+1)+'" value="'+esc(n)+'">'+
+       (draftNames.length>1?'<button class="btn ghost" data-rm="'+i+'" aria-label="Remove player '+(i+1)+'">Remove</button>':'')+'</div>';
+  });
+  h+='</div><div class="row">'+(draftNames.length<MAXP?'<button class="btn" id="add">+ Add player</button>':'<span class="muted">6 players is the maximum.</span>')+'<span class="spacer"></span><button class="btn primary" id="start">Start exam</button></div><div id="startnote"></div></section>';
+  h+='<details class="panel"><summary>How group mode and scoring work</summary><ul class="scoring-list">'+
+    '<li><b>Each question:</b> read it together, then tap each person\'s answer on their row. Press <b>Reveal answer</b> to show the correct answer, every rationale, who picked what, and each person\'s points.</li>'+
+    '<li><b>Back button and jump list:</b> go back to any revealed question to see it again with its rationales. Made a mistake entering someone\'s answer? Use <b>Edit answers</b> on that question.</li>'+
+    '<li><b>Multiple choice</b> (1 pt). <b>Select all that apply</b> (1 pt per correct answer, NCLEX +/−: each wrong pick takes 1 away, never below zero). <b>Select N</b> (2 pts, credit per correct pick). <b>Drop-down cloze</b> (2 pts, credit per correct drop-down). <b>Dyad</b> (2 pts, both must be right). <b>Triad</b> (3 pts, 1 for the condition plus 1 for each finding paired with it).</li>'+
+    '<li><b>Ending early:</b> you can stop at any point. Scores count only the questions you revealed.</li>'+
+    '</ul><p class="muted">Lab values show their normal range next to them, the way the NCLEX does. Dotted-underlined terms show a definition on hover or tap. Progress is saved in this browser, so a refresh won\'t lose the session.</p></details>';
+  app.innerHTML='<div class="stack">'+h+'</div>';
+  app.querySelectorAll('input[data-n]').forEach(function(inp){ inp.addEventListener('input',function(){ draftNames[+inp.getAttribute('data-n')]=inp.value; });
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); var nx=app.querySelector('#pn'+(+inp.getAttribute('data-n')+1)); if(nx) nx.focus(); else document.getElementById('start').click(); } }); });
+  app.querySelectorAll('[data-rm]').forEach(function(b){ b.onclick=function(){ draftNames.splice(+b.getAttribute('data-rm'),1); render(); }; });
+  var add=document.getElementById('add'); if(add) add.onclick=function(){ draftNames.push(''); render(); var l=app.querySelector('#pn'+(draftNames.length-1)); if(l) l.focus(); };
+  document.getElementById('start').onclick=function(){
+    var names=draftNames.map(function(n,i){ n=(n||'').trim(); return n || ('Player '+(i+1)); });
+    var lower=names.map(function(n){return n.toLowerCase();});
+    if(lower.some(function(n,i){ return lower.indexOf(n)!==i; })){ document.getElementById('startnote').innerHTML='<p class="warnline">Two players have the same name. Give each person a different name so their scores don\'t get mixed up.</p>'; return; }
+    if(inProg && !document.getElementById('start').getAttribute('data-ok')){
+      document.getElementById('startnote').innerHTML='<div class="confirm"><span>Starting over clears the session in progress.</span><button class="btn" id="okstart">Start new session</button><button class="btn ghost" id="nostart">Cancel</button></div>';
+      document.getElementById('okstart').onclick=function(){ document.getElementById('start').setAttribute('data-ok','1'); document.getElementById('start').click(); };
+      document.getElementById('nostart').onclick=function(){ document.getElementById('startnote').innerHTML=''; };
+      return;
+    }
+    S=blank(); S.players=names; S.phase='exam'; S.started=Date.now(); draftNames=names.slice(); save(); go({name:'exam'});
+  };
+  var rs=document.getElementById('resume'); if(rs) rs.onclick=function(){ go({name:'exam'}); };
+  var en=document.getElementById('endnow'); if(en) en.onclick=finish;
+  var lr=document.getElementById('lastres'); if(lr) lr.onclick=function(){ go({name:'results'}); };
+}
+
+/* ---------- exam ---------- */
+function ready(q,r){
+  if(r==null) return false;
+  if(q.t==='mc') return true;
+  if(q.t==='sata') return r.length>0;
+  if(q.t==='sn') return r.length===q.n;
+  return r.every(function(x){ return x!=null && x>=0; });
+}
+function firstOpen(){ for(var i=0;i<N;i++){ if(!S.rev[E.list[i].id]) return i; } return N-1; }
+function scoreboard(){
+  var tot=revealedList();
+  return '<div class="board">'+S.players.map(function(n,pi){ var p=0,m=0; tot.forEach(function(q){ p+=score(q,(S.resp[q.id]||{})[pi]); m+=q.max; });
+    return '<span class="pchip">'+pDot(pi)+'<b>'+esc(n)+'</b><span class="pts">'+fmtPts(p)+(m?' / '+m:'')+'</span>'+(m?'<span class="pct">'+pct(p,m)+'%</span>':'')+'</span>'; }).join('')+'</div>';
+}
+function whoPicked(q, test){
+  var resp=S.resp[q.id]||{}, names=[];
+  S.players.forEach(function(n,pi){ if(test(resp[pi])) names.push('<span>'+pDot(pi)+esc(n)+'</span>'); });
+  return names.length ? '<div class="who">'+names.join('')+'</div>' : '';
+}
+function renderOptsGroup(q, done){
+  var order=optOrder(q), h='<div class="opts">';
+  order.forEach(function(i,pos){
+    var o=q.o[i], right=isRight(o), cls='opt static '+(q.t==='mc'?'radio':'check');
+    if(done) cls += right ? ' right' : '';
+    var picks = done ? whoPicked(q, function(r){ return r!=null && (q.t==='mc' ? r===i : r.indexOf(i)>-1); }) : '';
+    h+='<div class="'+cls+'"><span class="line"><span class="mark letter" aria-hidden="true">'+LET.charAt(pos)+'</span><span>'+fmt(otext(o))+(done&&right?'<br><span class="tag">Correct answer</span>':'')+'</span></span>'+
+       (done? picks + '<span class="rat'+(right?'':' dim')+'">'+fmt(o[1])+'</span>' : '')+'</div>';
+  });
+  return h+'</div>';
+}
+function renderClozeGroup(q, done){
+  var bo=blankOrders(q);
+  var html=fmt(q.c).replace(/\{(\d)\}/g,function(_,d){ var bi=+d-1;
+    if(done){ var ci=-1; q.b[bi].forEach(function(o,k){ if(isRight(o)) ci=k; }); return '<span class="filled">'+esc(otext(q.b[bi][ci]))+'</span>'; }
+    return '<span class="blankslot">Drop-down '+d+'</span>'; });
+  var h='<div class="cloze">'+html+'</div>';
+  h+='<div class="blankrats">'+q.b.map(function(bl,bi){
+    return '<div class="blankrat"><div><b>Drop-down '+(bi+1)+' choices</b></div><ul class="choices">'+bo[bi].map(function(oi,pos){ var o=bl[oi], right=isRight(o);
+      var picks = done ? whoPicked(q,function(r){ return r && r[bi]===oi; }) : '';
+      return '<li class="'+(done&&right?'ok':'')+'"><b>'+let2.charAt(pos)+') '+(done&&right?'✓ ':'')+esc(otext(o))+'</b>'+(done?picks+'<div class="crat">'+fmt(o[1])+'</div>':'')+'</li>'; }).join('')+'</ul></div>';
+  }).join('')+'</div>';
+  return h;
+}
+function respPanel(q){
+  var resp=R(q), h='<section class="panel resp"><div class="row"><h3>Enter each person\'s answer</h3><span class="spacer"></span><span class="muted" style="font-size:.9rem">'+(q.t==='sn'?'Pick '+q.n+' per person':TYPE[q.t].instr)+'</span></div>';
+  var order = isCloze(q) ? null : optOrder(q), bo = isCloze(q) ? blankOrders(q) : null;
+  S.players.forEach(function(n,pi){
+    var r=resp[pi], ok=ready(q,r);
+    h+='<div class="prow"><div class="pname">'+pDot(pi)+'<b>'+esc(n)+'</b></div><div class="pbtns">';
+    if(!isCloze(q)){
+      order.forEach(function(oi,pos){ var on = r!=null && (q.t==='mc' ? r===oi : r.indexOf(oi)>-1);
+        h+='<button class="lbtn'+(on?' on':'')+'" data-p="'+pi+'" data-o="'+oi+'" aria-pressed="'+on+'" aria-label="'+esc(n)+': option '+LET.charAt(pos)+'">'+LET.charAt(pos)+'</button>'; });
+    } else {
+      q.b.forEach(function(bl,bi){ h+='<span class="bgroup"><span class="blab">'+(bi+1)+'</span>';
+        bo[bi].forEach(function(oi,pos){ var on = r && r[bi]===oi;
+          h+='<button class="lbtn sm'+(on?' on':'')+'" data-p="'+pi+'" data-b="'+bi+'" data-o="'+oi+'" aria-pressed="'+!!on+'" aria-label="'+esc(n)+': drop-down '+(bi+1)+' choice '+let2.charAt(pos)+'">'+let2.charAt(pos)+'</button>'; });
+        h+='</span>'; });
+    }
+    h+='</div><div class="pstate '+(ok?'ok':'')+'">'+(ok?'✓ Locked':'Waiting')+'</div></div>';
+  });
+  var missing=S.players.filter(function(n,pi){ return !ready(q,resp[pi]); });
+  h+='<div class="row" style="margin-top:12px"><span class="muted" id="waitnote">'+(missing.length? (missing.length===S.players.length?'Waiting for answers.':'Still waiting on '+missing.map(esc).join(', ')+'.') : 'Everyone is locked in.')+'</span><span class="spacer"></span>'+
+     '<button class="btn primary" id="reveal">'+(missing.length && missing.length<S.players.length ? 'Reveal anyway' : 'Reveal answer')+'</button></div>'+
+     (missing.length===S.players.length?'':'')+'</section>';
+  return h;
+}
+function qResults(q){
+  var resp=S.resp[q.id]||{};
+  var h='<section class="panel"><h3>Points on this question</h3><div class="tablewrap"><table class="topics"><tr><th>Person</th><th>Answer</th><th>Points</th></tr>';
+  S.players.forEach(function(n,pi){ var r=resp[pi], p=score(q,r), cls=p>=q.max?'good':(p>0?'warn':'bad');
+    h+='<tr><td>'+pDot(pi)+' '+esc(n)+'</td><td class="num">'+ansLabel(q,r)+'</td><td class="num" style="color:var(--'+cls+');font-weight:700">'+fmtPts(p)+' / '+q.max+'</td></tr>'; });
+  h+='</table></div>'+(q.t!=='mc'?'<p class="muted" style="font-size:.88rem">'+scoreRule(q)+'</p>':'')+'</section>';
+  return h;
+}
+function scoreRule(q){
+  if(q.t==='sata') return 'NCLEX +/− scoring: 1 point per correct pick, minus 1 per incorrect pick, never below zero.';
+  if(q.t==='sn') return '0/1 scoring: credit for each correct pick, no penalty for wrong ones.';
+  if(q.t==='cz') return '0/1 scoring per drop-down.';
+  if(q.t==='dy') return 'Rationale scoring: both drop-downs must be correct to earn points.';
+  if(q.t==='tr') return 'Rationale scoring: 1 point for the condition, plus 1 point for each finding paired with a correct condition.';
+  return '';
+}
+function renderExam(isReview){
+  if(isReview){ S.cur=view.i; }
+  if(S.cur>=N) S.cur=N-1;
+  var q=E.list[S.cur], done=!!S.rev[q.id], nr=revealedList().length;
+  var h='<div class="topbar"><div class="row">'+
+    (isReview?'<button class="btn ghost" id="toRes">← Back to results</button>':'<button class="btn ghost" id="exit">← Save &amp; exit</button>')+
+    '<span class="spacer"></span><b style="font-family:var(--display)">'+(isReview?'Review':'Group exam')+'</b><span class="muted">Question '+(S.cur+1)+' of '+N+'</span></div>'+
+    (isReview?'':'<div class="progress"><i style="width:'+(nr/N*100)+'%"></i></div>'+scoreboard())+'</div>';
+  h+='<article class="qcard"><div class="qmeta">'+diffChip(q.d)+(done?chipSys(q.s)+'<span class="chip">'+esc(q.tp)+'</span>':'')+'<span class="spacer"></span><span class="qtype">'+TYPE[q.t].name+'</span></div>';
+  h+='<div class="stem">'+stemHtml(q.q)+'</div>';
+  h+='<div class="instr">'+(q.t==='sn'?'Select '+q.n+'.':TYPE[q.t].instr)+'</div>';
+  h+= isCloze(q) ? renderClozeGroup(q, done) : renderOptsGroup(q, done);
+  if(done && q.k) h+='<div class="takeaway"><b>Key point:</b> '+fmt(q.k)+'</div>';
+  h+='</article>';
+  if(!done && !isReview) h+=respPanel(q);
+  if(done) h+=qResults(q);
+  if(isReview){
+    h+='<div class="navrow"><button class="btn" id="rb" '+(view.i===0?'disabled':'')+'>← Previous</button><span class="spacer"></span><button class="btn primary" id="rn" '+(view.i>=N-1?'disabled':'')+'>Next →</button></div>';
+  } else {
+    h+='<div class="navrow"><button class="btn" id="back" '+(S.cur===0?'disabled':'')+'>← Back</button>'+(done?'<button class="btn ghost" id="edit">Edit answers</button>':'')+'<span class="spacer"></span>';
+    if(done){ if(S.cur<N-1) h+='<button class="btn primary" id="next">'+(S.rev[E.list[S.cur+1].id]?'Next question →':'Next question →')+'</button>'; else h+='<button class="btn primary" id="finish">See everyone\'s results</button>'; }
+    h+='</div>';
+    h+='<div class="row" style="margin-top:8px"><span class="spacer"></span><button class="btn ghost" id="finish2">End exam now ('+nr+' of '+N+' revealed)</button></div><div id="endbox"></div>';
+    h+='<details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Jump to a question</summary><div class="navgrid">'+
+      E.list.map(function(qq,i){ var d=S.rev[qq.id], reach = d || i===firstOpen();
+        var c=''; if(d){ var tot=0,mx=0; S.players.forEach(function(n,pi){ tot+=score(qq,(S.resp[qq.id]||{})[pi]); mx+=qq.max; }); var f=mx?tot/mx:0; c=f>=0.77?'full':(f>0.4?'part':'zero'); }
+        return '<button data-j="'+i+'" class="'+c+(i===S.cur?' cur':'')+'" '+(reach?'':'disabled')+' aria-label="Question '+(i+1)+'">'+(i+1)+'</button>'; }).join('')+
+      '</div><p class="muted" style="font-size:.85rem;margin-top:6px">Colors show how the group did. Revealed questions open with their rationales; unrevealed questions open in order.</p></details>';
+  }
+  app.innerHTML=h;
+  bindExam(q, done, isReview);
+}
+function bindExam(q, done, isReview){
+  function on(id,fn){ var el=document.getElementById(id); if(el) el.onclick=fn; }
+  if(isReview){
+    on('toRes',function(){ go({name:'results'}); });
+    on('rb',function(){ go({name:'review',i:view.i-1}); });
+    on('rn',function(){ go({name:'review',i:view.i+1}); });
+    return;
+  }
+  on('exit',function(){ save(); go({name:'setup'}); });
+  on('back',function(){ S.cur=Math.max(0,S.cur-1); save(); go(view); });
+  on('next',function(){ S.cur++; save(); go(view); });
+  on('finish',finish);
+  on('finish2',function(){
+    var box=document.getElementById('endbox');
+    box.innerHTML='<div class="confirm" style="margin-top:8px"><span>End now? Scores will count only the '+revealedList().length+' revealed question'+(revealedList().length===1?'':'s')+'.</span><button class="btn" id="endyes">End and see results</button><button class="btn ghost" id="endno">Keep going</button></div>';
+    on('endyes',finish); on('endno',function(){ box.innerHTML=''; });
+  });
+  on('edit',function(){ delete S.rev[q.id]; save(); render(); });
+  on('reveal',function(){ S.rev[q.id]=true; save(); render(); });
+  app.querySelectorAll('[data-j]').forEach(function(b){ b.onclick=function(){ S.cur=+b.getAttribute('data-j'); save(); go(view); }; });
+  if(done) return;
+  app.querySelectorAll('.lbtn').forEach(function(b){ b.addEventListener('click',function(){
+    var pi=+b.getAttribute('data-p'), oi=+b.getAttribute('data-o'), resp=R(q), r=resp[pi];
+    if(q.t==='mc'){ resp[pi] = (r===oi) ? undefined : oi; if(resp[pi]===undefined) delete resp[pi]; }
+    else if(isCloze(q)){ var bi=+b.getAttribute('data-b'); var a=(r||q.b.map(function(){return -1;})).slice(); a[bi] = a[bi]===oi ? -1 : oi; resp[pi]=a; }
+    else { var a2=(r||[]).slice(), k=a2.indexOf(oi); if(k>-1) a2.splice(k,1); else { if(q.t==='sn' && a2.length>=q.n) a2.shift(); a2.push(oi); } resp[pi]=a2; }
+    save();
+    var y=window.scrollY; render(); window.scrollTo(0,y);
+    var again=app.querySelector('.lbtn[data-p="'+pi+'"][data-o="'+oi+'"]'+(b.getAttribute('data-b')!=null?'[data-b="'+b.getAttribute('data-b')+'"]':'')); if(again) again.focus({preventScroll:true});
+  }); });
+}
+function finish(){ S.phase='results'; S.ended=Date.now(); save(); resTab='group'; go({name:'results'}); }
+
+/* ---------- results ---------- */
+function ring(P,color,size){
+  var C=2*Math.PI*54, off=C*(1-P/100);
+  return '<svg class="ring" style="width:'+size+'px;height:'+size+'px" viewBox="0 0 132 132" aria-label="'+P+' percent"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--sunk)" stroke-width="14"/><circle cx="66" cy="66" r="54" fill="none" stroke="'+color+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 66 66)"/><text x="66" y="74" text-anchor="middle" font-size="28">'+P+'%</text></svg>';
+}
+function cellColor(p){ return p>=77?'good':(p>=60?'warn':'bad'); }
+function renderResults(){
+  if(!S.players.length){ go({name:'setup'}); return; }
+  var nr=revealedList().length;
+  var stats=S.players.map(function(n,pi){ return playerStats(pi); });
+  var h='<div class="row"><button class="btn ghost" id="home">← Start screen</button></div>';
+  h+='<header class="masthead"><div class="eyebrow">Practice Exam 4 · Group results</div><h1>How everyone did</h1><p>'+nr+' of '+N+' questions played'+(nr<N?' (scores count only the questions you revealed)':'')+'. Pick a name for that person\'s feedback.</p></header>';
+  if(!nr){ h+='<section class="panel"><p>No questions were revealed, so there is nothing to score yet.</p><div class="row"><button class="btn primary" id="backin">Back to the exam</button></div></section>'; app.innerHTML='<div class="stack">'+h+'</div>'; document.getElementById('home').onclick=function(){ go({name:'setup'}); }; document.getElementById('backin').onclick=function(){ S.phase='exam'; save(); go({name:'exam'}); }; return; }
+  h+='<div class="tabs" role="tablist"><button role="tab" class="tab'+(resTab==='group'?' on':'')+'" data-tab="group" aria-selected="'+(resTab==='group')+'">Group overview</button>'+
+     S.players.map(function(n,pi){ return '<button role="tab" class="tab'+(resTab===String(pi)?' on':'')+'" data-tab="'+pi+'" aria-selected="'+(resTab===String(pi))+'">'+pDot(pi)+esc(n)+'</button>'; }).join('')+'</div>';
+  if(resTab==='group') h+=groupView(stats); else h+=personView(+resTab, stats[+resTab]);
+  h+='<div class="row"><button class="btn" id="reviewAll">Review every question</button><span class="spacer"></span><button class="btn" id="again">New session, same people</button><button class="btn primary" id="fresh">New session</button></div>';
+  app.innerHTML='<div class="stack">'+h+'</div>';
+  document.getElementById('home').onclick=function(){ go({name:'setup'}); };
+  app.querySelectorAll('[data-tab]').forEach(function(b){ b.onclick=function(){ resTab=b.getAttribute('data-tab'); render(); }; });
+  app.querySelectorAll('[data-rev]').forEach(function(b){ b.onclick=function(){ go({name:'review', i:+b.getAttribute('data-rev')}); }; });
+  document.getElementById('reviewAll').onclick=function(){ go({name:'review', i:0}); };
+  document.getElementById('again').onclick=function(){ var p=S.players.slice(); S=blank(); S.players=p; S.phase='exam'; S.started=Date.now(); save(); go({name:'exam'}); };
+  document.getElementById('fresh').onclick=function(){ draftNames=S.players.slice(); go({name:'setup'}); };
+}
+function groupView(stats){
+  var order=S.players.map(function(n,pi){ return pi; }).sort(function(a,b){ return pct(stats[b].pts,stats[b].max)-pct(stats[a].pts,stats[a].max); });
+  var h='<section class="panel"><h2>Leaderboard</h2><div class="leader">';
+  order.forEach(function(pi,rank){ var s=stats[pi], P=pct(s.pts,s.max), v=verdict(P);
+    h+='<button class="lrow" data-tab="'+pi+'"><span class="rank">'+(rank+1)+'</span>'+pDot(pi)+'<span class="lname">'+esc(S.players[pi])+'</span><span class="lbar"><i style="width:'+P+'%;background:'+v[1]+'"></i><span class="goal" style="left:77%"></span></span><span class="lpct">'+P+'%</span><span class="lpts muted">'+fmtPts(s.pts)+'/'+s.max+'</span></button>'; });
+  h+='</div><p class="muted" style="font-size:.88rem">The marker on each bar is 77%. Select a row for that person\'s feedback.</p></section>';
+  // section grid
+  h+='<section class="panel"><div><h2>By study guide section</h2><p class="muted">Percent of points earned in each section.</p></div><div class="tablewrap"><table class="topics grid"><tr><th>Person</th>'+SYS_ORDER.map(function(k){ return '<th class="sys-'+k+'">'+SYS[k].name+'</th>'; }).join('')+'</tr>';
+  S.players.forEach(function(n,pi){ var s=stats[pi]; h+='<tr><td>'+pDot(pi)+' '+esc(n)+'</td>'+SYS_ORDER.map(function(k){ var x=s.sys[k]; if(!x[1]) return '<td class="num muted">–</td>'; var p=pct(x[0],x[1]); return '<td class="num cell-'+cellColor(p)+'">'+p+'%</td>'; }).join('')+'</tr>'; });
+  // group avg row
+  h+='<tr class="avg"><td><b>Group average</b></td>'+SYS_ORDER.map(function(k){ var tp=0,tm=0; stats.forEach(function(s){ tp+=s.sys[k][0]; tm+=s.sys[k][1]; }); if(!tm) return '<td class="num muted">–</td>'; var p=pct(tp,tm); return '<td class="num cell-'+cellColor(p)+'"><b>'+p+'%</b></td>'; }).join('')+'</tr></table></div></section>';
+  // toughest questions
+  var qs=E.list.map(function(q,i){ if(!S.rev[q.id]) return null; var t=0,m=0; S.players.forEach(function(n,pi){ t+=score(q,(S.resp[q.id]||{})[pi]); m+=q.max; }); return {q:q,i:i,p:pct(t,m)}; }).filter(Boolean).sort(function(a,b){ return a.p-b.p || b.q.d-a.q.d; });
+  var tough=qs.filter(function(x){ return x.p<77; }).slice(0,6);
+  h+='<section class="panel"><div><h2>Questions the group found hardest</h2><p class="muted">Worth talking through together. Select one to review it with rationales.</p></div>';
+  if(!tough.length) h+='<p>The group scored 77% or better on every question played. Nice work.</p>';
+  else h+='<div class="tough">'+tough.map(function(x){ return '<button class="trow" data-rev="'+x.i+'"><span class="tnum">Q'+(x.i+1)+'</span>'+chipSys(x.q.s)+'<span class="ttp">'+esc(x.q.tp)+'</span><span class="spacer"></span><span class="tp cell-'+cellColor(x.p)+'">'+x.p+'% of points</span></button>'; }).join('')+'</div>';
+  // shared weak topics
+  var tAgg={}; stats.forEach(function(s){ Object.keys(s.topic).forEach(function(tk){ if(!tAgg[tk]) tAgg[tk]=[0,0]; tAgg[tk][0]+=s.topic[tk][0]; tAgg[tk][1]+=s.topic[tk][1]; }); });
+  var weakG=Object.keys(tAgg).map(function(tk){ var sp=tk.split('|'); return {sys:sp[0],tp:sp[1],pc:pct(tAgg[tk][0],tAgg[tk][1])}; }).filter(function(t){ return t.pc<77; }).sort(function(a,b){ return a.pc-b.pc; }).slice(0,5);
+  if(weakG.length) h+='<p class="muted" style="margin-top:4px">Topics to review as a group: '+weakG.map(function(t){ return '<b style="color:var(--ink)">'+esc(t.tp)+'</b> ('+t.pc+'%)'; }).join(', ')+'.</p>';
+  h+='</section>';
+  return h;
+}
+function personView(pi, s){
+  var P=pct(s.pts,s.max), v=verdict(P), name=esc(S.players[pi]);
+  var h='<section class="panel person" style="border-top:4px solid '+pColor(pi)+'"><div class="eyebrow">Feedback for '+name+'</div><div class="scorehero">'+ring(P,v[1],132)+
+    '<div class="stack" style="gap:6px"><div class="verdict" style="color:'+v[1]+'">'+v[0]+'</div><div><b>'+fmtPts(s.pts)+' of '+s.max+' points</b> · '+s.n+' questions</div><p class="muted">'+v[2]+'</p></div></div></section>';
+  // sections
+  var secs=SYS_ORDER.filter(function(k){ return s.sys[k][1]; });
+  h+='<section class="panel"><div><h2>By study guide section</h2><p class="muted">The marker on each bar is 77%.</p></div><div class="secbars">'+
+    secs.map(function(k){ var x=s.sys[k], p=pct(x[0],x[1]); return '<div class="secbar sys-'+k+'"><div class="name"><b style="color:var(--ink)">'+SYS[k].name+'</b> <span class="muted" style="font-size:.85rem">'+fmtPts(x[0])+'/'+x[1]+' pts</span></div><div class="track"><i style="width:'+p+'%"></i><span class="goal" style="left:77%"></span></div><div class="val">'+p+'%</div></div>'; }).join('')+'</div>';
+  var rank=secs.slice().sort(function(a,b){ return pct(s.sys[b][0],s.sys[b][1])-pct(s.sys[a][0],s.sys[a][1]); });
+  if(rank.length>1) h+='<p>Strongest: <b>'+SYS[rank[0]].name+'</b> ('+pct(s.sys[rank[0]][0],s.sys[rank[0]][1])+'%). Needs the most work: <b>'+SYS[rank[rank.length-1]].name+'</b> ('+pct(s.sys[rank[rank.length-1]][0],s.sys[rank[rank.length-1]][1])+'%).</p>';
+  h+='</section>';
+  // focus topics
+  var topics=Object.keys(s.topic).map(function(tk){ var t=s.topic[tk], sp=tk.split('|'); return {sys:sp[0],tp:sp[1],p:t[0],m:t[1],n:t[2],pc:pct(t[0],t[1])}; });
+  var weak=topics.filter(function(t){ return t.pc<77; }).sort(function(a,b){ return a.pc-b.pc || b.m-a.m; });
+  h+='<section class="panel"><div><h2>What '+name+' should study next</h2><p class="muted">Topics that cost the most points, worst first, with the study guide questions to work through.</p></div><div class="focus">';
+  if(!weak.length) h+='<p>Every topic scored 77% or better. Retake on a different day, or review the missed questions below.</p>';
+  weak.slice(0,5).forEach(function(t){ var g=(window.GUIDE||{})[t.tp]||{};
+    h+='<div class="focusitem sys-'+t.sys+'"><div class="row"><b style="color:var(--ink)">'+esc(t.tp)+'</b>'+chipSys(t.sys)+'<span class="spacer"></span><span class="muted" style="font-family:var(--mono);font-size:.85rem">'+fmtPts(t.p)+'/'+t.m+' pts</span></div>'+
+      (g.focus?'<p>'+fmt(g.focus)+'</p>':'')+(g.qs?'<ul>'+g.qs.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'')+'</div>'; });
+  if(weak.length>5) h+='<p class="muted">Also below 77%: '+weak.slice(5).map(function(t){ return esc(t.tp); }).join(', ')+'.</p>';
+  h+='</div></section>';
+  // test-taking insight
+  var tips=[];
+  var fm=Object.keys(s.type).map(function(t){ return {t:t,p:pct(s.type[t][0],s.type[t][1])}; }).sort(function(a,b){ return a.p-b.p; });
+  if(fm.length>1 && fm[0].p<fm[fm.length-1].p-10) tips.push('Lowest question format: <b>'+TYPE[fm[0].t].name+'</b> ('+fm[0].p+'%), versus '+fm[fm.length-1].p+'% on '+TYPE[fm[fm.length-1].t].name.toLowerCase()+'.');
+  if(s.sataPicks && s.sataWrong/s.sataPicks>0.3) tips.push(Math.round(s.sataWrong/s.sataPicks*100)+'% of select-all-that-apply picks were wrong. Under +/− scoring a wrong pick cancels a right one, so pick an option only if you can explain why it fits.');
+  var dH=(s.diff[3]||[0,0]), dV=(s.diff[4]||[0,0]), dE=(s.diff[1]||[0,0]), dM=(s.diff[2]||[0,0]);
+  var easyP=pct(dE[0]+dM[0],dE[1]+dM[1]), hardP=pct(dH[0]+dV[0],dH[1]+dV[1]);
+  if(dE[1]+dM[1] && dH[1]+dV[1]) tips.push('Easy and medium questions: '+easyP+'%. Hard and very hard: '+hardP+'%.'+(easyP<77?' Missing easier items usually means a content gap, so start with the topics above.':(hardP<65?' The foundation is there; practice applying mechanisms to complex cases.':'')));
+  if(tips.length) h+='<section class="panel"><h2>Test-taking notes</h2><ul class="scoring-list">'+tips.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul></section>';
+  // missed
+  h+='<section class="panel"><h2>Questions '+name+' missed</h2>'+(s.missed.length?'<p class="muted">Select one to see it again with every rationale.</p><div class="navgrid">'+s.missed.map(function(i){ var q=E.list[i], p=score(q,(S.resp[q.id]||{})[pi]); return '<button data-rev="'+i+'" class="'+(p>0?'part':'zero')+'">'+(i+1)+'</button>'; }).join('')+'</div>':'<p>No missed questions.</p>')+'</section>';
+  return h;
+}
+
+/* ---------- glossary tooltips ---------- */
+var G = window.GLOSS || {}, gRe=null, gMap={};
+(function(){
+  var keys=Object.keys(G); keys.forEach(function(k){ gMap[k.toLowerCase()]=k; });
+  keys.sort(function(a,b){ return b.length-a.length; });
+  if(!keys.length) return;
+  var src = keys.map(function(k){ return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|');
+  gRe = new RegExp('(^|[^A-Za-z0-9])('+src+')(?![A-Za-z0-9])','gi');
+})();
+function linkTerms(root){
+  if(!gRe) return;
+  var scopes = root.querySelectorAll('.qcard, .focusitem');
+  scopes.forEach(function(scope){
+    var used={}, walker=document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+      var p=n.parentNode; while(p && p!==scope){ if(p.nodeName==='SELECT'||p.nodeName==='OPTION'||(p.classList&&(p.classList.contains('term')||p.classList.contains('ref')||p.classList.contains('chip')||p.classList.contains('tag')||p.classList.contains('qtype')))) return NodeFilter.FILTER_REJECT; p=p.parentNode; }
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text=node.nodeValue, out=[], last=0, m, changed=false; gRe.lastIndex=0;
+      while((m=gRe.exec(text))){
+        var term=m[2], key=gMap[term.toLowerCase()];
+        // abbreviations (contain an uppercase letter in the key beyond the first) must match case
+        if(!key){ continue; }
+        // abbreviations (two or more capitals, e.g. ALL, ICP, SpO2) must match exactly so "all" or "ms" never link
+        if(/[A-Z].*[A-Z]/.test(key) && term!==key) continue;
+        if(used[key]) continue;
+        used[key]=true; changed=true;
+        var start=m.index+m[1].length;
+        out.push(document.createTextNode(text.slice(last,start)));
+        var sp=document.createElement('span'); sp.className='term'; sp.tabIndex=0; sp.setAttribute('data-term',key); sp.textContent=term; out.push(sp);
+        last=start+term.length;
+      }
+      if(!changed) return;
+      out.push(document.createTextNode(text.slice(last)));
+      var frag=document.createDocumentFragment(); out.forEach(function(x){frag.appendChild(x);}); node.parentNode.replaceChild(frag,node);
+    });
+  });
+}
+var lastPointer='mouse', tipFor=null;
+document.addEventListener('pointerdown',function(e){ lastPointer=e.pointerType||'mouse'; if(tipFor && !(e.target.closest&&e.target.closest('.term'))) hideTip(); },true);
+function showTip(el){
+  var k=el.getAttribute('data-term'); tip.innerHTML='<b>'+esc(k)+'</b>'+esc(G[k]); tip.hidden=false; tipFor=el;
+  var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, vw=window.innerWidth;
+  var left=Math.min(Math.max(12, r.left + r.width/2 - tw/2), vw - tw - 12);
+  var top = r.top - th - 8; if(top<8) top = r.bottom + 8;
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+function hideTip(){ tip.hidden=true; tipFor=null; }
+document.addEventListener('mouseover',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(t && lastPointer==='mouse') showTip(t); });
+document.addEventListener('mouseout',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(t && lastPointer==='mouse') hideTip(); });
+document.addEventListener('focusin',function(e){ if(e.target.classList&&e.target.classList.contains('term')) showTip(e.target); });
+document.addEventListener('focusout',function(e){ if(e.target.classList&&e.target.classList.contains('term')) hideTip(); });
+document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(!t) return;
+  if(lastPointer!=='mouse'){ e.preventDefault(); e.stopPropagation(); if(tipFor===t) hideTip(); else showTip(t); } },true);
+window.addEventListener('scroll',function(){ if(tipFor && lastPointer==='mouse') hideTip(); else if(tipFor) showTip(tipFor); },{passive:true});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') hideTip(); });
+
+
+render();
+})();
+</script>
+
+</body></html>

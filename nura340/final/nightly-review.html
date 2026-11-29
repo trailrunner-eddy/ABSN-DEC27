@@ -1,0 +1,685 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>.hubnav{max-width:900px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 14px system-ui,-apple-system,sans-serif}.hubnav a{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px solid transparent}.hubnav a:hover{opacity:1;border-bottom-color:currentColor}.hubnav a[aria-current]{opacity:1;border-bottom-color:currentColor}</style><nav class="hubnav" aria-label="Study hub"><a href="../../index.html#course/nura340">← Study hub</a><a href="index.html">Study lab</a><a href="practice-exams.html">Practice exams</a><a href="group-exam.html">Group exam</a><a href="nightly-review.html" aria-current="page">Nightly review</a></nav>
+<title>Patho Final Nightly Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, sticky unit bar, each exam-guide question is a Q→A row inside its disorder block */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --ink:#15232b; --muted:#56676f; --line:#d9e1e5;
+  --accent:#0b6e75; --accent-soft:#e1f0f1;
+  --gi:#a2560d; --endo:#6a3fa0; --heme:#b0223a; --neuro:#1f5fae;
+  --warn-bg:#fdf1ef; --warn:#a3291b; --lab-bg:#eef3f5; --lab:#33505c;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171b; --surface:#16222a; --ink:#e3ebee; --muted:#9db0b8; --line:#2a3a43;
+  --accent:#5cc3ca; --accent-soft:#18363a;
+  --gi:#f0a35e; --endo:#b896ec; --heme:#f27a8d; --neuro:#7fb1f5;
+  --warn-bg:#3a1d1a; --warn:#ff9c8f; --lab-bg:#1d2e36; --lab:#a9c7d3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b; --surface:#16222a; --ink:#e3ebee; --muted:#9db0b8; --line:#2a3a43;
+  --accent:#5cc3ca; --accent-soft:#18363a;
+  --gi:#f0a35e; --endo:#b896ec; --heme:#f27a8d; --neuro:#7fb1f5;
+  --warn-bg:#3a1d1a; --warn:#ff9c8f; --lab-bg:#1d2e36; --lab:#a9c7d3; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto}
+header.top{padding-block:28px 12px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,40px);line-height:1.1;margin:.2em 0 .3em;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 14px;max-width:62ch}
+.blue{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.bp{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.bp b{font-family:var(--display);font-size:17px}
+.bp span{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bp.gi b{color:var(--gi)}.bp.endo b{color:var(--endo)}.bp.heme b{color:var(--heme)}.bp.neuro b{color:var(--neuro)}
+.howto{font-size:14px;color:var(--muted);margin:10px 0 0}
+.howto strong{color:var(--ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font:600 14px var(--display);letter-spacing:.02em;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.tools input[type=search]{font:14px var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:170px;max-width:100%}
+.toggle{font:14px var(--body);display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+.prog{font-family:var(--mono);font-size:12px;color:var(--muted)}
+section.unit{margin-top:34px}
+.unit-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--uc);padding-bottom:6px}
+.unit-h h2{font-family:var(--display);font-size:28px;margin:0;color:var(--uc)}
+.unit-h span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.unit.gi{--uc:var(--gi)}.unit.endo{--uc:var(--endo)}.unit.heme{--uc:var(--heme)}.unit.neuro{--uc:var(--neuro)}
+.know{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--uc);border-radius:6px;padding:12px 14px;margin:14px 0}
+.know h3{font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--uc)}
+.know ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.know li{font-size:15px}
+.grp{margin-top:26px}
+.grp h3{font-family:var(--display);font-size:21px;margin:0}
+.connect{font-size:13px;color:var(--muted);margin:2px 0 8px;font-family:var(--mono)}
+.qa{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.qa input[type=checkbox]{margin-top:5px;width:16px;height:16px;accent-color:var(--accent)}
+.q{font-weight:600;margin:0}
+.a{grid-column:2;margin:0;min-width:0}
+.reveal{grid-column:2;justify-self:start;font:13px var(--body);border:1px dashed var(--line);background:transparent;color:var(--accent);border-radius:6px;padding:4px 10px;cursor:pointer}
+body.quiz .qa:not(.open) .a{display:none}
+body:not(.quiz) .reveal{display:none}
+body.quiz .qa.open .reveal{display:none}
+.qa.done .q{color:var(--muted)}
+.mini{font-size:15px;color:var(--ink);background:var(--warn-bg);border-radius:6px;padding:8px 12px;margin:8px 0 0}
+.mini b{color:var(--warn)}
+.lab{white-space:normal}
+.rng{font-family:var(--mono);font-size:11.5px;background:var(--lab-bg);color:var(--lab);border-radius:4px;padding:1px 5px;margin-left:4px;white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.term{all:unset;cursor:help;border-bottom:1.5px dotted var(--accent);color:inherit}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pop{position:fixed;z-index:20;max-width:300px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#pop b{display:block;font-family:var(--display);font-size:15px;margin-bottom:2px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty{color:var(--muted);padding:20px 0}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+@media (max-width:560px){.tools{margin-left:0;width:100%}.tools input[type=search]{flex:1}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">NURS 340 · Final exam · Monday</div>
+    <h1>Patho Final Nightly Review</h1>
+    <p class="lede">Every question from the 340 Final Exam Study Guide, answered from your four section guides in 2–3 sentences of mechanism. Read it once a night: if you know the <em>why</em>, you can work out the multiple-choice and select-all answers.</p>
+    <div class="blue">
+      <div class="bp gi"><b>GI</b><span>26–34% of questions</span></div>
+      <div class="bp neuro"><b>Neuro</b><span>26–34% of questions</span></div>
+      <div class="bp endo"><b>Endocrine &amp; Pancreas</b><span>18–24% of questions</span></div>
+      <div class="bp heme"><b>Heme &amp; Neoplasia</b><span>18–24% of questions</span></div>
+    </div>
+    <p class="howto"><strong>Formats:</strong> multiple choice, select all, select N, drop-down cloze, rationale dyads/triads. <strong>For every disorder:</strong> mechanism → physiologic change → cues → complications → priority. Tap dotted terms for definitions; lab ranges sit next to each lab. <span id="rt"></span></p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="Filter">
+    <div class="tabs" id="tabs"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search (e.g. ammonia)" aria-label="Search the guide">
+      <label class="toggle"><input type="checkbox" id="quiz"> Self-test</label>
+      <span class="prog" id="prog"></span>
+    </div>
+  </div>
+
+  <main id="main"></main>
+  <footer>Sources: 340 Final Exam Study Guide plus your GI, Endocrine, Heme &amp; Neoplasia, and Neuro section guides (built from the lectures). Lab ranges are typical adult values; your program's chart may differ slightly. Checkboxes save on this device only.</footer>
+</div>
+<div id="pop" role="tooltip" hidden></div>
+
+<script>
+/* ---------- Lab ranges: {key} or {key|label} in text ---------- */
+const LABS={
+hgb:["Hgb","F 12–16, M 14–18 g/dL"],hct:["Hct","F 37–47%, M 42–52%"],mcv:["MCV","80–100 fL"],retic:["reticulocytes","0.5–2.0%"],
+wbc:["WBC","5,000–10,000/mm³"],anc:["ANC","2,500–8,000/mm³"],plt:["platelets","150,000–400,000/mm³"],
+ferritin:["ferritin","F 10–150, M 12–300 ng/mL"],iron:["serum iron","60–170 mcg/dL"],tibc:["TIBC","250–450 mcg/dL"],b12:["B12","200–900 pg/mL"],
+ldh:["LDH","100–190 U/L"],pt:["PT","11–12.5 sec"],inr:["INR","0.8–1.1"],aptt:["aPTT","30–40 sec"],
+bun:["BUN","10–20 mg/dL"],creat:["creatinine","F 0.5–1.1, M 0.6–1.2 mg/dL"],
+na:["Na⁺","135–145 mEq/L"],k:["K⁺","3.5–5.0 mEq/L"],ca:["Ca²⁺","9.0–10.5 mg/dL"],phos:["phosphate","3.0–4.5 mg/dL"],uric:["uric acid","F 2.7–7.3, M 4.0–8.5 mg/dL"],
+ph:["pH","7.35–7.45"],hco3:["HCO₃⁻","22–26 mEq/L"],paco2:["PaCO₂","35–45 mm Hg"],osm:["serum osmolality","275–295 mOsm/kg"],
+bili:["bilirubin","0.3–1.0 mg/dL"],ast:["AST","0–35 U/L"],alt:["ALT","4–36 U/L"],alp:["ALP","30–120 U/L"],alb:["albumin","3.5–5.0 g/dL"],nh3:["ammonia","15–45 mcg/dL"],
+crp:["CRP","< 1.0 mg/dL"],lipase:["lipase","0–160 U/L"],amylase:["amylase","30–110 U/L"],
+glu:["glucose","fasting 70–99 mg/dL"],fbg:["fasting glucose","70–99 mg/dL"],a1c:["A1C","< 5.7%"],cpep:["C-peptide","0.5–2.0 ng/mL"],
+tsh:["TSH","0.4–4.0 mIU/L"],ft4:["free T4","0.8–1.8 ng/dL"],cort:["cortisol","AM 5–23 mcg/dL"],acth:["ACTH","AM 10–60 pg/mL"],aldo:["aldosterone","4–31 ng/dL (upright)"],
+icp:["ICP","5–15 mm Hg"],cpp:["CPP","60–100 mm Hg"],map:["MAP","70–100 mm Hg"],
+op:["opening pressure","10–20 cm H₂O"],csfwbc:["CSF WBC","0–5 cells/µL"],csfglu:["CSF glucose","50–80 mg/dL"],csfprot:["CSF protein","15–45 mg/dL"]
+};
+
+/* ---------- Glossary (auto-linked once per answer) ---------- */
+const GL={
+"LES":"Lower esophageal sphincter: muscle ring that keeps stomach contents out of the esophagus.",
+"GERD":"Gastroesophageal reflux disease: reflux that causes recurring symptoms or injury.",
+"PUD":"Peptic ulcer disease: ulcers in the stomach or duodenum.",
+"NSAIDs":"Nonsteroidal anti-inflammatory drugs (ibuprofen, naproxen, aspirin). Block COX and prostaglandins.",
+"H. pylori":"Helicobacter pylori: bacterium living in stomach mucus; a major cause of gastritis and ulcers.",
+"prostaglandins":"Local chemical messengers; in the stomach they maintain mucus, bicarbonate, and blood flow.",
+"Barrett's esophagus":"Lower esophageal lining changes to an acid-resistant cell type after chronic reflux; raises cancer risk.",
+"stricture":"Narrowing of a tube (like the esophagus or bowel) from scar tissue.",
+"dysphagia":"Difficulty swallowing.",
+"odynophagia":"Painful swallowing.",
+"EoE":"Eosinophilic esophagitis: allergic inflammation of the esophagus with eosinophils in the tissue.",
+"hematemesis":"Vomiting blood.",
+"melena":"Black, tarry stool from digested blood (upper GI source).",
+"hematochezia":"Bright red or maroon blood from the rectum (usually lower GI source).",
+"Mallory-Weiss tears":"Tears at the esophagus–stomach junction from forceful vomiting.",
+"varices":"Enlarged, fragile veins (esophagus, stomach) from portal hypertension; can rupture and bleed massively.",
+"portal hypertension":"High pressure in the portal vein system because blood can't flow easily through a scarred liver.",
+"peritonitis":"Inflammation of the abdominal lining, usually from leaked GI contents or infection.",
+"perforation":"A hole through the full wall of an organ.",
+"ischemia":"Inadequate blood flow, so tissue doesn't get enough oxygen.",
+"necrosis":"Tissue death.",
+"third spacing":"Fluid shifting out of blood vessels into spaces where it can't circulate (bowel wall, abdomen, tissues).",
+"hypovolemia":"Low circulating blood volume.",
+"pseudomembranes":"Plaques of inflammatory debris on the colon lining in severe C. diff.",
+"toxic megacolon":"Inflamed colon dilates and stops moving; high risk of perforation.",
+"fecalith":"Hardened piece of stool.",
+"McBurney's point":"Spot in the RLQ, one-third of the way from the hip bone to the navel; classic appendicitis tenderness.",
+"diverticula":"Small pouches pushing out through weak spots in the colon wall.",
+"fistulas":"Abnormal tunnels between two organs or an organ and the skin.",
+"adhesions":"Bands of scar tissue in the abdomen, usually after surgery.",
+"paralytic ileus":"Bowel stops moving with no physical blockage.",
+"strangulated":"Blood supply to a section of bowel is cut off.",
+"IBS":"Irritable bowel syndrome: gut-brain disorder of motility and sensitivity with no tissue damage.",
+"IBD":"Inflammatory bowel disease: Crohn's disease and ulcerative colitis.",
+"skip lesions":"Patchy areas of disease with normal tissue between (Crohn's).",
+"transmural":"Through the full thickness of the wall.",
+"tenesmus":"Constant feeling of needing to pass stool.",
+"UC":"Ulcerative colitis.",
+"CCK":"Cholecystokinin: hormone released when fat enters the intestine; makes the gallbladder contract.",
+"cholecystitis":"Inflammation of the gallbladder, usually from a stone blocking the cystic duct.",
+"cholangitis":"Infection of the bile ducts.",
+"steatorrhea":"Bulky, greasy, foul-smelling stools from poorly digested fat.",
+"stercobilin":"Bilirubin breakdown product that makes stool brown.",
+"hepatocytes":"Liver cells.",
+"HBsAg":"Hepatitis B surface antigen: marker of current hepatitis B infection.",
+"anti-HBs":"Antibody to hepatitis B surface antigen: shows immunity (vaccine or recovery).",
+"fibrosis":"Scar tissue replacing normal tissue.",
+"MASLD":"Metabolic dysfunction-associated steatotic liver disease (fatty liver from metabolic causes).",
+"ascites":"Fluid collecting in the abdominal cavity.",
+"oncotic pressure":"The pull that proteins (mainly albumin) exert to keep fluid inside blood vessels.",
+"hydrostatic pressure":"Fluid pressure pushing outward from inside vessels.",
+"hepatic encephalopathy":"Confusion up to coma from ammonia and toxins the liver can't clear.",
+"asterixis":"Flapping tremor of the hands when wrists are extended; sign of hepatic encephalopathy.",
+"jaundice":"Yellow skin and sclera from high bilirubin.",
+"T1DM":"Type 1 diabetes: autoimmune beta-cell destruction, no insulin.",
+"T2DM":"Type 2 diabetes: insulin resistance, later beta-cell decline.",
+"beta cells":"Islet cells in the pancreas that make insulin.",
+"osmotic diuresis":"Glucose in the urine pulls water with it, increasing urine output.",
+"polyuria":"Excessive urination.",
+"polydipsia":"Excessive thirst.",
+"polyphagia":"Excessive hunger.",
+"DKA":"Diabetic ketoacidosis: no insulin → ketones → metabolic acidosis.",
+"HHS":"Hyperosmolar hyperglycemic state: extreme glucose and dehydration with little or no ketosis.",
+"ketones":"Acids made by the liver when it burns fat for fuel.",
+"Kussmaul":"Deep, rapid breathing that blows off CO₂ to offset metabolic acidosis.",
+"nephropathy":"Kidney damage.",
+"retinopathy":"Retina damage.",
+"neuropathy":"Nerve damage.",
+"acinar cells":"Pancreatic cells that make digestive enzymes.",
+"autodigestion":"The pancreas being digested by its own activated enzymes.",
+"trypsin":"Protein-digesting pancreatic enzyme; its early activation starts pancreatitis.",
+"TRH":"Thyrotropin-releasing hormone (hypothalamus) → stimulates TSH.",
+"TSH":"Thyroid-stimulating hormone (anterior pituitary) → stimulates the thyroid.",
+"negative feedback":"Enough of a hormone turns down the signal that makes it; too little turns it up.",
+"Hashimoto's":"Autoimmune destruction of the thyroid → hypothyroidism.",
+"Graves'":"Autoimmune antibodies stimulate the TSH receptor → hyperthyroidism.",
+"thyroid storm":"Life-threatening hyperthyroid crisis: high fever, marked tachycardia, mental status change.",
+"myxedema coma":"Life-threatening severe hypothyroidism: hypothermia, slow breathing, decreased consciousness.",
+"atrial fibrillation":"Atria quiver instead of contracting; blood pools and can clot (stroke risk).",
+"ACTH":"Adrenocorticotropic hormone (anterior pituitary) → stimulates cortisol.",
+"ADH":"Antidiuretic hormone: tells kidneys to conserve water.",
+"diabetes insipidus":"Not enough ADH (or kidney response) → large amounts of dilute urine.",
+"bitemporal hemianopia":"Loss of outer (peripheral) vision in both eyes from pressure on the optic chiasm.",
+"adenoma":"Benign glandular tumor.",
+"RAAS":"Renin-angiotensin-aldosterone system: kidney-driven system that raises BP and controls aldosterone.",
+"striae":"Stretch marks; wide and purple in Cushing's.",
+"buffalo hump":"Fat pad on the upper back from excess cortisol.",
+"dexamethasone suppression":"Test giving a steroid that should shut down cortisol; in Cushing's cortisol stays high.",
+"hyperpigmentation":"Darkened skin; in Addison's from high ACTH/MSH.",
+"MSH":"Melanocyte-stimulating hormone: shares a precursor with ACTH; darkens skin.",
+"adrenal crisis":"Sudden severe cortisol (± aldosterone) deficiency → shock.",
+"hematopoietic stem cells":"Marrow cells that can become any blood cell.",
+"megakaryocytes":"Large marrow cells that break into platelets.",
+"erythropoietin":"EPO: kidney hormone that stimulates RBC production.",
+"thrombopoietin":"TPO: liver hormone that stimulates platelet production.",
+"pancytopenia":"Low RBCs, WBCs, and platelets together.",
+"microcytic":"Small red cells (low MCV).",
+"macrocytic":"Large red cells (high MCV).",
+"hypochromic":"Pale red cells with less hemoglobin.",
+"hypersegmented neutrophils":"Neutrophils with too many nuclear lobes; sign of B12 or folate deficiency.",
+"intrinsic factor":"Protein made by stomach parietal cells; needed to absorb B12.",
+"pernicious anemia":"Autoimmune loss of intrinsic factor → B12 deficiency.",
+"hepcidin":"Liver hormone that blocks iron absorption and traps iron in storage; rises with inflammation.",
+"hemolysis":"Destruction of red blood cells.",
+"HbS":"Hemoglobin S: abnormal hemoglobin that polymerizes and sickles when it releases oxygen.",
+"autosomal recessive":"Two copies of the gene are needed for disease; one copy = carrier (trait).",
+"vaso-occlusion":"Blockage of small blood vessels (by sickled cells).",
+"dactylitis":"Painful swelling of hands and feet; often the first sickle cell crisis in infants.",
+"acute chest syndrome":"Sickling in lung vessels: fever, chest pain, new infiltrate, hypoxia. Top cause of sickle cell death.",
+"splenic sequestration":"Blood suddenly pools in the spleen; Hgb drops fast, risk of shock.",
+"aplastic crisis":"Marrow temporarily stops making RBCs (often parvovirus); low retics.",
+"functional asplenia":"Spleen no longer works (repeated infarcts); high risk from encapsulated bacteria.",
+"blasts":"Immature blood cells; should not be in normal blood.",
+"ALL":"Acute lymphoblastic leukemia (most common childhood cancer).",
+"AML":"Acute myeloid leukemia (older adults; can follow MDS or chemo).",
+"CLL":"Chronic lymphocytic leukemia (older adults; slow).",
+"CML":"Chronic myeloid leukemia (Philadelphia chromosome; can turn into blast crisis).",
+"Philadelphia chromosome":"Chromosome 9;22 swap that defines CML.",
+"leukostasis":"Huge numbers of leukemic cells clog small vessels: SOB, confusion, vision changes.",
+"febrile neutropenia":"Fever with low neutrophils; emergency because infection can spread fast.",
+"neutropenia":"Low neutrophils (ANC below 2,500; severe below 500).",
+"Reed-Sternberg cells":"Large 'owl's eye' cells that define Hodgkin lymphoma.",
+"B symptoms":"Unexplained fever, drenching night sweats, unintentional weight loss.",
+"MDS":"Myelodysplastic neoplasms: defective stem cells → ineffective blood cell production.",
+"ineffective hematopoiesis":"Marrow is busy, but cells develop abnormally and die before reaching the blood.",
+"von Willebrand factor":"Protein that bridges platelets to injured vessel walls.",
+"ITP":"Immune thrombocytopenia: antibodies coat platelets, spleen removes them.",
+"HIT":"Heparin-induced thrombocytopenia: antibodies activate platelets → low count with clotting.",
+"petechiae":"Pinpoint red-purple spots from tiny bleeds.",
+"purpura":"Larger purple patches of bleeding under the skin.",
+"essential thrombocythemia":"Marrow disorder (myeloproliferative neoplasm) making too many platelets.",
+"COX-1":"Enzyme platelets need to make thromboxane A2; aspirin blocks it permanently.",
+"thromboxane A2":"Chemical that makes platelets aggregate.",
+"uremic":"From waste products that build up in kidney failure.",
+"apoptosis":"Programmed cell death.",
+"proto-oncogenes":"Normal growth-promoting genes; mutated = oncogenes (stuck gas pedal).",
+"tumor suppressor genes":"Genes that halt division and trigger repair or apoptosis (the brakes), e.g., p53.",
+"angiogenesis":"Growth of new blood vessels.",
+"metastasis":"Cancer spread to a distant site through blood or lymph.",
+"cachexia":"Wasting of muscle and fat from cancer-related cytokines.",
+"tumor lysis syndrome":"Rapid cancer cell breakdown releases K⁺, phosphate, and uric acid → dysrhythmias and AKI.",
+"AKI":"Acute kidney injury.",
+"GABA":"Main inhibitory neurotransmitter in the brain.",
+"glutamate":"Main excitatory neurotransmitter; in excess it kills neurons.",
+"focal seizure":"Seizure starting in one area of one hemisphere.",
+"status epilepticus":"Seizure ≥ 5 min, or repeated seizures without recovery between.",
+"postictal":"Recovery period after a seizure: confusion, fatigue, sleepiness.",
+"aura":"Warning sensation before a seizure; actually a small focal seizure.",
+"excitotoxic":"Neuron death from too much glutamate and calcium entry.",
+"autoregulation":"Cerebral vessels constrict or dilate on their own to keep blood flow steady.",
+"TIA":"Transient ischemic attack: temporary ischemia, symptoms resolve, no infarct.",
+"circle of Willis":"Ring of connected arteries at the base of the brain that provides backup flow.",
+"penumbra":"Stunned but salvageable tissue around a stroke core.",
+"aphasia":"Trouble producing or understanding language.",
+"neglect":"Ignoring one side of the body or space (usually left, after right-brain stroke).",
+"BE FAST":"Balance, Eyes, Face, Arm, Speech, Time: stroke screening.",
+"NIHSS":"NIH Stroke Scale: scores stroke severity.",
+"berry aneurysm":"Saccular aneurysm at a branch point of the circle of Willis.",
+"AVM":"Arteriovenous malformation: tangle of abnormal arteries and veins.",
+"vasospasm":"Arteries clamp down days after a subarachnoid bleed, causing delayed ischemia.",
+"hydrocephalus":"CSF buildup in the brain's ventricles.",
+"Monro-Kellie":"Brain, blood, and CSF share a rigid skull; if one increases, another must decrease or ICP rises.",
+"herniation":"Brain tissue pushed out of place, compressing the brainstem; leads to death.",
+"thunderclap":"Sudden, severe 'worst headache of my life.'",
+"nuchal rigidity":"Stiff neck that resists flexion.",
+"photophobia":"Pain or discomfort from light.",
+"GCS":"Glasgow Coma Scale: 3–15; 8 or less = severe.",
+"Cushing's triad":"Rising systolic BP with wide pulse pressure, bradycardia, irregular breathing: impending herniation.",
+"decorticate":"Abnormal flexion posturing (arms toward the core).",
+"decerebrate":"Abnormal extension posturing; worse than decorticate.",
+"concussion":"Mild traumatic brain injury.",
+"quadriplegia":"Paralysis of all four limbs (cervical injury).",
+"paraplegia":"Paralysis of the legs and lower trunk.",
+"phrenic nerve":"Nerve to the diaphragm (C3–C5).",
+"neurogenic shock":"Loss of sympathetic tone after high SCI: hypotension and bradycardia.",
+"autonomic dysreflexia":"Massive sympathetic reflex below a T6+ SCI: severe hypertension.",
+"blood-brain barrier":"Tight capillary walls that keep most substances out of the brain.",
+"Kernig's":"Pain or resistance on straightening the knee with the hip flexed (meningeal irritation).",
+"Brudzinski's":"Flexing the neck makes the hips and knees flex (meningeal irritation).",
+"FLAMES":"Encephalitis cues: Flu-like, Loss of consciousness, Acute headache, Memory, Emotional change, Seizures.",
+"lumbar puncture":"Needle into the lower spinal canal to collect CSF.",
+"substantia nigra":"Midbrain area whose neurons make dopamine.",
+"Lewy bodies":"Clumps of misfolded protein inside neurons in Parkinson's.",
+"basal ganglia":"Deep brain structures that start, scale, and stop movement.",
+"bradykinesia":"Slow, small movements.",
+"oligodendrocytes":"CNS cells that make myelin.",
+"myelin":"Insulating sheath around axons that speeds conduction.",
+"saltatory conduction":"Impulse jumping node to node along myelinated axons.",
+"oligoclonal bands":"Immune proteins in CSF that support an MS diagnosis.",
+"upper motor neurons":"Motor neurons from the brain to the spinal cord.",
+"lower motor neurons":"Motor neurons from the spinal cord to muscle.",
+"fasciculations":"Visible muscle twitching from denervation.",
+"Babinski":"Big toe extends upward when the sole is stroked; abnormal in adults (UMN damage).",
+"EMG":"Electromyography: measures muscle electrical activity.",
+"baroreceptors":"Pressure sensors in the aorta and carotids that adjust HR and vessel tone.",
+"orthostatic hypotension":"BP drop on standing: systolic ≥ 20 or diastolic ≥ 10 mm Hg within 3 min.",
+"gastroparesis":"Delayed stomach emptying from vagal nerve damage.",
+"polyol pathway":"Excess glucose turned into sorbitol, which builds up in nerve cells and damages them.",
+"silent MI":"Heart attack without chest pain because pain fibers are damaged.",
+"neurogenic bladder":"Bladder dysfunction from nerve damage.",
+"anhidrosis":"Inability to sweat.",
+"vagus nerve":"Main parasympathetic nerve to the heart and gut.",
+"CPP":"Cerebral perfusion pressure = MAP − ICP.",
+"ICP":"Intracranial pressure.",
+"MAP":"Mean arterial pressure.",
+"LOC":"Level of consciousness.",
+"CSF":"Cerebrospinal fluid.",
+"SCI":"Spinal cord injury.",
+"TBI":"Traumatic brain injury.",
+"MS":"Multiple sclerosis.",
+"ALS":"Amyotrophic lateral sclerosis.",
+"CNS":"Central nervous system (brain and spinal cord).",
+"RLQ":"Right lower quadrant of the abdomen.",
+"LLQ":"Left lower quadrant of the abdomen.",
+"RUQ":"Right upper quadrant of the abdomen.",
+"LUQ":"Left upper quadrant of the abdomen.",
+"SOB":"Shortness of breath.",
+"ADLs":"Activities of daily living (bathing, dressing, eating).",
+"HSV-1":"Herpes simplex virus type 1; most common cause of viral encephalitis.",
+"PPIs":"Proton pump inhibitors (e.g., omeprazole): lower stomach acid.",
+"IL-6":"Interleukin-6: inflammatory cytokine.",
+"cytokines":"Chemical messengers of the immune system.",
+"DVT":"Deep vein thrombosis."
+};
+
+/* ---------- Content ---------- */
+const UNITS=[
+{id:"gi",name:"GI",w:"26–34% of questions · biggest unit",
+know:[
+"<b>Lens:</b> for each disorder ask what's moving the wrong way, what lining is damaged, what's blocked, and whether injury is deep enough to bleed or perforate.",
+"<b>Obstruction chain</b> (appendix, gallbladder, bowel): blocked → pressure → bacteria + inflammation → ischemia → necrosis → perforation → peritonitis → sepsis.",
+"<b>Bilirubin:</b> blocked bile duct → conjugated bilirubin backs into blood (jaundice), kidneys excrete it (dark urine), none reaches the gut (pale stool).",
+"<b>Emergencies:</b> hypovolemic shock from GI bleed (HR rises first), ruptured varices, perforation/peritonitis, strangulated bowel, toxic megacolon, hepatic encephalopathy."],
+groups:[
+{t:"GERD and esophagitis",c:"Mucosal protection · inflammation · tissue injury",qs:[
+["How does LES dysfunction contribute to GERD?","The LES normally stays closed except during swallowing. In GERD it relaxes when it shouldn't, is weakened (hiatal hernia, smoking, some meds), or is overpowered by abdominal pressure (pregnancy, abdominal adiposity, large meals), so stomach contents flow back. Poor clearance (lying flat, less saliva) keeps acid on the tissue longer."],
+["How does repeated acid exposure inflame and injure the esophagus?","The esophagus lacks the stomach's mucus–bicarbonate barrier, so acid and pepsin directly irritate it, causing inflammation (esophagitis). Repeated injury and healing lays down scar and can change the cell type."],
+["How do these changes explain heartburn, regurgitation, and dysphagia?","Heartburn is acid stimulating nerves in inflamed lining; it's worse after meals, bending, and lying down. Regurgitation is contents reaching the mouth (sour taste). Dysphagia comes from swelling early and stricture later; throat reflux adds cough and hoarseness."],
+["What complications develop from chronic esophageal inflammation?","Scar narrows the lumen (stricture → dysphagia, food impaction). Long-term reflux can cause Barrett's esophagus, raising adenocarcinoma risk. Reflux can also be aspirated when lying down."]],
+mini:"Esophagitis causes: GERD (most common), pills lodging, radiation, Candida (immunocompromised), EoE (needs biopsy). PPIs don't stop reflux; they make it less acidic."},
+{t:"Gastritis and peptic ulcer disease",c:"Inflammation · infection · mucosal protection · bleeding",qs:[
+["How does the stomach normally protect itself from acid?","Mucus holding bicarbonate, tight junctions, rich blood flow for repair, and prostaglandins that maintain all three. Injury happens when defenses fail, even with normal acid."],
+["How do H. pylori and NSAIDs cause gastritis and ulcers?","H. pylori lives in the mucus, neutralizes acid around itself with urease, and causes chronic inflammation that erodes defenses. NSAIDs block prostaglandins, so mucus, bicarbonate, and blood flow drop and normal acid injures the lining. H. pylori needs antibiotics; acid suppression alone only lets tissue heal."],
+["How do gastritis and PUD differ in degree of tissue injury?","Depth. Gastritis stays in the mucosa; an ulcer goes through the muscularis mucosae into deeper wall, which is why ulcers can bleed or perforate."],
+["How can damage to the stomach or duodenal lining lead to bleeding or perforation?","An ulcer eroding into a vessel bleeds (coffee-ground emesis, melena, or slow iron-deficiency anemia). An ulcer through the full wall perforates, causing peritonitis: sudden severe pain and a rigid, board-like abdomen."]],
+mini:"Two routes to anemia: chronic bleeding → iron deficiency; autoimmune gastritis destroys parietal cells → no intrinsic factor → B12 (pernicious) anemia."},
+{t:"Upper and lower GI bleeding",c:"Fluid balance · perfusion · hematologic function",qs:[
+["What are common causes of upper vs. lower GI bleeding?","Upper: peptic ulcers (most common), erosive gastritis, esophagitis, Mallory-Weiss tears, ruptured varices from cirrhosis. Lower: diverticular bleeding, colitis (UC, Crohn's, C. diff), hemorrhoids, colorectal cancer."],
+["How does bleeding location change how the blood looks?","Bright red hematemesis = brisk upper bleed; coffee grounds = blood exposed to stomach acid. Melena = upper blood digested in transit; hematochezia = usually lower, though a very fast upper bleed can look red."],
+["How does significant blood loss affect volume, BP, and perfusion?","Rapid loss drops volume, venous return, and cardiac output. The body compensates with tachycardia and vasoconstriction (cool, pale skin) until BP falls into hypovolemic shock. Slow loss instead drains iron and causes iron-deficiency anemia."],
+["What findings show significant or worsening blood loss?","Rising HR first, then orthostatic changes, falling BP, low urine output, and confusion. {hgb} and {hct} can look normal early because whole blood is lost, so trend them. {bun} rises with upper bleeds because digested blood is a protein load."]]},
+{t:"C. difficile infection",c:"Infection · inflammation · fluid & electrolytes",qs:[
+["How do antibiotics let C. diff proliferate?","Broad-spectrum antibiotics kill the normal flora that keep C. diff in check, so it overgrows. Spores spread on hands and surfaces and survive alcohol sanitizer, so soap and water is required."],
+["How do the toxins cause inflammation and diarrhea?","Toxins damage colon lining cells, and the inflamed colon can't absorb water, causing frequent watery diarrhea (≥ 3 unformed stools in 24 h), cramping, fever, and a distinct odor."],
+["How does severe diarrhea affect fluid and electrolytes?","Large fluid loss causes hypovolemia and can lead to AKI (rising {creat}). Stool carries potassium and bicarbonate, so expect low {k} and metabolic acidosis (low {hco3})."],
+["What complications come from severe intestinal inflammation?","Pseudomembranes, toxic megacolon (colon dilates and stops moving; diarrhea may decrease while the belly distends), perforation, peritonitis, and sepsis."]]},
+{t:"Appendicitis and diverticular disease",c:"Obstruction · inflammation · infection · tissue injury",qs:[
+["How does obstruction of the appendix lead to inflammation and infection?","A fecalith or swollen lymphoid tissue blocks the opening, so mucus builds pressure and trapped bacteria multiply. Swelling compresses blood flow, causing ischemia and necrosis."],
+["How do diverticulosis and diverticulitis differ?","Diverticulosis is just having diverticula, usually silent. Diverticulitis is inflamed pouches: LLQ pain (most are in the sigmoid), fever, and high {wbc}. Diverticular bleeding is painless bleeding without inflammation."],
+["How does inflammation explain the pain?","Early appendicitis pain is vague and periumbilical because gut nerves localize poorly. Once inflammation reaches the parietal peritoneum, pain localizes to the RLQ at McBurney's point, with fever, anorexia, and high {wbc} and {crp}."],
+["How can worsening inflammation lead to perforation or peritonitis?","The necrotic wall ruptures: a contained leak forms an abscess, a free leak causes peritonitis and sepsis. Sudden relief of appendicitis pain can mean rupture, so it isn't reassuring."]]},
+{t:"GI obstruction",c:"Motility · fluid balance · tissue perfusion",qs:[
+["How do mechanical obstruction and impaired motility interfere with movement?","Mechanical obstruction is a physical block (adhesions most often, hernia, tumor), with cramping waves and high-pitched bowel sounds that fade later. Paralytic ileus has no block; the bowel stops moving (after surgery, opioids, low {k}), with distension and absent bowel sounds."],
+["How does obstruction cause distension, vomiting, and bowel changes?","Gas and fluid pile up above the block and stretch the bowel, the backup causes vomiting, and stool and flatus eventually stop (stool beyond the block may still pass early)."],
+["Why does obstruction cause dehydration and electrolyte imbalance?","Fluid is trapped in the bowel lumen and wall (third spacing) and lost by vomiting, causing hypovolemia. Vomiting acid causes metabolic alkalosis (high {hco3}) with low {k} and {na}."],
+["How can prolonged obstruction compromise blood flow?","Distension squeezes wall vessels; strangulation cuts supply off directly. Ischemia → necrosis → perforation; constant severe pain with fever and tachycardia suggests dying bowel."]]},
+{t:"IBS and IBD (Crohn's, ulcerative colitis)",c:"Motility · immunity · inflammation · nutrition",qs:[
+["How does IBS differ from IBD?","IBS is a gut-brain problem (altered motility, hypersensitivity) with no inflammation or tissue damage. IBD is immune-mediated inflammation that damages tissue, so bleeding, weight loss, or anemia point away from IBS."],
+["How do Crohn's and UC differ in location and pattern?","Crohn's: anywhere mouth to anus (often terminal ileum), skip lesions, transmural, so strictures, fistulas, and abscesses. UC: colon and rectum only, continuous from the rectum up, mucosa only, so bloody diarrhea, urgency, and tenesmus."],
+["How does inflammation explain diarrhea, pain, bleeding, and malabsorption?","Inflamed lining can't absorb water (diarrhea) and stimulates pain receptors and spasm. Ulcerated mucosa bleeds. Small-bowel damage in Crohn's blocks nutrient absorption (weight loss; terminal ileum → low B12)."],
+["What complications develop from chronic IBD?","Crohn's: strictures with obstruction, fistulas, abscesses. UC: toxic megacolon, hemorrhage, perforation, colon cancer. Both: anemia, malnutrition, dehydration, bone loss."]],
+mini:"Crohn's = Crawls everywhere, Cuts deep. UC = Up from the rectum, Continuous, upper layer only."},
+{t:"Cholelithiasis (gallstones)",c:"Bile flow · obstruction · inflammation · digestion",qs:[
+["What factors contribute to gallstone formation?","Bile holds more cholesterol than bile salts can dissolve, so it crystallizes, and stasis lets stones grow. Risks: age, female sex, pregnancy and estrogen, rapid weight loss, metabolic disease (\"female, forty, fertile, fat\"); hemolysis makes pigment stones."],
+["How does obstruction of bile flow cause pain and inflammation?","A cystic duct stone makes the gallbladder contract against a block, causing RUQ pain radiating to the right shoulder. Fatty meals release CCK, which worsens it. Persistent blockage inflames the wall (cholecystitis)."],
+["How does impaired bile flow affect digestion and bilirubin?","No bile salts means poor fat digestion (steatorrhea). A common bile duct stone backs up conjugated bilirubin: jaundice, high {bili} and {alp}, dark urine, pale stool. A cystic duct stone alone usually causes no jaundice."],
+["What complications develop when gallstones obstruct the biliary system?","Cystic duct: cholecystitis → necrosis → perforation. Common bile duct: obstructive jaundice and cholangitis. Ampulla: blocks pancreatic drainage → gallstone pancreatitis."]]},
+{t:"Hepatitis A, B, C",c:"Infection · immunity · inflammation · liver function",qs:[
+["How do A, B, and C differ in transmission and chronic potential?","A: fecal-oral, acute only, vaccine. B: blood and body fluids, infants usually become chronic, vaccine. C: mainly blood, chronic in over half, no vaccine, but antivirals cure most."],
+["How does the immune response contribute to liver injury?","Most damage comes from T cells killing infected hepatocytes, not the virus itself. If the virus isn't cleared, the inflammation continues as chronic hepatitis."],
+["How does liver dysfunction explain jaundice and bilirubin changes?","Injured hepatocytes can't conjugate and excrete bilirubin, so {bili} rises, causing jaundice, dark urine, and pale stool."],
+["What lab findings indicate liver injury?","High {ast} and {alt} leak from injured cells and mean active injury now. HBsAg = current hepatitis B and anti-HBs = immune; HCV antibody = exposure, HCV RNA = current infection."],
+["How can chronic hepatitis progress to cirrhosis?","Years of inflammation and repair lay down fibrosis until scar and nodules replace normal liver. It can end in liver failure or liver cancer."]],
+mini:"A = Alimentary, Acute. B = Blood, Body fluids, Babies go chronic. C = Chronic, Curable, Can't vaccinate."},
+{t:"Cirrhosis",c:"Chronic injury · fluid balance · coagulation · metabolism",qs:[
+["How does chronic liver injury lead to fibrosis and cirrhosis?","Alcohol, chronic hepatitis B/C, or MASLD cause repeated inflammation and repair, so scar and regenerative nodules distort the liver. It's compensated early, then decompensates as working tissue runs out."],
+["How does cirrhosis cause portal hypertension?","Scar makes the liver resist portal blood flow, so pressure backs up. Blood reroutes into fragile varices and the spleen enlarges and traps platelets."],
+["How do low albumin and portal hypertension cause ascites and edema?","Portal hypertension pushes fluid out of vessels (high hydrostatic pressure), and low {alb} means low oncotic pressure to hold it in. Result: third spacing as ascites and edema."],
+["Why does cirrhosis increase bleeding risk?","It can't clot (fewer clotting factors: high {pt}/{inr}; platelets trapped in the spleen: low {plt}), and it has vessels primed to rupture (varices). Together: massive hemorrhage."],
+["How does impaired liver function cause jaundice and hepatic encephalopathy?","Bilirubin isn't processed (jaundice). Ammonia isn't converted to urea, so high {nh3} reaches the brain: confusion, asterixis, coma. A GI bleed worsens it because blood is a protein load."],
+["What lab findings indicate impaired liver function?","Function: low {alb} and high {inr}. Also low {plt}, high {bili}, high {nh3}. {ast}/{alt} can be near normal in late cirrhosis because few cells remain; very high enzymes point to acute hepatitis."]],
+mini:"Every cirrhosis finding traces to <b>lost liver function</b> (low albumin, low clotting factors, jaundice, ammonia) or <b>portal hypertension</b> (ascites, varices, splenomegaly, low platelets)."}
+]},
+
+{id:"endo",name:"Endocrine & Pancreas",w:"18–24% of questions",
+know:[
+"<b>Lens:</b> is there hormone excess, deficiency, or resistance? Then ask whether fluid is lost, retained, or shifted.",
+"<b>Feedback rule:</b> pair the pituitary hormone with its target. Primary gland failure = pituitary hormone HIGH. Pituitary failure = both LOW (or pituitary \"inappropriately normal\").",
+"<b>Emergencies:</b> DKA, HHS, severe pancreatitis shock, thyroid storm, myxedema coma, adrenal crisis."],
+groups:[
+{t:"Type 1 and type 2 diabetes",c:"Hormone regulation · glucose · fluid balance · acid-base",qs:[
+["How do the causes of T1DM and T2DM differ?","T1DM is autoimmune destruction of beta cells, so there's no insulin and onset is fast. T2DM starts as insulin resistance; the pancreas compensates until beta cells wear out, so onset is slow and often silent for years."],
+["How does too little insulin or insulin resistance cause hyperglycemia?","Insulin moves glucose into muscle and fat and stops liver glucose release. Without it, glucose stays in the blood while cells starve, so the body breaks down fat and protein (fatigue, weight loss, polyphagia)."],
+["How does hyperglycemia explain polyuria, polydipsia, and dehydration?","Glucose above the kidney's reabsorption limit spills into urine and pulls water with it (osmotic diuresis), causing polyuria. Water loss causes dehydration and thirst."],
+["What do fasting glucose, A1C, C-peptide, and autoantibodies tell you?","{fbg} ≥ 126 mg/dL and {a1c} ≥ 6.5% (3-month average) diagnose diabetes. {cpep} is made with the body's own insulin: low = T1, normal/high early = T2. Autoantibodies show autoimmune attack (T1)."],
+["How do DKA and HHS differ?","DKA (usually T1): no insulin → fat breakdown → ketones → metabolic acidosis ({ph} < 7.30, {hco3} < 18, {glu} > 250), with Kussmaul breathing, fruity breath, vomiting; develops in hours. HHS (usually T2): some insulin blocks ketones, but glucose soars (> 600) → profound dehydration and high {osm} (> 320) → confusion, little acidosis; develops over days. Both deplete total body {k}."],
+["How does prolonged hyperglycemia damage vessels, kidneys, and nerves?","High glucose injures vessel walls and nerves. Micro: nephropathy, retinopathy, neuropathy. Macro: MI, stroke, peripheral arterial disease."]],
+mini:"DKA = K for Ketones and Kussmaul. HHS = H for Huge glucose and Heavy dehydration."},
+{t:"Pancreatitis",c:"Inflammation · tissue injury · fluid balance · digestion",qs:[
+["What are common causes of acute pancreatitis?","Gallstones blocking the shared duct opening and alcohol, plus very high triglycerides, some medications, and trauma."],
+["How does premature enzyme activation cause damage?","Enzymes like trypsin normally activate only in the intestine. Injury activates them inside the pancreas, which digests itself (autodigestion) and becomes intensely inflamed."],
+["How does inflammation explain pain, nausea, and vomiting?","Self-digesting tissue causes severe epigastric pain radiating to the back (retroperitoneal organ), often eased by leaning forward. Nearby irritation causes nausea and vomiting."],
+["Why can pancreatitis cause fluid shifts and systemic complications?","Inflammation makes capillaries leaky, so plasma third-spaces into the abdomen. Low circulating volume leads to tachycardia, hypotension, low urine output, and in severe cases shock and organ failure."],
+["What labs support the diagnosis?","{lipase} is most useful (specific to the pancreas); {amylase} rises too but is less specific. A higher lipase does NOT mean more severe disease."],
+["How does chronic pancreatitis affect digestion and glucose?","Fibrosis destroys acinar cells (too few enzymes → steatorrhea, weight loss) and islet cells (→ secondary diabetes). Enzymes may be normal because little tissue remains."]],
+mini:"Two jobs: exocrine (enzymes) and endocrine (insulin). Diabetes breaks the endocrine job; pancreatitis breaks exocrine first, then both."},
+{t:"Hyperthyroidism and hypothyroidism",c:"Hormonal feedback · metabolism · cardiovascular function",qs:[
+["How does the HPT axis regulate thyroid hormone?","Hypothalamus TRH → pituitary TSH → thyroid makes T4 (converted to active T3) and some T3. High T3/T4 turns TRH and TSH down; low turns them up."],
+["How do excess and deficient thyroid hormone affect metabolism?","Hormone sets metabolic rate. Excess speeds everything up (heat intolerance, weight loss, tremor, anxiety, muscle breakdown); deficiency slows everything (fatigue, cold intolerance, weight gain, slowed thinking, high cholesterol)."],
+["How do Graves' and Hashimoto's differ?","Both are autoimmune. Hashimoto's antibodies destroy the gland (hypo); Graves' antibodies stimulate the TSH receptor (hyper) and cause bulging eyes."],
+["How do hormone levels explain heart rate, temperature, weight, and bowel changes?","Excess: tachycardia and AFib risk, heat intolerance, weight loss, diarrhea. Deficiency: bradycardia, cold intolerance, weight gain, constipation."],
+["What TSH and free T4 patterns go with primary hyper vs. hypo?","Primary hyper: low {tsh}, high {ft4}. Primary hypo: high TSH, low free T4 (\"hypo but HIGH TSH\"). Low free T4 with low or normal TSH means a pituitary problem."],
+["What complications come from severe excess or deficiency?","Excess: thyroid storm (high fever, marked tachycardia, mental status change), AFib with stroke risk, bone loss. Deficiency: myxedema coma (hypothermia, hypoventilation, decreased consciousness)."]]},
+{t:"Hypopituitarism",c:"Hormone deficiency · feedback regulation · homeostasis",qs:[
+["How does low pituitary output affect other glands, and what are the signs?","Each missing hormone starves its target: low TSH → hypothyroid picture; low ACTH → low cortisol (weakness, low BP, hypoglycemia); low FSH/LH → absent periods, ED, infertility; low GH → poor growth; low ADH → diabetes insipidus. Usual cause: adenoma compressing healthy tissue (headache, bitemporal hemianopia). Priority: cortisol deficiency during illness or surgery."],
+["How does pituitary dysfunction differ from target-gland dysfunction?","Target-gland failure: target hormone low, pituitary hormone HIGH (e.g., Addison's: high ACTH, low cortisol). Pituitary failure: both low, often several axes at once, and aldosterone is spared because RAAS controls it."],
+["How can hormone levels and feedback identify pituitary dysfunction?","If the target hormone is low, a healthy pituitary should be high. Low {ft4} with normal {tsh}, or low {cort} with low {acth}, means the pituitary is the problem."]]},
+{t:"Cushing's disease",c:"Hormone excess · metabolism · fluid balance",qs:[
+["How does excess pituitary ACTH raise cortisol?","An ACTH-secreting adenoma ignores negative feedback and keeps stimulating the adrenal cortex. Both {acth} and {cort} stay high, and cortisol doesn't fall at night or with dexamethasone suppression."],
+["How does excess cortisol affect glucose, fat, and protein?","More liver glucose plus insulin resistance → hyperglycemia and secondary diabetes. Muscle protein breakdown → proximal weakness, thin limbs. Fat moves to the trunk, face, and upper back (moon face, buffalo hump)."],
+["Why does high cortisol cause hypertension, weakness, and infection risk?","At high levels cortisol acts like aldosterone (Na⁺ and water retention; possible high {na}, low {k}), raising BP. Muscle breakdown causes weakness, and immune suppression raises infection risk and masks its signs."],
+["How does chronic cortisol excess affect skin and bone?","Collagen breakdown causes thin skin, easy bruising, poor healing, and wide purple striae. Bone matrix breakdown causes osteoporosis and fractures."],
+["How does Cushing's disease differ from Cushing's syndrome?","Syndrome = effects of cortisol excess from any cause (most often steroid medication). Disease = one cause: a pituitary ACTH adenoma. High ACTH → pituitary/ectopic; low ACTH → adrenal tumor or steroids."]]},
+{t:"Addison's disease",c:"Hormone deficiency · fluid & electrolytes · perfusion",qs:[
+["How does primary adrenal insufficiency affect cortisol and aldosterone?","Autoimmune destruction of the whole cortex drops both cortisol and aldosterone. Pituitary causes drop only cortisol."],
+["How does low aldosterone cause Na⁺ loss, K⁺ retention, and hypotension?","Aldosterone holds Na⁺ and dumps K⁺. Without it, sodium and water are lost (low {na}, hypovolemia, orthostatic hypotension, salt craving) and potassium builds up (high {k}, dysrhythmia risk)."],
+["How does cortisol deficiency explain fatigue, weakness, and hypoglycemia?","Cortisol keeps glucose and vascular tone up during stress. Without it: fatigue, weakness, hypoglycemia, anorexia, weight loss, and poor stress response. High ACTH (shared precursor with MSH) causes bronze hyperpigmentation."],
+["What labs go with primary adrenal insufficiency?","Low {cort}, high {acth}, low {aldo}, low {na}, high {k}, low {glu}, possibly high {bun}. Cortisol doesn't rise on ACTH stimulation."],
+["What happens during an adrenal crisis?","Sudden stress (infection, surgery, stopping steroids) demands cortisol the adrenals can't make. Vascular tone and glucose collapse on top of volume loss, causing shock with hyponatremia, hyperkalemia, and hypoglycemia."]],
+mini:"Cushing's vs. Addison's are opposites: high vs. low glucose, high vs. low BP, weight gain vs. loss, striae vs. bronze skin."}
+]},
+
+{id:"heme",name:"Heme & Neoplasia",w:"18–24% of questions",
+know:[
+"<b>Lens:</b> what started it, what changed about the cells, and how that explains the signs. The lab pattern and history tell look-alikes apart.",
+"<b>Retics sort anemia:</b> low retics = production problem; high retics = loss or destruction.",
+"<b>Pancytopenia</b> (all three lines low) points to the marrow: leukemia, MDS, chemo.",
+"<b>Emergencies:</b> febrile neutropenia, fever in sickle cell, acute chest syndrome, splenic sequestration, leukostasis, HIT clotting, tumor lysis syndrome."],
+groups:[
+{t:"Normal hematopoiesis and blood cells",c:"Oxygen transport · immunity · hemostasis",qs:[
+["How are RBCs, WBCs, and platelets made?","All come from hematopoietic stem cells in the marrow. The myeloid line makes RBCs, platelets (from megakaryocytes), neutrophils, and monocytes; the lymphoid line makes B, T, and NK cells."],
+["What do RBCs, hemoglobin, WBCs, and platelets do?","Hemoglobin in RBCs carries O₂ to tissues (RBCs live ~120 days). WBCs fight infection; platelets form the plug that stops bleeding (live 7–10 days)."],
+["How does erythropoietin regulate RBC production?","Kidneys sense low O₂ and release erythropoietin, which drives marrow RBC production; good oxygenation lowers it. Kidney disease → low EPO → anemia."],
+["What do Hgb, Hct, WBC, and platelet count tell you, and how do production changes show on a CBC?","{hgb}/{hct} = oxygen-carrying capacity; {wbc} = immune cells (check the differential); {plt} = clotting cells. {mcv} classifies anemia and {retic} shows whether the marrow is responding."]]},
+{t:"Anemias",c:"Oxygen transport · blood loss · nutritional deficiency",qs:[
+["How does anemia affect oxygen transport?","98% of O₂ rides on hemoglobin, so low {hgb} means less O₂ delivered. SpO₂ can be normal because the hemoglobin that exists is saturated."],
+["How can blood loss, decreased production, or increased destruction cause anemia?","Loss removes cells (and iron). Low production comes from missing iron, B12, folate, EPO, or healthy marrow. Destruction (hemolysis, e.g., sickle cell) shortens RBC life and raises retics and bilirubin."],
+["How do iron-deficiency and B12-deficiency anemia differ?","Iron builds hemoglobin, so deficiency makes small, pale (microcytic) cells: low {mcv}, low {ferritin}, high {tibc}, usually from blood loss. B12 builds DNA, so cells grow but can't divide (macrocytic, high MCV, hypersegmented neutrophils), from vegan diet or poor absorption (pernicious anemia, PPIs, metformin)."],
+["How do Hgb, Hct, and RBC indices identify anemia?","{hgb}/{hct} show whether and how severe. {mcv}: low = iron; high = B12/folate; normal = acute loss, hemolysis, chronic disease. {ferritin} is low in iron deficiency but normal/high in anemia of chronic disease."],
+["How do changes in O₂ delivery explain fatigue, pallor, tachycardia, and SOB?","Tissues get less O₂ (fatigue, weakness), less red hemoglobin plus vasoconstriction (pallor), the heart speeds up to compensate (tachycardia), and breathing increases (dyspnea on exertion)."],
+["Why can B12 deficiency cause neurologic signs?","B12 maintains myelin and nerve function, so deficiency causes numbness, tingling, gait problems, and cognitive changes, sometimes before anemia, and they can become permanent. Folate deficiency causes no neuro signs."]]},
+{t:"Sickle cell disease",c:"Genetics · hemolysis · tissue perfusion",qs:[
+["How does an inherited hemoglobin abnormality cause sickling?","Autosomal recessive: two genes make HbS (one gene = trait). When HbS releases O₂ it polymerizes, making the RBC rigid, sticky, and sickle-shaped."],
+["How does sickling cause hemolysis and anemia?","Sickled cells are fragile and die early, so the marrow can't keep up: chronic hemolytic anemia (low {hgb}, high {retic}), jaundice, pigment gallstones. Compare labs to the client's own baseline."],
+["How does small-vessel blockage cause pain and tissue injury?","Rigid cells clump and stick to vessel walls (vaso-occlusion), so downstream tissue becomes ischemic: severe pain and infarction. Ischemia causes more sickling in a vicious cycle."],
+["What triggers or worsens sickling?","Anything lowering O₂ or concentrating blood: hypoxia, dehydration, infection/fever, cold, acidosis, altitude, stress. Use warmth and hydration, never cold packs."],
+["What complications come from impaired blood flow?","Acute: pain crisis; acute chest syndrome (fever, chest pain, new infiltrate, falling SpO₂, top cause of death); splenic sequestration (Hgb drop ≥ 2 g/dL, shock); aplastic crisis (low retics); stroke. Functional asplenia makes any fever an emergency. Chronic: avascular necrosis, pulmonary hypertension, kidney and eye damage, priapism."]],
+mini:"Instructor rules: fever in sickle cell is an emergency, and pain is what the client says it is."},
+{t:"Leukemias and lymphomas",c:"Abnormal growth · hematopoiesis · immunity",qs:[
+["How does abnormal WBC production cause leukemia?","A mutated marrow precursor multiplies without control and without maturing. Useless cells fill the marrow, so a high {wbc} doesn't mean good immunity."],
+["How does leukemia interfere with marrow function?","Leukemic cells crowd out normal stem cells, so healthy RBCs, platelets, and neutrophils fall (pancytopenia of working cells). Confirmed by bone marrow biopsy."],
+["Why does leukemia cause anemia, infection, and bleeding?","Low RBCs → fatigue, pallor; low {anc} → infections with fever; low {plt} → petechiae, bruising, nosebleeds."],
+["How do acute and chronic leukemias differ?","Acute (ALL, AML): immature blasts, rapid, treat now; ALL is the top childhood cancer. Chronic (CLL, CML): more mature cells, slow, often found on routine CBC; CML (Philadelphia chromosome) can turn into blast crisis."],
+["How does lymphoma differ from leukemia?","Leukemia starts in marrow and floods the blood; lymphoma starts in lymph nodes and forms solid masses, often a painless enlarged node first. Hodgkin has Reed-Sternberg cells and spreads node to node in order; non-Hodgkin is less predictable."],
+["What findings suggest a hematologic malignancy?","Fatigue, infections, bleeding, bone pain, enlarged nodes or spleen, and B symptoms. Labs: abnormal {wbc} with blasts, low {hgb} and {plt}, high {ldh}. Emergencies: febrile neutropenia and leukostasis."]]},
+{t:"Myelodysplastic neoplasms",c:"Bone marrow dysfunction · blood cell production",qs:[
+["How does abnormal development affect hematopoiesis?","Defective stem cells make cells that die in the marrow before release (ineffective hematopoiesis). The marrow is full but blood counts are low; mostly older adults or after chemo or radiation."],
+["Why can MDS lower RBCs, WBCs, or platelets?","The defect is in the shared stem cell, so any or all lines can drop, and released cells may work poorly."],
+["How do these changes explain anemia, infection, and bleeding?","Low {hgb} → fatigue, SOB (often transfusion-dependent, risk of iron overload); low {anc} → infection; low {plt} → bleeding."],
+["How can MDS progress to leukemia?","The unstable clone gains more mutations and blasts accumulate; at ≥ 20% blasts it becomes AML."]]},
+{t:"Thrombocytopenia, thrombocytosis, platelet dysfunction",c:"Hemostasis · production · clotting",qs:[
+["What role do platelets play in hemostasis?","Platelets stick to injured vessels using von Willebrand factor, activate, and aggregate into a plug. The clotting cascade then reinforces it with fibrin."],
+["What makes platelet counts low or high?","Low: decreased production (leukemia, MDS, chemo), destruction/consumption (ITP, HIT), sequestration (big spleen in cirrhosis), dilution (massive transfusion). High: usually reactive (infection, inflammation, iron deficiency, splenectomy); rarely the marrow disorder essential thrombocythemia."],
+["How does thrombocytopenia increase bleeding risk?","No plug forms, so small vessels and mucosa bleed: petechiae, purpura, bruising, nosebleeds. Around 10,000/mm³ bleeding can be spontaneous, and brain bleeding is the most feared."],
+["How can thrombocytosis cause clotting or bleeding?","Excess platelets clog small vessels (headache, vision change, numb cool fingers) and can cause stroke, MI, or DVT. At extremely high counts they deplete von Willebrand factor, so platelets can't anchor and bleeding occurs."],
+["How can platelets fail when the count is normal?","Aspirin blocks COX-1 (no thromboxane A2) for the platelet's 7–10-day life. Kidney failure (uremic toxins) and liver disease also impair function."],
+["What findings suggest a platelet disorder?","Superficial, mucosal bleeding. {plt} shows quantity; {pt}/{inr} and {aptt} stay normal in pure platelet problems. Low platelets alone → destruction or sequestration; all lines low → marrow; normal count with bleeding → function problem."]],
+mini:"HIT paradox: platelets fall on heparin, but the danger is clotting, because antibodies activate platelets."},
+{t:"Neoplasia and cancer",c:"Cell growth · genetics · tissue injury · organ function",qs:[
+["How is normal cell growth regulated?","Cells divide only when signaled, pause to repair DNA, and die by apoptosis if damage can't be fixed. Proto-oncogenes are the gas pedal; tumor suppressor genes like p53 are the brakes."],
+["How do regulation changes cause uncontrolled growth?","Mutations from genes, aging, and carcinogens create stuck gas pedals (oncogenes) and failed brakes. Cells accumulate into a tumor and drive angiogenesis, so tumors bleed easily."],
+["How do benign and malignant neoplasms differ?","Benign: localized, well differentiated, often encapsulated, causes harm by compression (\"-oma\"). Malignant: invades and spreads, poorly differentiated, unencapsulated (carcinoma, sarcoma)."],
+["What are invasion and metastasis?","Invasion is direct growth into nearby tissue; metastasis is spread to distant sites by blood or lymph (colon → liver). A metastasis keeps its origin's name. Grade = how abnormal cells look; stage = how far it has spread (TNM, I–IV)."],
+["How can tumor growth interfere with organ function?","Ask what the organ does. A colon tumor narrows the lumen (bowel changes, obstruction), bleeds (iron-deficiency anemia, fatigue first), and spreads to liver (RUQ pain, jaundice)."],
+["Why does cancer cause fatigue, weight loss, and anemia?","Cytokines (TNF, IL-1, IL-6) suppress appetite and break down muscle and fat (cachexia). Anemia comes from bleeding, chronic disease (hepcidin traps iron), marrow infiltration, and treatment."]]},
+{t:"Cancer-related complications",c:"Marrow function · immunity · cellular injury",qs:[
+["How do cancer and its treatment affect marrow?","Cancer can crowd the marrow; chemo and radiation kill rapidly dividing marrow precursors. Low counts come from both."],
+["How do low RBCs, WBCs, or platelets cause complications?","Low RBCs → fatigue, tachycardia; low {anc} → fast-spreading infection and sepsis; low {plt} → GI or brain bleeding."],
+["Why is infection so dangerous in neutropenia?","Neutrophils create the redness, swelling, and pus that signal infection. Without them infection spreads fast and fever may be the only sign, so febrile neutropenia is an emergency."],
+["How does rapid cancer cell destruction disrupt electrolytes and kidneys?","Tumor lysis syndrome after starting chemo for leukemia or lymphoma: high {k} and {phos} from inside cells, high {uric} from DNA, low {ca} (phosphate binds it). Crystals cause AKI; high K⁺ and low Ca²⁺ cause dysrhythmias."]]}
+]},
+
+{id:"neuro",name:"Neuro",w:"26–34% of questions · tied for biggest unit",
+know:[
+"<b>Lens:</b> the brain needs constant O₂ and glucose and sits in a rigid box. Ask: is perfusion failing, or is something adding volume?",
+"<b>Monro-Kellie + CPP:</b> brain, blood, and CSF share fixed space. {cpp} = {map} − {icp}; below 60 the brain is ischemic.",
+"<b>Change in LOC is the earliest, most sensitive cue.</b> Early ICP: restlessness, headache, vomiting, sluggish pupils. Late: Cushing's triad, posturing, blown pupil, then herniation.",
+"<b>Emergencies:</b> herniation, acute stroke, ruptured aneurysm, bacterial meningitis, status epilepticus, neurogenic shock, autonomic dysreflexia, ALS respiratory failure, silent MI."],
+groups:[
+{t:"Seizure disorders",c:"Neural communication · electrical activity · metabolism",qs:[
+["How does abnormal electrical activity produce seizures?","When excitatory (glutamate) and inhibitory (GABA) signals fall out of balance, neurons fire in synchronized bursts that recruit neighbors in a chain reaction. Triggers: TBI, stroke, tumor, infection, electrolytes, fever, withdrawal."],
+["How do focal and generalized seizures differ?","A focal seizure starts in one area; consciousness may be kept and signs match that area. Generalized seizures involve both hemispheres from the start and usually cause loss of consciousness (absence, tonic-clonic)."],
+["How does the area affected explain the signs?","Motor cortex → jerking on the opposite side; parietal → tingling; occipital → visual changes; temporal → odd smells, memory gaps. An aura is a small focal seizure."],
+["How do electrolyte or metabolic problems cause seizures?","Low {na} swells neurons, low {glu} removes fuel, low {ca} lowers threshold, and alkalosis (high {ph}) raises excitability. Fever and withdrawal also destabilize neurons."],
+["Why do prolonged seizures cause serious complications?","Firing neurons burn O₂ and glucose faster than they're delivered while breathing is impaired: hypoxia, lactic acidosis, hyperthermia, excitotoxic neuron death, aspiration. Status epilepticus (≥ 5 min) is an emergency."]]},
+{t:"TIA and ischemic stroke",c:"Cerebral perfusion · ischemia · neuronal injury",qs:[
+["How does decreased cerebral blood flow affect O₂ and glucose delivery?","Neurons can't store energy, so delivery and ATP stop almost at once. Consciousness goes in 10–15 seconds and neurons start dying in 3–5 minutes."],
+["How do thrombosis and embolism cause ischemic stroke?","Thrombotic: clot forms on a plaque in a large cerebral artery, often after TIAs and during sleep. Embolic: clot from elsewhere (AFib most common) lodges in a smaller vessel, with sudden onset."],
+["How does a TIA differ from an ischemic stroke?","Same mechanism, but in a TIA flow returns before tissue dies: symptoms resolve (usually 15–60 min) and imaging shows no infarct. 10–15% have a stroke within 90 days."],
+["How does prolonged ischemia kill neurons?","No ATP → Na⁺/K⁺ pump fails → cells swell → glutamate and calcium flood in (ischemic cascade). Edema peaks 24–72 hours after stroke; the penumbra can be saved if flow returns fast."],
+["Why do signs vary by brain area?","Each artery feeds a specific region. Left-brain stroke → right weakness and aphasia; right-brain → left weakness and neglect; posterior → vision, balance, brainstem."],
+["What findings indicate an acute stroke?","Sudden one-sided deficits (BE FAST). CT first to rule out bleeding, and check {glu} because hypoglycemia mimics stroke."]]},
+{t:"Hemorrhagic stroke and cerebral aneurysm",c:"Vascular integrity · perfusion · intracranial pressure",qs:[
+["How does vessel rupture cause hemorrhagic stroke?","Blood spills into the skull. Intracerebral: deep arteries damaged by chronic hypertension bleed into tissue. Subarachnoid: a ruptured berry aneurysm bleeds into the CSF space."],
+["What drives aneurysm formation and rupture?","A congenitally thin wall at circle of Willis branch points meets high-pressure turbulent flow. Risks: hypertension, smoking (biggest rupture trigger), stimulants, family history, polycystic kidney disease, female sex, age 40–60."],
+["How does bleeding affect surrounding brain?","The hematoma compresses tissue, blood irritates neurons, and edema adds volume. After subarachnoid bleeding, vasospasm days later causes delayed ischemia, and hydrocephalus can develop."],
+["How can increased ICP reduce cerebral perfusion?","Added volume raises {icp}, and since CPP = MAP − ICP, perfusion falls. Below 60, ischemia causes more swelling, spiraling toward herniation."],
+["What signs indicate intracranial bleeding or worsening?","Thunderclap \"worst headache of my life,\" stiff neck, vomiting, seizures, falling LOC. Worsening: falling GCS, pupil changes, posturing, and Cushing's triad (herniation imminent)."]]},
+{t:"Traumatic brain injury",c:"Tissue injury · inflammation · perfusion · ICP",qs:[
+["How does trauma directly injure brain tissue?","The brain strikes the skull, bruising and tearing tissue and vessels, sometimes at both impact and opposite sites. Range: concussion to severe."],
+["How do primary and secondary injury differ?","Primary is damage at impact and can't be undone. Secondary develops over hours to days (edema, bleeding, hypoxia, hypotension) and is preventable: keep O₂ and BP up, ICP down."],
+["How do edema and bleeding raise ICP?","They add volume to the fixed skull. After CSF and venous blood shift out, every extra milliliter raises {icp} sharply, so clients can crash after looking stable."],
+["How does increased ICP affect cerebral blood flow?","It opposes inflow: MAP 80 − ICP 28 = CPP 52 (below 60 = ischemia). Injured brain loses autoregulation, so low BP or high CO₂ worsens it."],
+["What neuro changes indicate worsening?","Falling LOC/GCS first (8 or less = severe), then headache, vomiting, seizures, dilating pupils. Late: posturing and Cushing's triad."]]},
+{t:"Spinal cord injury",c:"Neural communication · motor & sensory · autonomic",qs:[
+["How does SCI interrupt brain–body communication?","The cord carries sensory, motor, and autonomic tracts; damage blocks signals at that level. Secondary edema peaks 24–72 hours after injury."],
+["How does level affect function?","Loss is below the level. Cervical → quadriplegia (C3–C5 can stop the diaphragm); thoracic/lumbar → paraplegia."],
+["How do complete and incomplete injuries differ?","Complete: all motor and sensory loss below the level. Incomplete: some function remains, with better recovery chances."],
+["How does loss of sympathetic activity cause neurogenic shock?","Injury at T6 or above cuts sympathetic outflow, so vessels dilate (hypotension, warm dry skin) and the vagus slows the heart unopposed (bradycardia). Occurs early."],
+["What causes autonomic dysreflexia, and how does it affect BP?","Later, in T6+ injuries: a trigger below the injury (full bladder, kinked catheter, constipation) fires a massive sympathetic reflex → severe hypertension. The vagus slows the heart; pounding headache and flushing above the level. Sit up, fix the bladder first."]],
+mini:"Neurogenic shock = LOW BP, early. Autonomic dysreflexia = very HIGH BP, later, with a trigger. Both: bradycardia, T6 or above."},
+{t:"Meningitis and encephalitis",c:"Infection · immunity · inflammation · neuro function",qs:[
+["How do organisms cause CNS inflammation?","They cross the blood-brain barrier, and the immune response releases cytokines, recruits WBCs, and makes vessels leaky. The rigid skull turns swelling into rising ICP."],
+["How do meningitis and encephalitis differ?","Meningitis inflames the meninges and CSF space: stiff neck, Kernig's, Brudzinski's. Encephalitis inflames brain tissue (usually viral, HSV-1): altered mental status first, behavior change, seizures. Bacterial meningitis is far more severe than viral."],
+["How does inflammation explain fever, headache, stiff neck, and altered mental status?","Cytokines raise the hypothalamic set point (fever); inflamed meninges and pressure cause headache and photophobia; stretching inflamed meninges hurts (nuchal rigidity); cortical edema and low perfusion alter mentation."],
+["How can severe inflammation cause edema, seizures, or high ICP?","Leaky vessels cause edema and exudate blocks CSF drainage (hydrocephalus), raising ICP. Irritated cortex seizes, and excess ADH can cause low {na} that worsens edema."],
+["What findings support CNS infection?","Lumbar puncture. Bacterial: cloudy, high {op}, very high {csfwbc} (neutrophils), low {csfglu}, high {csfprot}. Viral: clear, lymphocytes, normal glucose. A petechial rash suggests meningococcal disease."]]},
+{t:"Parkinson's disease",c:"Neurodegeneration · neurotransmitters · motor control",qs:[
+["How does losing dopamine neurons affect movement?","Dopamine neurons in the substantia nigra die (with Lewy bodies), leaving acetylcholine unopposed in the basal ganglia. Movement can't be started, scaled, or stopped smoothly."],
+["How does low dopamine explain tremor, rigidity, and slowness?","Resting pill-rolling tremor (eases with purposeful movement), rigidity from partly contracted muscles, and bradykinesia (small slow movements, masked face). Lost throat control causes dysphagia."],
+["Why are balance and coordination impaired?","Postural reflexes are lost: stooped posture, shuffling gait, freezing, high fall risk."],
+["How does progression affect daily functioning?","Tremor progresses to walking trouble, dysphagia, cognitive decline, incontinence, plus depression, sleep problems, and orthostatic hypotension. Aspiration pneumonia and falls are what kill."]]},
+{t:"Multiple sclerosis",c:"Autoimmunity · inflammation · demyelination · conduction",qs:[
+["How does the autoimmune response damage myelin?","T cells cross a leaky blood-brain barrier and attack CNS myelin and oligodendrocytes, leaving scar plaques. Typical client: woman, 20–40, low vitamin D, prior EBV."],
+["How does demyelination disrupt nerve impulses?","Without myelin, saltatory conduction fails, so signals slow or block. Heat worsens it (hot showers, fever)."],
+["Why do signs vary by lesion location?","Optic nerve → blurred vision and eye pain; sensory tracts → numbness, tingling; motor tracts → spasticity, weakness; spinal cord → bladder problems; cerebellum → imbalance."],
+["How do inflammation and demyelination cause relapses?","A relapse is a new wave of inflammation; as it settles and some remyelination occurs, function partly returns. Each attack can leave scar."],
+["How does progressive injury lead to disability?","Axon loss outpaces repair, so weakness, spasticity, vision loss, and bladder problems accumulate. Diagnosis: MRI plaques plus CSF oligoclonal bands."]]},
+{t:"Amyotrophic lateral sclerosis",c:"Neurodegeneration · motor neurons · muscle function",qs:[
+["How does motor neuron loss affect voluntary movement?","Upper and lower motor neurons die, so muscles stop receiving signals: progressive paralysis. Typical client: male, 40–60."],
+["How do motor neuron changes explain weakness and atrophy?","Lower motor neuron loss → weakness, atrophy, fasciculations. Upper motor neuron loss → spasticity, hyperreflexia, positive Babinski. ALS shows both; confirmed by EMG."],
+["How does ALS differ from sensory disorders?","Only motor neurons die. Sensation, thinking, and eye movement stay intact, so the client is fully aware."],
+["Why are swallowing and breathing affected?","Bulbar motor loss causes slurred speech, dysphagia, aspiration. Phrenic nerve loss weakens the diaphragm, trapping CO₂ (respiratory acidosis: {ph} < 7.35, {paco2} > 45); morning headaches are an early clue, and respiratory failure kills."]],
+mini:"Parkinson's = dopamine, tremor, older male. MS = myelin, relapsing mixed sensory/motor, young woman, worse with heat. ALS = motor only, sensation spared, respiratory failure."},
+{t:"Autonomic dysfunction",c:"Sympathetic/parasympathetic · perfusion · homeostasis",qs:[
+["How do the sympathetic and parasympathetic systems normally work?","Sympathetic (norepinephrine): raises HR and BP, slows the gut, dilates pupils, drives sweating. Parasympathetic (acetylcholine, vagus nerve): slows HR, speeds the gut, empties the bladder. Baroreceptors balance them beat to beat."],
+["How can autonomic dysfunction affect HR, BP, and GI function?","In diabetic autonomic neuropathy, high glucose damages small fibers (polyol pathway, microvascular ischemia), vagal fibers first. Result: resting tachycardia with fixed HR, orthostatic hypotension, silent MI, and gastroparesis with erratic glucose."],
+["What causes orthostatic hypotension?","Standing pools blood in the legs; normally baroreceptors trigger vasoconstriction and faster HR. With damaged autonomic nerves the reflex fails and BP drops (systolic ≥ 20 or diastolic ≥ 10 mm Hg within 3 min)."],
+["How does impaired autonomic regulation disrupt homeostasis?","The body can't adjust BP to position, sweat to cool off, move food, empty the bladder, or feel ischemia. Damage is irreversible, so glucose control ({a1c}) is the only prevention."]]}
+]}
+];
+
+/* ---------- Render ---------- */
+const esc=s=>s;
+function labify(s){return s.replace(/\{(\w+)(?:\|([^}]+))?\}/g,(m,k,l)=>{const d=LABS[k];if(!d)return m;return `<span class="lab">${l||d[0]}<span class="rng">${d[1]}</span></span>`;});}
+let store={};try{store=JSON.parse(localStorage.getItem("pf-done")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("pf-done",JSON.stringify(store))}catch(e){}}
+const main=document.getElementById("main");
+let html="";
+UNITS.forEach(u=>{
+  html+=`<section class="unit ${u.id}" data-unit="${u.id}"><div class="unit-h"><h2>${u.name}</h2><span>${u.w}</span></div>`;
+  html+=`<div class="know"><h3>Concepts to know</h3><ul>${u.know.map(k=>`<li>${labify(k)}</li>`).join("")}</ul></div>`;
+  u.groups.forEach((g,gi)=>{
+    html+=`<div class="grp"><h3>${g.t}</h3><div class="connect">Connect to: ${g.c}</div>`;
+    g.qs.forEach((qa,qi)=>{const id=`${u.id}-${gi}-${qi}`;
+      html+=`<div class="qa${store[id]?" done":""}" data-id="${id}"><input type="checkbox" aria-label="Mark reviewed" ${store[id]?"checked":""}><p class="q">${qa[0]}</p><button class="reveal" type="button">Show answer</button><p class="a">${labify(qa[1])}</p></div>`;});
+    if(g.mini)html+=`<p class="mini"><b>Know this:</b> ${labify(g.mini)}</p>`;
+    html+=`</div>`;});
+  html+=`</section>`;});
+html+=`<p class="empty" id="empty" hidden>No matches. Try a shorter word.</p>`;
+main.innerHTML=html;
+
+/* glossary linking: first occurrence per block */
+const keys=Object.keys(GL).sort((a,b)=>b.length-a.length);
+const rx=keys.map(k=>{const e=k.replace(/[.*+?^${}()|[\]\\']/g,m=>m==="'"?"['’]":"\\"+m);return new RegExp(`(?<![A-Za-z0-9])${e}(?![A-Za-z0-9])`,/[A-Z]{2}/.test(k)?"":"i")});
+function linkTerms(el){
+  keys.forEach((k,i)=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".lab,.term")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n;while((n=w.nextNode())){const m=rx[i].exec(n.nodeValue);if(m){
+      const after=n.splitText(m.index);after.splitText(m[0].length);
+      const b=document.createElement("button");b.type="button";b.className="term";b.dataset.t=k;b.textContent=after.nodeValue;after.replaceWith(b);break;}}
+  });
+}
+document.querySelectorAll(".a,.know li,.mini,.q").forEach(linkTerms);
+
+/* popover */
+const pop=document.getElementById("pop");let pinned=null;
+function show(t){const k=t.dataset.t;pop.innerHTML=`<b>${k}</b>${GL[k]}`;pop.hidden=false;
+  const r=t.getBoundingClientRect(),pw=Math.min(300,innerWidth-24);pop.style.maxWidth=pw+"px";
+  let x=Math.min(Math.max(12,r.left),innerWidth-pw-12);pop.style.left=x+"px";
+  const h=pop.offsetHeight;let y=r.bottom+6;if(y+h>innerHeight-8)y=r.top-h-6;pop.style.top=Math.max(8,y)+"px";}
+function hide(){pop.hidden=true;pinned=null}
+document.addEventListener("mouseover",e=>{const t=e.target.closest(".term");if(t&&!pinned&&matchMedia("(hover:hover)").matches)show(t)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".term")&&!pinned)pop.hidden=true});
+document.addEventListener("click",e=>{const t=e.target.closest(".term");
+  if(t){e.preventDefault();if(pinned===t){hide()}else{pinned=t;show(t)}return}
+  if(!e.target.closest("#pop"))hide();
+  const rv=e.target.closest(".reveal");if(rv)rv.closest(".qa").classList.add("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+addEventListener("scroll",()=>{if(pinned)show(pinned);else pop.hidden=true},{passive:true});
+
+/* checkboxes + progress */
+const all=[...document.querySelectorAll(".qa")];
+function prog(){const d=all.filter(q=>store[q.dataset.id]).length;document.getElementById("prog").textContent=`${d}/${all.length} reviewed`}
+main.addEventListener("change",e=>{if(e.target.type!=="checkbox")return;const q=e.target.closest(".qa");const id=q.dataset.id;
+  if(e.target.checked)store[id]=1;else delete store[id];q.classList.toggle("done",e.target.checked);save();prog();});
+prog();
+
+/* read time */
+const words=main.innerText.split(/\s+/).length;
+document.getElementById("rt").textContent=`About ${Math.round(words/230)} minutes to read.`;
+
+/* tabs, search, quiz */
+const tabs=document.getElementById("tabs");let cur="all";
+[["all","All"],...UNITS.map(u=>[u.id,u.name])].forEach(([id,n])=>{const b=document.createElement("button");b.className="tab";b.type="button";b.textContent=n;b.dataset.u=id;b.setAttribute("aria-pressed",id==="all");tabs.appendChild(b)});
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cur=b.dataset.u;
+  tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));try{localStorage.setItem("pf-tab",cur)}catch(e){}filter();scrollTo({top:0})});
+const qIn=document.getElementById("q");qIn.addEventListener("input",filter);
+function filter(){const s=qIn.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll("section.unit").forEach(sec=>{const uOk=cur==="all"||sec.dataset.unit===cur;let secAny=false;
+    sec.querySelectorAll(".grp").forEach(g=>{let gAny=false;const gTitle=g.querySelector("h3").textContent.toLowerCase();
+      g.querySelectorAll(".qa").forEach(q=>{const ok=uOk&&(!s||gTitle.includes(s)||q.textContent.toLowerCase().includes(s));q.hidden=!ok;if(ok)gAny=true});
+      const mini=g.querySelector(".mini");if(mini)mini.hidden=!gAny;
+      g.hidden=!gAny;if(gAny)secAny=true;});
+    sec.querySelector(".know").hidden=!!s;sec.hidden=!secAny;if(secAny)any=true;});
+  document.getElementById("empty").hidden=any;}
+try{const t=localStorage.getItem("pf-tab");if(t){const b=tabs.querySelector(`[data-u="${t}"]`);if(b)b.click()}}catch(e){}
+document.getElementById("quiz").addEventListener("change",e=>{document.body.classList.toggle("quiz",e.target.checked);if(!e.target.checked)all.forEach(q=>q.classList.remove("open"))});
+</script>
+
+</body></html>
