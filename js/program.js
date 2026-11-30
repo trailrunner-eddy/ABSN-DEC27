@@ -103,6 +103,15 @@ window.PROGRAM = {
               topics: ["Core routine", "Cardiovascular", "Respiratory", "Neuro", "Musculoskeletal"],
               stats: "4 patient scenarios · 100-point rubric map · 10-minute pacing plan · practice checklists"
             }
+          ],
+          practice: [
+            {
+              name: "Final · 2 Practice Exams", status: "ready", kind: "practice",
+              path: "nura330/final/practice-exams.html",
+              blurb: "Two non-overlapping 50-question practice finals built on the NURA 330 Final Exam Study Guide: multiple choice and select all that apply, cumulative across Mods 1–11 with extra weight on GU, GI, neuro, and MSK. Mostly easy and medium questions with a few hard ones, rationales for every option, and a results page with scores by module and topic that tells you what to study next.",
+              topics: ["Mods 1–7", "GU & rectal", "GI", "Neuro", "MSK"],
+              stats: "100 questions · difficulty-rated · scores tracked Exam 1 → 2"
+            }
           ]
         },
         {

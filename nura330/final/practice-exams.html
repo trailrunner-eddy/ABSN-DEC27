@@ -1,0 +1,1626 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>.hubnav{max-width:900px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 14px system-ui,-apple-system,sans-serif}.hubnav a{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px solid transparent}.hubnav a:hover{opacity:1;border-bottom-color:currentColor}.hubnav a[aria-current]{opacity:1;border-bottom-color:currentColor}</style><nav class="hubnav" aria-label="Study hub"><a href="../../index.html#course/nura330">← Study hub</a><a href="index.html">Final study lab</a><a href="study-guide.html">Color-coded study guide</a><a href="practice-exams.html" aria-current="page">Practice finals</a></nav>
+<title>Health Assessment Practice Finals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single centered exam column (max 760px) like a testing console; home = exam cards + progress panel */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --sunk:#eaeef1; --ink:#16212c; --muted:#56636f; --line:#d9e0e5;
+  --accent:#0b6b74; --accent-soft:#dcefef; --on-accent:#ffffff;
+  --good:#1b7643; --good-soft:#e1f2e7; --bad:#b3261e; --bad-soft:#fbe5e3; --warn:#9a5800; --warn-soft:#fbefdc;
+  --p1:#1d5ca8; --p2:#a8501a;
+  --display:"Manrope",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141a; --surface:#16202a; --sunk:#1c2833; --ink:#e5ebf0; --muted:#9aa7b3; --line:#2b3743;
+  --accent:#55b6bf; --accent-soft:#163a3e; --on-accent:#06191b;
+  --good:#5dc98b; --good-soft:#15301f; --bad:#ff8f86; --bad-soft:#3a1a18; --warn:#f0b45c; --warn-soft:#3a2a12;
+  --p1:#70aaf2; --p2:#f0a066; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#16202a; --sunk:#1c2833; --ink:#e5ebf0; --muted:#9aa7b3; --line:#2b3743;
+  --accent:#55b6bf; --accent-soft:#163a3e; --on-accent:#06191b;
+  --good:#5dc98b; --good-soft:#15301f; --bad:#ff8f86; --bad-soft:#3a1a18; --warn:#f0b45c; --warn-soft:#3a2a12;
+  --p1:#70aaf2; --p2:#f0a066; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+#app{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:800}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.sys-M1,.sys-M2,.sys-M3,.sys-M4,.sys-M5,.sys-M6,.sys-M7{color:var(--p1)} .sys-M8,.sys-M9,.sys-M10,.sys-M11{color:var(--p2)}
+.d1{color:var(--good)} .d2{color:var(--accent)} .d3{color:var(--warn)} .d4{color:var(--bad)}
+.bars{display:inline-flex;gap:2px;align-items:flex-end}
+.bars i{display:block;width:4px;background:currentColor;border-radius:1px;opacity:.25}
+.bars i.on{opacity:1}
+
+/* home */
+.masthead{display:flex;flex-direction:column;gap:8px;padding-block:8px 6px}
+.masthead p{max-width:62ch;color:var(--muted)}
+.blueprint{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:2px;border-top:3px solid currentColor}
+.bp b{font-family:var(--display);font-size:1rem;color:var(--ink)}
+.bp span{font-size:.85rem;color:var(--muted)}
+.exams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.examcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.examcard .num{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--accent)}
+.examcard .status{font-size:.92rem;color:var(--muted);min-height:2.6em}
+.examcard .score{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--ink)}
+.examcard .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:14px}
+details.panel summary{cursor:pointer;font-family:var(--display);font-weight:700}
+details.panel[open] summary{margin-bottom:6px}
+.scoring-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.chartwrap{overflow-x:auto}
+.chart text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .lbl{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:currentColor}
+
+/* exam */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.progress{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtype{font-weight:700;font-size:.9rem;color:var(--muted)}
+.stem{font-size:1.06rem}
+.stem table,.rat table{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+.stem td,.stem th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.tablewrap{overflow-x:auto}
+.instr{font-size:.92rem;color:var(--muted);font-style:italic}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--surface);text-align:left;width:100%}
+.opt .line{display:flex;gap:12px;align-items:flex-start}
+.opt .mark{flex:none;width:22px;height:22px;border:2px solid var(--muted);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.opt.radio .mark{border-radius:50%}
+.opt.check .mark{border-radius:5px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .mark{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.opt:not(:disabled):hover{border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.missed{border-color:var(--good);border-style:dashed}
+.opt .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.opt.right .tag,.opt.missed .tag{color:var(--good)}
+.opt.wrong .tag{color:var(--bad)}
+.opt .rat{font-size:.94rem;color:var(--ink);padding-left:34px;border-top:1px dashed var(--line);padding-top:6px}
+.opt .rat.dim{color:var(--muted)}
+.cloze{font-size:1.06rem;line-height:2.3}
+.cloze select{font:inherit;font-size:.98rem;padding:4px 8px;border-radius:7px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);max-width:100%}
+.cloze select.right{border-color:var(--good);background:var(--good-soft)}
+.cloze select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.blankrats{display:flex;flex-direction:column;gap:12px}
+.blankrat{border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.blankrat ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.94rem}
+.blankrat li.ok{color:var(--good)}
+.blankrat li.ok span,.blankrat li span{color:var(--ink)}
+.feedback{border-radius:9px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.feedback.full{background:var(--good-soft)} .feedback.part{background:var(--warn-soft)} .feedback.zero{background:var(--bad-soft)}
+.feedback .pts{font-family:var(--display);font-weight:800}
+.takeaway{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.96rem}
+.navrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:10px}
+.navgrid button{height:34px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:.78rem}
+.navgrid button.full{background:var(--good-soft);border-color:var(--good)}
+.navgrid button.part{background:var(--warn-soft);border-color:var(--warn)}
+.navgrid button.zero{background:var(--bad-soft);border-color:var(--bad)}
+.navgrid button.cur{outline:2px solid var(--accent);outline-offset:1px}
+.navgrid button:disabled{opacity:.35;cursor:not-allowed}
+.lab{white-space:nowrap}
+.ref{font-family:var(--mono);font-size:.74em;color:var(--muted);background:var(--sunk);border-radius:4px;padding:1px 5px;margin-left:3px;white-space:nowrap}
+.term{text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 12px;font-size:.9rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
+#tip b{display:block;font-family:var(--display);margin-bottom:2px}
+
+/* results */
+.scorehero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{width:132px;height:132px}
+.ring text{font-family:var(--display);font-weight:800;fill:var(--ink)}
+.verdict{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.secbars{display:flex;flex-direction:column;gap:12px}
+.secbar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 64px;gap:10px;align-items:center}
+.secbar .track{height:12px;background:var(--sunk);border-radius:99px;overflow:hidden;position:relative}
+.secbar .track i{display:block;height:100%;background:currentColor;border-radius:99px}
+.secbar .track .goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.secbar .val{font-family:var(--mono);font-size:.85rem;text-align:right;color:var(--ink)}
+.delta{font-family:var(--mono);font-size:.78rem}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+table.topics{width:100%;border-collapse:collapse;font-size:.95rem}
+table.topics th{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.topics td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.topics td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.focus{display:flex;flex-direction:column;gap:12px}
+.focusitem{border:1px solid var(--line);border-left:4px solid currentColor;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.focusitem p,.focusitem li{color:var(--ink)}
+.focusitem ul{margin:0;padding-left:18px;font-size:.95rem}
+.confirm{background:var(--warn-soft);border-radius:9px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .exams{grid-template-columns:1fr}
+  .blueprint{grid-template-columns:repeat(2,1fr)}
+  .scorehero{grid-template-columns:1fr;justify-items:start}
+  .secbar{grid-template-columns:1fr 56px}
+  .secbar .name{grid-column:1/-1}
+  .qcard{padding:16px}
+  h1{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<div id="app" aria-live="polite"></div>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+window.GUIDE = {
+ "Subjective vs. objective data":{focus:"Subjective = what the client or family reports (symptoms, a pain score). Objective = what you see, hear, feel, or measure (signs, instrument readings). The client is the primary source; family and records are secondary."},
+ "Comprehensive vs. focused assessment":{focus:"Comprehensive = head-to-toe baseline for a stable client. Focused = one system or a problem happening now. Distress always gets a focused assessment first."},
+ "Exam techniques":{focus:"Inspect first. Dorsal hand for temperature, finger pads for texture and pulses. Percussion: resonance (lung), tympany (air), dullness (solid). Diaphragm = high pitch (breath, bowel, S1/S2); bell = low pitch (murmurs, bruits, S3/S4). Order: inspect → palpate → percuss → auscultate, except the abdomen."},
+ "Purpose & clinical reasoning":{focus:"Assessment is step one of the nursing process: baseline, database, decisions, plan care, evaluate care, promote health. It trains recognizing and analyzing cues."},
+ "Sensory perception":{focus:"Face the client in good light, speak clearly without shouting, cut background noise, make sure glasses and hearing aids are in and working, orient to the room."},
+ "General survey & immediate distress":{focus:"Four areas: appearance, body structure, mobility, behavior. It starts at the doorway. If the client looks unstable (breathing, color, LOC, severe pain), stop the routine and go to the ABCs."},
+ "Objective documentation":{focus:"Chart what you see, not what you conclude (“wringing hands, speaking rapidly,” not “anxious”). Quote the client's words."},
+ "Safety, verification & abuse":{focus:"Hand hygiene, two identifiers (full name and DOB), privacy, AIDET. Suspected abuse: interview alone, nonjudgmental questions, qualified interpreter (never family or partner), mandatory reporting, never confront the abuser."},
+ "Health history (OLDCARTS & ROS)":{focus:"Chief concern verbatim in quotes. OLDCARTS for any symptom, PQRST for pain. The ROS is subjective; record pertinent positives and negatives (“denies chest pain”)."},
+ "Breath sounds":{focus:"Bronchial (trachea, loud, expiration longer), bronchovesicular (major bronchi, equal), vesicular (periphery, soft, inspiration longer). Wrong place = abnormal. Wheezes = narrowed airways, crackles = fluid, rhonchi = secretions (clear with cough), stridor = emergency."},
+ "Respiratory red flags":{focus:"Stridor, severe effort and retractions, SpO₂ under 92% or a drop from baseline, asymmetric expansion, new agitation or altered LOC. Compare COPD clients with their own baseline."},
+ "Inspection & chest shape":{focus:"Look at RR, SpO₂, work of breathing, symmetry, color, retractions. AP : transverse is about 1 : 2; barrel chest is 1 : 1 (COPD). Thumbs at the 10th rib: symmetric expansion."},
+ "Auscultation technique":{focus:"Diaphragm on bare skin, slow deep breaths through an open mouth, side-to-side ladder pattern over anterior, lateral, and posterior fields down to T10."},
+ "Respiratory history & lifespan":{focus:"Pack-years = packs/day × years. Older adults: weaker cough, less compliance, infection may show only as confusion. Infants: obligate nose breathers, small airways."},
+ "Pressure injuries & Braden":{focus:"Stage 1 nonblanchable, 2 partial thickness, 3 fat visible, 4 bone/tendon/muscle, unstageable = slough or eschar, DTI = deep purple/maroon. Braden 6–23, lower = higher risk, ≤18 at risk, a subscale of 1 needs its own action. Braden misses device pressure: check under devices twice daily."},
+ "Lymph nodes":{focus:"Expected: not palpable or under 1 cm, soft, mobile, nontender. Tender and mobile = infection. Hard, fixed, over 1 cm, painless = report."},
+ "Skin assessment":{focus:"Color, warmth, moisture, turgor, integrity. In dark skin, check sclera, conjunctiva, oral mucosa, palms, soles, and use touch. Report central cyanosis, petechiae, spreading cellulitis, new jaundice."},
+ "Wounds: tunneling & undermining":{focus:"Tunneling = narrow channel; undermining = wide shelf under the edge. Clock face with 12 toward the head; measure in cm with a sterile cotton-tipped applicator."},
+ "Assessment across the lifespan":{focus:"Infants: gentle exam, anterior fontanelle closes 12–18 months. Toddlers: play. Teens: privacy. Older adults: extra time, aids in place, fragile skin."},
+ "Heart A&P, blood flow & conduction":{focus:"Right heart → lungs, left heart → body; trace the valves in order (tricuspid, pulmonic, mitral, aortic). SA node (pacemaker) → AV node (pause) → bundle of His → bundle branches → Purkinje."},
+ "Heart sounds & landmarks":{focus:"APETM: aortic 2nd ICS R, pulmonic 2nd ICS L, Erb's 3rd ICS L, tricuspid 4th ICS L, mitral/PMI 5th ICS L MCL. S1 = AV valves, loudest at apex; S2 = semilunar valves, loudest at base."},
+ "Perfusion & extremities":{focus:"Pulses 0–4+ (2+ normal), cap refill under 2–3 s, edema 1+ (0–2 mm) to 4+ (8 mm). Arterial = pale, cool, hairless, weak pulses. Venous = swelling, brown staining."},
+ "JVD & cardiac red flags":{focus:"Check JVD with HOB 30–45°; distention = right-heart backup. Report new chest pain, syncope, poor perfusion, sudden pulse change, new murmur, one warm swollen calf. Women's MI: jaw/back pain, nausea, fatigue, dyspnea."},
+ "Cranial nerves":{focus:"I smell, II acuity and fields, III/IV/VI pupils and EOMs, V facial sensation and jaw, VII facial expression, VIII hearing, IX/X gag and “ah,” XI shrug, XII tongue."},
+ "Ears & hearing":{focus:"Weber: midline is expected. Rinne: air conduction > bone conduction is expected. TM pearly gray and intact."},
+ "Eyes":{focus:"PERRLA; direct vs. consensual response. EOMs in an H pattern (CN III, IV, VI). Snellen = acuity at 20 ft; confrontation = visual fields."},
+ "HEENT red flags":{focus:"Sudden vision or hearing loss, facial droop, new pupil change with neuro symptoms, worst headache, drooling with stridor, tracheal deviation."},
+ "Neck, thyroid & carotids":{focus:"Trachea midline. Thyroid from behind while the client swallows. Carotids one side at a time; listen for a bruit."},
+ "Reproductive history":{focus:"LMP = first day of the last period. GTPAL (twins count once). Contraception, STI history, urinary patterns, plus pain, discharge, lesions, bleeding, sexual concerns."},
+ "Inclusive care & documentation":{focus:"Explain, ask permission, privacy, chaperone, the client's name and pronouns; screening follows the anatomy present. Document objectively and separate what the client reports from what you observe."},
+ "Reproductive lifespan":{focus:"Tanner 1 (prepubertal) → 5 (adult); stage 2 = breast budding or testicular enlargement. Menopause after 12 months without a period. BPH in older men."},
+ "Urinary retention & PVR":{focus:"Weak stream, difficulty voiding, suprapubic fullness. Palpate above the symphysis pubis, scan within 10 minutes of voiding. PVR 50–100 mL expected; over 100 mL notify."},
+ "Urine output":{focus:"Total ÷ hours ≥30 mL/hr. With a weight: mL ÷ kg ÷ hr ≥0.5. Report low output."},
+ "UTI & urine appearance":{focus:"Dysuria, urgency, frequency, suprapubic pain, cloudy or foul urine; older adults may show only new confusion. Pale straw expected, dark amber concentrated, cloudy infection, pink/red blood, brown/tea escalate."},
+ "BPH & GU terms":{focus:"BPH: hesitancy, dribbling, nocturia, incomplete emptying. Hematuria, oliguria, polyuria, dysuria, nocturia."},
+ "Stool & bowel":{focus:"Bristol 1–2 constipation, 3–4 ideal, 5–7 diarrhea. Melena = black tarry (upper GI); hematochezia = red blood."},
+ "Urinary anatomy":{focus:"Kidneys → ureters → bladder → urethra. Urge to void about 300 mL. Female urethra 3–4 cm (more UTIs), male about 20 cm. Internal sphincter involuntary, external voluntary."},
+ "Health promotion":{focus:"Condoms are the only contraceptive that prevents STIs. HPV vaccine from age 9. Pap every 3 years ages 21–29. Incontinence is common in older adults but not normal aging."},
+ "Abdominal exam sequence":{focus:"Inspect → auscultate → percuss → palpate, because touch changes bowel sounds."},
+ "Bowel sounds & percussion":{focus:"Start in the RLQ → RUQ → LUQ → LLQ. Absent only after about 5 minutes. High-pitched tinkling with distention = possible obstruction. Tympany = air; dullness = solid, fluid, stool."},
+ "GI red flags":{focus:"Sudden severe pain, rigidity, persistent vomiting or distention, GI bleeding with instability. Pulsatile mass: do not palpate, escalate."},
+ "Quadrants & anatomy":{focus:"RUQ liver and gallbladder, LUQ stomach and spleen, RLQ appendix and cecum, LLQ descending and sigmoid colon."},
+ "GI bleeding terms":{focus:"Hematemesis = blood in vomit. Melena = black tarry stool (upper GI). Hematochezia = red blood in stool."},
+ "Palpation, guarding & CVA":{focus:"Light palpation first, painful area last. Guarding can be voluntary; rigidity is involuntary and boardlike (escalate). CVA: client sitting, hand over the 12th rib angle, strike with a fist, both sides."},
+ "Glasgow Coma Scale":{focus:"Eye 1–4, verbal 1–5, motor 1–6; total 3–15. 8 or less is severe. Practice scoring: to pain = eye 2, incomprehensible sounds = verbal 2, withdraws = motor 4."},
+ "Mental status & LOC":{focus:"LOC, orientation ×4, memory, speech, following commands. A change in LOC is the earliest sign of decline: report it even with stable vital signs."},
+ "Stroke priorities (BE FAST)":{focus:"Balance, Eyes, Face, Arms, Speech, Time. Last known well, stroke alert, check glucose (hypoglycemia mimics stroke), NPO until swallow screen. Left-brain stroke → right-sided weakness."},
+ "Motor strength, reflexes & coordination":{focus:"Strength 0–5 (3 = against gravity only). DTRs 0–4+ (2+ expected, 4+ with clonus). Pronator drift = weakness. Romberg: slight sway is negative."},
+ "Neuro anatomy":{focus:"Cerebrum (movement, sensation, language, memory), cerebellum (coordination, balance), brainstem (breathing, HR, consciousness). Lobes: frontal, parietal, temporal, occipital."},
+ "Neuro lifespan & terms":{focus:"Infant bulging fontanelle or high-pitched cry = ICP; pregnancy headache or vision change = preeclampsia; sudden confusion in older adults = delirium. Aphasia (language) vs. dysarthria (slurred speech)."},
+ "MSK anatomy & physiology":{focus:"Ligaments bone-to-bone, tendons muscle-to-bone. Hinge: knee, elbow. Ball and socket: hip, shoulder (most range, least stability)."},
+ "Neurovascular check":{focus:"Color, warmth, movement, sensation, pulses, cap refill, below the injury and compared with the other side."},
+ "MSK red flags":{focus:"Lost distal pulse, new numbness, severe pain with NV changes (compartment syndrome), flattened shoulder (dislocation): escalate."},
+ "MSK exam, terms & documentation":{focus:"Inspect → palpate (tenderness, warmth, crepitus) → AROM and PROM → strength, gait. Document site, severity, numbers, and a bilateral comparison. Clarify any side mismatch before acting."},
+ "MSK lifespan":{focus:"Infants: hip dysplasia. Children: growth plates, scoliosis. Older adults: osteoporosis, sarcopenia, osteoarthritis, kyphosis, falls."}
+};
+window.GLOSS = {
+ "SpO₂":"Oxygen saturation measured by a pulse oximeter. Expected 95–100%.",
+ "ABCs":"Airway, breathing, circulation: the order of priorities for an unstable client.",
+ "LOC":"Level of consciousness: how awake and responsive the client is.",
+ "OLDCARTS":"Onset, Location, Duration, Characteristics, Aggravating/relieving factors, Radiation, Timing, Severity.",
+ "PQRST":"Provocation/palliation, Quality, Region/radiation, Severity, Timing: a pain assessment tool.",
+ "ROS":"Review of systems: the client's report of symptoms system by system.",
+ "AIDET":"Acknowledge, Introduce, Duration, Explanation, Thank you: a communication framework.",
+ "COPD":"Chronic obstructive pulmonary disease: long-term airflow limitation, such as emphysema.",
+ "auscultating":"Listening to body sounds with a stethoscope.",
+ "percusses":"Taps the body surface to judge the density of what is underneath.",
+ "palpating":"Feeling with the hands.",
+ "consolidation":"Lung tissue filled with fluid or cells instead of air, as in pneumonia.",
+ "retractions":"Skin pulling in between or around the ribs or above the sternum with each breath, a sign of hard breathing.",
+ "accessory muscles":"Neck and shoulder muscles (sternocleidomastoid, scalenes, trapezius) that help breathing when it is hard.",
+ "Braden Scale":"A 6–23 point tool that rates pressure injury risk; lower scores mean higher risk.",
+ "eschar":"Thick, dry, black or brown dead tissue in a wound.",
+ "slough":"Soft, moist, yellow or tan dead tissue in a wound.",
+ "PMI":"Point of maximal impulse: where the apex beat is felt most strongly.",
+ "ICS":"Intercostal space: the space between two ribs.",
+ "S3":"An extra low-pitched heart sound just after S2.",
+ "JVD":"Jugular vein distention: bulging neck veins.",
+ "HOB":"Head of bed.",
+ "MI":"Myocardial infarction: a heart attack.",
+ "MCL":"Midclavicular line: an imaginary vertical line through the middle of the collarbone.",
+ "PERRLA":"Pupils Equal, Round, Reactive to Light and Accommodation.",
+ "tympanic membrane":"The eardrum.",
+ "LMP":"Last menstrual period.",
+ "GTPAL":"Gravida, Term, Preterm, Abortions, Living: a summary of pregnancy history.",
+ "Tanner stage":"A 1–5 scale of physical development during puberty.",
+ "BPH":"Benign prostatic hyperplasia: noncancerous enlargement of the prostate.",
+ "STIs":"Sexually transmitted infections.",
+ "STI":"Sexually transmitted infection.",
+ "HPV":"Human papillomavirus: a virus spread by sexual contact; some types cause cervical cancer.",
+ "post-void residual":"Urine left in the bladder right after urinating.",
+ "PVR":"Post-void residual: urine left in the bladder right after urinating.",
+ "symphysis pubis":"The joint at the front of the pelvis, just above the genitals.",
+ "UTI":"Urinary tract infection.",
+ "Bristol stool chart":"A chart that classifies stool into 7 types by shape and consistency.",
+ "costovertebral angle":"The angle formed by the 12th rib and the spine, over the kidney.",
+ "NPO":"Nothing by mouth.",
+ "GCS":"Glasgow Coma Scale.",
+ "Glasgow Coma Scale":"A 3–15 point score of eye opening, verbal response, and motor response.",
+ "clonus":"Rhythmic, repeated muscle contractions after a quick stretch.",
+ "dorsiflexed":"Bent upward, toes toward the shin.",
+ "Romberg test":"A balance test standing with feet together and eyes closed.",
+ "intracranial pressure":"Pressure inside the skull.",
+ "ICP":"Intracranial pressure: pressure inside the skull.",
+ "preeclampsia":"A pregnancy disorder with high blood pressure that can affect the brain, liver, and kidneys.",
+ "delirium":"A sudden, usually reversible change in attention and thinking, often from illness or medication.",
+ "CT":"Computed tomography: a detailed x-ray scan.",
+ "anterior cruciate ligament":"A ligament inside the knee that keeps the shinbone from sliding forward.",
+ "compartment syndrome":"Dangerous pressure buildup inside a muscle compartment that cuts off blood flow and nerves.",
+ "ROM":"Range of motion.",
+ "osteoarthritis":"Wear-and-tear breakdown of joint cartilage.",
+ "osteoporosis":"Thin, weak bones that break easily.",
+ "sarcopenia":"Age-related loss of muscle mass and strength.",
+ "kyphosis":"An exaggerated forward curve of the upper back.",
+ "scoliosis":"A sideways curve of the spine.",
+ "hip dysplasia":"A hip socket that does not fully cover the ball of the thighbone.",
+ "opioid":"A strong pain medication such as morphine.",
+ "fontanelle":"A soft spot between the skull bones of an infant.",
+ "induration":"Hardening of tissue.",
+ "hemosiderin":"An iron pigment left in the skin when blood pools in tissue.",
+ "IV":"Intravenous: into a vein.",
+ "DOB":"Date of birth.",
+ "peritonitis":"Inflammation of the lining of the abdominal cavity.",
+ "aneurysm":"A bulge in a weakened artery wall.",
+ "ileocecal valve":"The valve where the small intestine joins the large intestine.",
+ "dextrose":"A form of sugar (glucose) given by IV.",
+ "glucagon":"A hormone that raises blood glucose; given by injection for severe low blood sugar.",
+ "hypoglycemia":"Low blood glucose.",
+ "pleura":"The thin membranes that line the lungs and chest wall.",
+ "pneumothorax":"Air in the chest outside the lung, causing it to collapse.",
+ "bruit":"A whooshing sound over an artery from turbulent blood flow.",
+ "dysuria":"Painful urination.",
+ "nocturia":"Waking at night to urinate.",
+ "polyuria":"Producing large amounts of urine.",
+ "anuria":"No urine output.",
+ "steatorrhea":"Pale, greasy, foul-smelling stool from undigested fat.",
+ "obligate nose breathers":"Infants who breathe mainly through the nose and struggle when it is blocked.",
+ "compliance":"How easily the lungs stretch and expand.",
+ "hemiparesis":"Weakness on one side of the body.",
+ "SBAR":"Situation, Background, Assessment, Recommendation: a structured handoff."
+};
+
+window.EXAMS = window.EXAMS || [];
+window.EXAMS.push({id:1, qs:[
+/* ================= M1 Foundations ================= */
+{t:'sata',s:'M1',tp:'Subjective vs. objective data',d:1,
+q:"A nurse is admitting a client with abdominal pain. Which data are objective? Select all that apply.",
+o:[["+Blood pressure 142/88 mm Hg","Correct. A value measured with an instrument (BP cuff) is objective: a sign the nurse observes or measures."],
+["+Grimacing and guarding the right lower abdomen when touched","Correct. Facial expression and guarding are signs the nurse sees, so they are objective even though they relate to pain."],
+["Pain rated 7 on a 0–10 scale","A pain rating is the client's report. Only the client can feel the pain, so the rating is subjective, even though it is a number."],
+["“I feel like I'm going to throw up.”","Nausea is a symptom the client reports, so it is subjective. Vomiting that the nurse sees would be objective."],
+["+Skin warm and dry to the touch","Correct. Temperature and moisture felt on palpation are objective findings."],
+["The client's spouse says the pain started yesterday","Information from family is still subjective (a report), just from a secondary source."]],
+k:"Subjective = what the client (or family) reports: symptoms, feelings, the client's perspective. Objective = what you observe or measure: signs and instrument readings. A number is not automatically objective; a pain score is still subjective."},
+
+{t:'mc',s:'M1',tp:'Comprehensive vs. focused assessment',d:2,
+q:"A client arrives at the clinic for an annual physical but, while walking to the exam room, becomes short of breath, is using neck muscles to breathe, and has an SpO₂ of 88%. Which type of assessment should the nurse perform first?",
+o:[["+A focused respiratory assessment","Correct. A focused assessment looks at one system or a problem happening now. A client in respiratory distress needs the airway and breathing evaluated before anything else."],
+["A comprehensive head-to-toe assessment, since the client came for an annual exam","A comprehensive assessment is for a stable client establishing a baseline. This client is no longer stable, so the full exam waits."],
+["A complete health history starting with the chief concern","The history can wait. An unstable client gets the ABCs first."],
+["A general survey, then schedule a follow-up visit","Deferring care for a client with an SpO₂ of 88% and accessory muscle use is unsafe."]],
+k:"Comprehensive = head-to-toe baseline for a stable client (admission, annual exam). Focused = one system or concern happening now. A client gasping for air gets a focused respiratory assessment first."},
+
+{t:'mc',s:'M1',tp:'Exam techniques',d:1,
+q:"A nurse wants to compare the temperature of a client's two lower legs. Which technique is correct?",
+o:[["+Use the dorsal surface (back) of the hand","Correct. The skin on the back of the hand is thinner, so it is more sensitive to temperature."],
+["Use the finger pads","Finger pads are best for fine discrimination: texture, moisture, lumps, and pulses, not temperature."],
+["Use the palm at the base of the fingers","The palmar base of the fingers detects vibration better than temperature."],
+["Use deep palpation with both hands","Deep palpation assesses organs and masses. Temperature is a light-touch skill."]],
+k:"Palpation: dorsal (back of the) hand for temperature, finger pads for fine discrimination (texture, moisture, lumps, pulses)."},
+
+{t:'mc',s:'M1',tp:'Exam techniques',d:2,
+q:"A nurse auscultating the heart of a client with heart failure suspects an S3 gallop. Which part of the stethoscope should the nurse use to best hear this sound?",
+o:[["+The bell, held lightly on the skin","Correct. S3 and S4, murmurs, and bruits are low-pitched sounds, which the bell picks up best."],
+["The diaphragm, pressed firmly on the skin","The diaphragm filters out low pitches. It is for high-pitched sounds: breath sounds, bowel sounds, S1 and S2."],
+["The diaphragm placed over the client's gown to reduce friction","The chest piece always goes directly on skin. A gown muffles sounds and adds noise."],
+["Either side, as long as the earpieces point toward the back of the head","Earpieces should angle forward, toward the nose, to follow the ear canals."]],
+k:"Diaphragm = high-pitched (breath sounds, bowel sounds, S1/S2). Bell = low-pitched (murmurs, bruits, S3/S4). Earpieces forward toward the nose; chest piece on bare skin."},
+
+/* ================= M2 General survey & history ================= */
+{t:'mc',s:'M2',tp:'General survey & immediate distress',d:2,
+q:"A nurse walks into a client's room to begin an admission history. The client is sitting upright, leaning forward on the bedside table, has pale lips, and can speak only 2–3 words at a time. What should the nurse do first?",
+o:[["+Stop the routine admission and assess airway, breathing, and circulation","Correct. The general survey starts at the doorway. A client who looks unstable gets the ABCs first; the history can wait."],
+["Begin the health history with the chief concern, recorded in the client's own words","Collecting the history from a client who cannot finish a sentence delays care for respiratory distress."],
+["Complete the general survey by noting the client's body structure and mobility","The general survey is how the nurse spotted the problem. Once distress is found, the nurse acts on it instead of completing the survey."],
+["Ask a family member to answer the admission questions so the client can rest","Family can give history later. Right now the client needs a respiratory assessment and help."]],
+k:"Identify immediate distress before the routine assessment: respiratory, painful, neurological, or emotional. If the client looks unstable, stop and prioritize ABCs."},
+
+{t:'mc',s:'M2',tp:'Objective documentation',d:2,
+q:"Which entry by the nurse best documents a client's behavior during the general survey?",
+o:[["+“Client pacing in room, wringing hands, speaking rapidly; states, ‘I can't stop worrying about the surgery.’”","Correct. It describes what was seen and heard and puts the client's words in quotation marks, with no conclusion drawn."],
+["“Client is very anxious about surgery.”","“Anxious” is the nurse's conclusion. Charting should describe the behavior so others can judge it."],
+["“Client appears uncooperative and difficult.”","This is a judgment that can bias other caregivers. It does not say what the client actually did."],
+["“Client behavior within normal limits for someone having surgery.”","Vague and assumes what is normal. It gives the next nurse nothing to compare against."]],
+k:"Chart what you see, not what you conclude: “wringing hands, speaking rapidly,” not “anxious.” Avoid assumptions; quote the client's words."},
+
+{t:'sata',s:'M2',tp:'Safety, verification & abuse',d:2,
+q:"A client who speaks Vietnamese comes to the emergency department with bruises in several stages of healing. Her partner answers every question for her and says she fell down the stairs. Which actions are appropriate? Select all that apply.",
+o:[["+Arrange to interview the client alone, without the partner present","Correct. Suspected abuse is assessed privately, so the client can speak freely."],
+["Ask the partner to interpret, since he already knows the history","Never use a family member or partner as an interpreter, especially when abuse is suspected. He controls what is said."],
+["+Use a qualified medical interpreter","Correct. A qualified interpreter gives accurate, confidential communication."],
+["Tell the partner that the injuries do not match his story","Never confront a suspected abuser. It can escalate the danger to the client."],
+["+Ask nonjudgmental questions such as “Do you feel safe at home?”","Correct. Open, nonjudgmental questions invite disclosure."],
+["+Follow the state's mandatory reporting requirements","Correct. Nurses must follow mandatory reporting laws for suspected abuse."]],
+k:"Abuse, neglect, trafficking: interview privately, ask nonjudgmental questions, use a qualified interpreter (never family or a partner), follow mandatory reporting laws, never confront the suspected abuser. Red flags: injuries that don't match the story, a companion who controls the conversation, fear."},
+
+{t:'mc',s:'M2',tp:'Health history (OLDCARTS & ROS)',d:1,
+q:"A client reports a headache. Using OLDCARTS, which question assesses the “Characteristics” of the symptom?",
+o:[["+“How would you describe the pain: throbbing, sharp, or pressure-like?”","Correct. Characteristics (quality) asks what the symptom feels like."],
+["“When did the headache start?”","This is Onset."],
+["“Does anything make it better or worse?”","This is Aggravating and relieving factors."],
+["“On a scale of 0 to 10, how bad is it?”","This is Severity."]],
+k:"OLDCARTS: Onset, Location, Duration, Characteristics, Aggravating/relieving, Radiation, Timing, Severity. PQRST (Provocation/palliation, Quality, Region/radiation, Severity, Timing) is the pain version."},
+
+/* ================= M3 Respiratory ================= */
+{t:'mc',s:'M3',tp:'Breath sounds',d:2,
+q:"While auscultating the posterior chest of a client with a fever, the nurse hears loud, high-pitched sounds with expiration longer than inspiration over the right lower lobe. How should the nurse interpret this?",
+o:[["+Abnormal: bronchial sounds heard over peripheral lung fields suggest consolidation","Correct. Bronchial sounds belong over the trachea. A normal sound in the wrong place is abnormal; solid (consolidated) lung transmits tracheal sounds, as in pneumonia."],
+["Normal: these are vesicular sounds, expected over the lower lobes","Vesicular sounds are soft and low with inspiration longer than expiration. The description is bronchial."],
+["Normal: bronchovesicular sounds are expected over the lower posterior chest","Bronchovesicular sounds are medium-pitched with equal phases and are heard over the major bronchi, not the lung bases."],
+["Abnormal: this is stridor from upper airway obstruction","Stridor is a high-pitched crowing sound from the upper airway, loudest over the neck, mostly on inspiration."]],
+k:"Bronchial: trachea; loud, high; expiration longer. Bronchovesicular: major bronchi; medium; equal. Vesicular: most of the lung; soft, low; inspiration longer. A normal sound in the wrong place is abnormal."},
+
+{t:'mc',s:'M3',tp:'Respiratory red flags',d:2,
+q:"A nurse is caring for four clients on a medical unit. Which finding requires immediate action?",
+o:[["+A 3-year-old with a high-pitched crowing sound on inspiration and drooling","Correct. Stridor signals upper airway obstruction and is an emergency, especially with drooling."],
+["An adult with COPD who has an SpO₂ of 90% and a barrel chest","An SpO₂ near 88–92% and a barrel chest can be this client's baseline with COPD. Compare with baseline, but this is not the most urgent."],
+["An adult with pneumonia who has coarse crackles that partly clear with coughing","Expected with pneumonia. Encourage coughing and deep breathing and keep monitoring."],
+["An older adult with expiratory wheezes who just used a rescue inhaler","Wheezes from narrowed airways are being treated; reassess the response to the inhaler."]],
+k:"Stridor = upper-airway obstruction: emergency. Escalate new hypoxemia, severe respiratory effort, altered mental status, SpO₂ under 92% (versus baseline), asymmetric chest expansion."},
+
+{t:'mc',s:'M3',tp:'Inspection & chest shape',d:2,
+q:"A client with a 40-year smoking history has an anteroposterior-to-transverse chest diameter ratio of about 1:1. The nurse recognizes this finding as which?",
+o:[["+A barrel chest from chronic air trapping","Correct. The expected AP : transverse ratio is about 1:2. A 1:1 ratio is a barrel chest, seen with COPD when air is trapped in the lungs."],
+["An expected adult chest shape","An adult chest is normally about twice as wide as it is deep (1:2)."],
+["Pectus excavatum (sunken sternum)","Pectus excavatum is a depression of the sternum, not a rounder chest."],
+["Kyphosis from osteoporosis","Kyphosis is an exaggerated thoracic spine curve seen from the side, not an AP:transverse change."]],
+k:"Normal AP : transverse ≈ 1 : 2. Barrel chest ≈ 1 : 1 from air trapping (COPD)."},
+
+{t:'sata',s:'M3',tp:'Auscultation technique',d:2,
+q:"A nurse is teaching a student how to auscultate lung sounds. Which instructions are correct? Select all that apply.",
+o:[["+Place the diaphragm directly on bare skin","Correct. Clothing muffles sounds and adds friction noise."],
+["+Ask the client to take slow, deep breaths through an open mouth","Correct. Mouth breathing moves more air and reduces nasal noise."],
+["+Compare side to side in a ladder pattern","Correct. Moving side to side lets you compare the same spot on each lung."],
+["Listen only over the posterior chest, since that covers all lobes","Anterior and lateral fields are also needed. The right middle lobe is heard mainly from the front and side."],
+["Use the bell for breath sounds","Breath sounds are high-pitched, so they are heard with the diaphragm."],
+["+Listen down to about the level of T10 posteriorly","Correct. The lung bases extend to about T10 on the back."]],
+k:"Auscultation: diaphragm on bare skin, slow deep breaths through an open mouth, side to side in a ladder pattern across anterior, lateral, and posterior fields down to T10."},
+
+/* ================= M4 Lifespan, skin & lymph ================= */
+{t:'mc',s:'M4',tp:'Pressure injuries & Braden',d:2,
+q:"A nurse assesses a sacral wound with full-thickness tissue loss. Yellow subcutaneous fat is visible in the wound bed, but no bone, tendon, or muscle is seen. How should the nurse stage this pressure injury?",
+o:[["+Stage 3","Correct. Stage 3 is full-thickness skin loss with fat visible."],
+["Stage 2","Stage 2 is partial-thickness loss (a shallow open area or intact blister) with no fat visible."],
+["Stage 4","Stage 4 has exposed or palpable bone, tendon, or muscle."],
+["Unstageable","Unstageable means slough or eschar hides the base so depth cannot be seen. Here the base is visible."]],
+k:"Stage 1 intact, nonblanchable · Stage 2 partial thickness · Stage 3 full thickness, fat visible · Stage 4 bone, tendon, muscle · Unstageable: slough or eschar hides depth · DTI: persistent deep red, maroon, or purple."},
+
+{t:'mc',s:'M4',tp:'Pressure injuries & Braden',d:2,
+q:"A client's Braden Scale total is 12, with a score of 1 on the moisture subscale. Which statement by the nurse is correct?",
+o:[["+“The client is at high risk for pressure injury, and the moisture score needs its own intervention.”","Correct. Lower Braden scores mean higher risk (18 or below = at risk). Any subscale of 1 needs a targeted action, here managing incontinence or sweat."],
+["“A score of 12 means the client is at low risk because the scale goes up to 12.”","The Braden Scale runs from 6 to 23. A lower score means higher risk."],
+["“The total score is all that matters; individual subscales do not change care.”","Each low subscale points to a specific risk to correct (moisture, nutrition, friction and shear, and so on)."],
+["“The Braden Scale also captures the risk from the client's oxygen tubing.”","The Braden does not capture device risk. Skin under devices must be checked separately."]],
+k:"Braden: range 6–23, lower score = higher risk, 18 or below = at risk. Six subscales: sensory perception, moisture, activity, mobility, nutrition, friction and shear. A subscale of 1 needs its own action."},
+
+{t:'mc',s:'M4',tp:'Lymph nodes',d:2,
+q:"While palpating a client's neck, the nurse finds a lymph node. Which finding is most concerning and should be reported?",
+o:[["+A 2-cm, hard, fixed, painless node in the supraclavicular area","Correct. Hard, fixed, larger than 1 cm, and painless are the features that raise concern for malignancy."],
+["A 0.5-cm, soft, mobile, nontender node","This is an expected finding: under 1 cm, soft, mobile, nontender."],
+["A 1.2-cm, tender, mobile node in a client with a sore throat","Tender and mobile nodes usually reflect infection, which fits the sore throat. Follow up, but this is less concerning."],
+["No palpable nodes in the cervical chain","Nodes that cannot be felt are expected."]],
+k:"Assess size and mobility. Expected: not palpable or under 1 cm, soft, mobile, nontender. Tender and mobile = infection. Hard, fixed, over 1 cm, painless = concern."},
+
+{t:'mc',s:'M4',tp:'Skin assessment',d:2,
+q:"A nurse needs to assess for cyanosis in a client with dark skin. Where should the nurse look?",
+o:[["+The oral mucosa and conjunctiva","Correct. In darker skin, color changes show best where pigment is lowest: sclera, conjunctiva, oral mucosa, palms, and soles."],
+["The skin of the forehead and cheeks","Areas with the most pigment hide color changes."],
+["The upper arms and back","These areas are heavily pigmented and do not show cyanosis reliably."],
+["The fingernails only, by pressing them for capillary refill","Capillary refill tests perfusion, not oxygenation color, and nail beds alone are not enough."]],
+k:"In darker skin, look where pigment is lowest (sclera, conjunctiva, oral mucosa, palms, soles) and use touch: warmth, edema, induration."},
+
+/* ================= M5 Cardiovascular ================= */
+{t:'mc',s:'M5',tp:'Heart A&P, blood flow & conduction',d:2,
+q:"Which sequence correctly describes blood flow after it enters the right atrium?",
+o:[["+Tricuspid valve → right ventricle → pulmonic valve → lungs → left atrium → mitral valve → left ventricle → aortic valve","Correct. Right heart sends blood to the lungs; left heart sends it to the body."],
+["Mitral valve → right ventricle → aortic valve → lungs → left atrium → tricuspid valve → left ventricle","The mitral valve is on the left side and the tricuspid is on the right."],
+["Tricuspid valve → right ventricle → aortic valve → body → left atrium","The right ventricle pumps through the pulmonic valve to the lungs, not the aorta."],
+["Pulmonic valve → right ventricle → tricuspid valve → lungs → left ventricle","The tricuspid valve comes before the right ventricle, and the pulmonic valve after it."]],
+k:"Body → vena cavae → right atrium → tricuspid → right ventricle → pulmonic → lungs → left atrium → mitral → left ventricle → aortic → body."},
+
+{t:'mc',s:'M5',tp:'Heart sounds & landmarks',d:1,
+q:"Where should the nurse place the stethoscope to locate the point of maximal impulse (PMI) in a healthy adult?",
+o:[["+5th intercostal space, left midclavicular line","Correct. The apex and PMI sit at the 5th ICS, left MCL; this is also the mitral area."],
+["2nd intercostal space, right sternal border","This is the aortic area, at the base of the heart."],
+["3rd intercostal space, left sternal border","This is Erb's point."],
+["4th intercostal space, left sternal border","This is the tricuspid area."]],
+k:"A-P-E-T-M: Aortic 2nd ICS right sternal border · Pulmonic 2nd ICS left · Erb's point 3rd ICS left · Tricuspid 4th ICS left · Mitral 5th ICS left MCL (apex, PMI)."},
+
+{t:'sata',s:'M5',tp:'Perfusion & extremities',d:2,
+q:"A nurse assesses a client's lower legs. Which findings suggest arterial insufficiency? Select all that apply.",
+o:[["+Pale, cool skin","Correct. Poor arterial inflow leaves the skin pale and cool."],
+["+Shiny, hairless skin on the shins","Correct. Chronic low blood flow causes hair loss and thin, shiny skin."],
+["+Dorsalis pedis pulses 1+ bilaterally","Correct. Weak (diminished) pulses fit poor arterial flow; 2+ is normal."],
+["Brown staining around the ankles","Brown (hemosiderin) staining is a venous finding from blood pooling."],
+["Pitting edema 3+ of both ankles","Swelling reflects venous congestion or fluid overload more than arterial disease."],
+["Capillary refill of 1 second","Capillary refill under 2–3 seconds is normal."]],
+k:"Arterial = pale, cool, hairless, shiny, weak pulses, slow cap refill. Venous = swelling, brown staining, warm. Pulses 0–4+ (2+ normal); cap refill under 2–3 s."},
+
+{t:'mc',s:'M5',tp:'JVD & cardiac red flags',d:2,
+q:"A nurse is assessing a client for jugular vein distention. The client also has 2+ ankle edema and new shortness of breath. How should the nurse position the client?",
+o:[["+Head of bed at 30–45 degrees","Correct. JVD is checked with the HOB at 30–45°. Distention at this angle suggests backup from the right heart, such as fluid overload."],
+["Flat (supine)","Lying flat fills the neck veins in almost everyone, so it gives a false positive."],
+["Sitting fully upright at 90 degrees","At 90° the neck veins usually collapse and distention can be missed."],
+["Trendelenburg (head lower than the feet)","Head-down positioning engorges the neck veins and worsens breathing."]],
+k:"JVD with edema or dyspnea may suggest cardiac dysfunction. Check with HOB at 30–45°; distention = backup from the right heart (fluid overload, right-sided failure)."},
+
+/* ================= M6 HEENT ================= */
+{t:'mc',s:'M6',tp:'Cranial nerves',d:1,
+q:"The nurse asks the client to shrug both shoulders against the nurse's hands. Which cranial nerve is the nurse testing?",
+o:[["+CN XI (accessory)","Correct. CN XI moves the trapezius and sternocleidomastoid: shoulder shrug and head turn."],
+["CN XII (hypoglossal)","CN XII moves the tongue."],
+["CN VII (facial)","CN VII controls facial expression: smile, close eyes, puff cheeks."],
+["CN V (trigeminal)","CN V gives facial sensation and jaw clenching."]],
+k:"I smell · II acuity and fields · III, IV, VI pupils and EOMs · V facial sensation, clench jaw · VII smile, close eyes, puff cheeks · VIII hearing · IX, X “ah,” gag, swallow · XI shrug · XII tongue."},
+
+{t:'mc',s:'M6',tp:'Ears & hearing',d:1,
+q:"A nurse performs the Rinne test on a client with no hearing concerns. Which result is expected?",
+o:[["+Air conduction is heard longer than bone conduction","Correct. Sound normally travels better through air than through bone, so AC > BC."],
+["Bone conduction is heard longer than air conduction","BC > AC suggests a conductive problem (such as wax or fluid) in that ear."],
+["Sound lateralizes to the right ear","Lateralization is a Weber test result. The expected Weber result is midline."],
+["Sound is heard equally by air and by bone","Air conduction should last longer than bone conduction."]],
+k:"Weber: fork on top of the head; expected midline, equal in both ears. Rinne: expected air conduction > bone conduction."},
+
+{t:'mc',s:'M6',tp:'Eyes',d:2,
+q:"The nurse shines a penlight into a client's right eye and observes the left pupil also constrict. How should this be documented?",
+o:[["+Consensual light reflex intact","Correct. The lit eye constricting is the direct response; the other eye constricting too is the consensual response."],
+["Direct light reflex intact","Direct describes the eye that receives the light."],
+["Accommodation intact","Accommodation is pupils constricting and eyes converging as they focus on a near object."],
+["Abnormal finding: only the lit pupil should change","Both pupils normally constrict, because the reflex pathway crosses to both sides."]],
+k:"PERRLA: Pupils Equal, Round, Reactive to Light and Accommodation. Direct (lit eye constricts) and consensual (other eye constricts too)."},
+
+{t:'sata',s:'M6',tp:'HEENT red flags',d:2,
+q:"Which HEENT findings should the nurse report immediately? Select all that apply.",
+o:[["+Sudden loss of vision in one eye","Correct. Sudden vision loss can be a stroke or retinal emergency."],
+["+New facial droop on one side","Correct. Facial droop is a stroke sign: time is brain."],
+["+Trachea shifted to the left of midline","Correct. Tracheal deviation can mean a tension pneumothorax or mass and needs urgent attention."],
+["Pearly gray, intact tympanic membrane","This is the expected otoscope finding."],
+["Pupils 3 mm, equal and reactive in a client with no neuro symptoms","Equal, reactive pupils are expected."],
+["+A new unequal pupil in a client with a headache and confusion","Correct. New pupil changes with neuro symptoms suggest rising intracranial pressure."]],
+k:"Escalate: sudden vision loss, facial droop, new pupil changes with neuro symptoms, sudden hearing loss, worst headache with neuro changes, drooling with stridor, tracheal deviation."},
+
+/* ================= M7 Reproductive ================= */
+{t:'mc',s:'M7',tp:'Reproductive history',d:1,
+q:"A nurse asks a client for the date of her last menstrual period (LMP). Which response gives the correct information?",
+o:[["+“My last period started on October 3.”","Correct. The LMP is the first day of the last menstrual period."],
+["“My last period ended on October 8.”","The LMP is dated from the first day of bleeding, not the last."],
+["“I usually have a period every 28 days.”","That describes the menstrual pattern (cycle length), not the LMP."],
+["“I bled for about 5 days last month.”","That is the duration of the period, not the LMP."]],
+k:"LMP = the first day of the last period. The reproductive history also covers menstrual pattern, GTPAL, contraception, and STI history."},
+
+{t:'mc',s:'M7',tp:'Reproductive history',d:3,
+q:"A client is pregnant now. She had one baby born at 39 weeks, twins born at 34 weeks (both living), and one miscarriage at 9 weeks. Which GTPAL is correct?",
+o:[["+G4 T1 P1 A1 L3","Correct. Gravida counts pregnancies including the current one (4). Term births 1, preterm births 1 (twins count as one birth), abortions/miscarriages 1, living children 3."],
+["G5 T1 P2 A1 L3","Twins are one pregnancy and one preterm birth, so G is 4 and P is 1."],
+["G3 T1 P1 A1 L3","The current pregnancy counts in gravida."],
+["G4 T2 P0 A1 L3","34 weeks is preterm (before 37 weeks), not term."]],
+k:"GTPAL: Gravida (pregnancies, including the current one), Term births (37+ weeks), Preterm births (20–36 weeks), Abortions (spontaneous or induced before 20 weeks), Living children. Multiples = one pregnancy, one birth."},
+
+{t:'mc',s:'M7',tp:'Inclusive care & documentation',d:2,
+q:"A transgender man who has a cervix asks whether he still needs cervical cancer screening. Which response by the nurse is best?",
+o:[["+“Screening is based on the anatomy you have, so cervical screening is still recommended for you.”","Correct. Screening follows the anatomy present, not gender identity."],
+["“No, cervical screening is only for women.”","This assumes anatomy from gender and could miss a cancer."],
+["“It depends on whether you use he or she on your forms.”","Pronouns guide how we address the client, not which screening he needs."],
+["“You should ask your partner what they think.”","Screening decisions belong to the client and the provider."]],
+k:"Inclusive care: nonjudgmental language, ask permission and explain why, privacy and consent, offer a chaperone, use the client's name and pronouns, and screening follows the anatomy present."},
+
+{t:'mc',s:'M7',tp:'Reproductive lifespan',d:2,
+q:"A nurse assessing an 11-year-old girl notes small raised breast buds with slight enlargement of the areola. Which Tanner stage does this represent?",
+o:[["+Stage 2","Correct. Breast budding (and testicular enlargement in boys) marks Tanner stage 2, the start of puberty."],
+["Stage 1","Stage 1 is prepubertal, with no breast tissue development."],
+["Stage 4","Stage 4 has a secondary mound of the areola and nipple."],
+["Stage 5","Stage 5 is the mature adult breast."]],
+k:"Tanner stages run from 1 (prepubertal) to 5 (adult). Stage 2 = breast budding in girls, testicular enlargement in boys."},
+
+/* ================= M8 GU & rectal ================= */
+{t:'mc',s:'M8',tp:'Urinary retention & PVR',d:2,
+q:"A client voided 150 mL. A bladder scan done 5 minutes later shows 320 mL. What should the nurse do?",
+o:[["+Notify the provider of the elevated post-void residual","Correct. An expected PVR is about 50–100 mL. More than 100 mL means incomplete emptying (retention) and should be reported."],
+["Document the finding as expected and recheck tomorrow","320 mL is well above the expected 50–100 mL. Retention raises the risk of infection and kidney damage."],
+["Repeat the scan in 2 hours to confirm","The scan was done correctly, within 10 minutes of voiding. Waiting delays care."],
+["Encourage the client to drink 1 liter of water","More fluid adds to a bladder that is not emptying."]],
+k:"Urinary retention: weak stream, difficulty voiding, suprapubic fullness. Scan within 10 minutes of voiding; PVR 50–100 mL expected, over 100 mL notify."},
+
+{t:'mc',s:'M8',tp:'Urine output',d:3,
+q:"A client who weighs 80 kg has had 160 mL of urine output over the past 6 hours. What is the nurse's best interpretation?",
+o:[["+Output is low: about 0.33 mL/kg/hr, below the 0.5 mL/kg/hr minimum","Correct. 160 mL ÷ 80 kg ÷ 6 hr ≈ 0.33 mL/kg/hr. When a weight is given, use mL/kg/hr; at least 0.5 is expected. (It is also only about 27 mL/hr.)"],
+["Output is adequate: about 27 mL/hr, close enough to 30 mL/hr","Output below the benchmark is not “close enough.” It should be investigated and reported."],
+["Output is adequate: 160 mL is more than 30 mL","The 30 mL benchmark is per hour, not total."],
+["Output cannot be judged without a urine specific gravity","Output can be judged from the volume, weight, and time. Specific gravity adds information but is not required."]],
+k:"Output (mL/hr) = total ÷ hours; benchmark ≥30 mL/hr. With a weight: mL ÷ kg ÷ hours, ≥0.5 mL/kg/hr. The two agree for a 60-kg adult."},
+
+{t:'mc',s:'M8',tp:'UTI & urine appearance',d:2,
+q:"An 84-year-old resident of a long-term care facility has new confusion that started yesterday. Her vital signs are stable, and she denies burning when urinating. Which assessment should the nurse prioritize?",
+o:[["+Assess the urine for cloudiness, odor, and blood, and report the change","Correct. Older adults with a UTI may show only new confusion, without the classic dysuria, urgency, and frequency."],
+["Document that the confusion is expected with aging","Sudden confusion is never normal aging. It is delirium until proven otherwise, and infection is a common cause."],
+["Reorient her and recheck in one week","New confusion needs a cause found now, not in a week."],
+["Rule out a UTI, since she denies dysuria","Absence of dysuria does not rule out a UTI in an older adult."]],
+k:"UTI: dysuria, urgency, frequency, suprapubic discomfort, cloudy or foul urine, blood. Older adults may show only new confusion."},
+
+{t:'sata',s:'M8',tp:'BPH & GU terms',d:2,
+q:"A 70-year-old man has benign prostatic hyperplasia (BPH). Which symptoms does the nurse expect him to report? Select all that apply.",
+o:[["+Hesitancy (trouble starting the stream)","Correct. An enlarged prostate narrows the urethra, making it hard to start urinating."],
+["+Dribbling at the end of urination","Correct. A weak, interrupted stream and post-void dribbling are typical."],
+["+Nocturia","Correct. Incomplete emptying leaves the bladder refilling sooner, so he wakes at night to void."],
+["+A feeling that the bladder is not fully empty","Correct. Obstruction leaves residual urine."],
+["Polyuria of more than 3 liters a day","Polyuria (large output) points to diabetes or diuretics, not BPH. BPH causes frequent, small voids."],
+["Sudden painless loss of all urine output","Anuria is an emergency and not a typical BPH symptom."]],
+k:"BPH: hesitancy, dribbling, nocturia, incomplete emptying. Terms: hematuria (blood in urine), oliguria (low output), polyuria (large output), dysuria (painful urination), nocturia (waking at night to void)."},
+
+{t:'mc',s:'M8',tp:'Stool & bowel',d:1,
+q:"A client points to Type 1 on the Bristol stool chart: separate hard lumps. How should the nurse interpret this?",
+o:[["+Constipation","Correct. Types 1–2 are hard stools that indicate constipation."],
+["Ideal, well-formed stool","Types 3–4 are formed and ideal."],
+["Diarrhea","Types 5–7 are loose to watery stools."],
+["Upper GI bleeding","Bleeding is judged by color (black, tarry melena), not Bristol type."]],
+k:"Bristol: Types 1–2 constipation · 3–4 formed (ideal) · 5–7 looser (diarrhea)."},
+
+/* ================= M9 GI & abdomen ================= */
+{t:'mc',s:'M9',tp:'Abdominal exam sequence',d:1,
+q:"A nurse is about to examine a client's abdomen. Which sequence is correct?",
+o:[["+Inspect → auscultate → percuss → palpate","Correct. Auscultate before you touch, because percussion and palpation change bowel sounds."],
+["Inspect → palpate → percuss → auscultate","This is the order for most other systems, not the abdomen."],
+["Auscultate → inspect → palpate → percuss","Inspection always comes first."],
+["Palpate → inspect → auscultate → percuss","Touching first would alter bowel sounds and could cause guarding."]],
+k:"Abdomen: Inspect → Auscultate → Percuss → Palpate. Auscultation always comes right after inspection."},
+
+{t:'mc',s:'M9',tp:'Bowel sounds & percussion',d:2,
+q:"In which quadrant should the nurse begin listening for bowel sounds?",
+o:[["+Right lower quadrant","Correct. Start in the RLQ, over the ileocecal valve where bowel sounds are usually present, then move RUQ → LUQ → LLQ."],
+["Left upper quadrant","The LUQ is third in the sequence."],
+["Right upper quadrant","The RUQ is second in the sequence."],
+["Left lower quadrant","The LLQ is last."]],
+k:"Bowel sounds: start in the RLQ → RUQ → LUQ → LLQ."},
+
+{t:'mc',s:'M9',tp:'GI red flags',d:2,
+q:"During inspection of an older adult's abdomen, the nurse sees a pulsating mass just above the umbilicus. What should the nurse do next?",
+o:[["+Avoid palpating the area and notify the provider","Correct. A pulsatile abdominal mass may be an abdominal aortic aneurysm. Pressing on it could cause rupture, so do not palpate; escalate."],
+["Palpate deeply to measure the size of the mass","Deep palpation of a possible aneurysm is dangerous."],
+["Percuss the mass to check for dullness","Percussion also puts pressure on the area. Escalate instead."],
+["Document it as a normal aortic pulsation and continue","A visible pulsating mass is not an expected finding, especially in an older adult."]],
+k:"GI red flags: sudden severe pain, rigidity, persistent vomiting or distention, GI bleeding with instability; pulsatile abdominal mass: do not palpate, escalate."},
+
+{t:'mc',s:'M9',tp:'Quadrants & anatomy',d:1,
+q:"A client reports pain in the right upper quadrant after fatty meals. Which organs lie in this quadrant?",
+o:[["+Liver and gallbladder","Correct. The RUQ holds the liver and gallbladder; pain after fatty meals fits the gallbladder."],
+["Stomach and spleen","These are in the LUQ."],
+["Appendix and cecum","These are in the RLQ."],
+["Descending and sigmoid colon","These are in the LLQ."]],
+k:"RUQ liver, gallbladder · LUQ stomach, spleen · RLQ appendix, cecum · LLQ descending and sigmoid colon."},
+
+{t:'mc',s:'M9',tp:'GI bleeding terms',d:2,
+q:"A client reports passing black, sticky, tar-like stools for 2 days. The nurse recognizes this as which finding?",
+o:[["+Melena, suggesting upper GI bleeding","Correct. Blood that travels through the intestines is digested and turns black and tarry, so melena points to an upper GI source."],
+["Hematochezia, suggesting lower GI bleeding","Hematochezia is red blood in the stool, usually from a lower GI source."],
+["Hematemesis, suggesting esophageal bleeding","Hematemesis is blood in vomit."],
+["Steatorrhea, suggesting fat malabsorption","Steatorrhea is pale, greasy, floating stool."]],
+k:"Hematemesis = blood in vomit · melena = black, tarry stool (upper GI) · hematochezia = red blood in stool."},
+
+{t:'mc',s:'M9',tp:'Palpation, guarding & CVA',d:2,
+q:"A client with abdominal pain tenses the abdominal muscles whenever the nurse's hand approaches but relaxes when distracted. Another client has a hard, boardlike abdomen that stays tense the whole time. Which interpretation is correct?",
+o:[["+The first client is guarding; the second has rigidity, which needs immediate escalation","Correct. Guarding is tensing with pain and can be voluntary. Rigidity is involuntary and boardlike, suggesting peritonitis: escalate."],
+["Both clients have rigidity","Rigidity does not relax with distraction."],
+["Both findings are expected with any abdominal pain","Rigidity is a red flag, not an expected finding."],
+["The first client has rigidity; the second is guarding","This reverses the definitions."]],
+k:"Light palpation for tenderness and guarding; painful area last. Guarding = tensing with pain (can be voluntary). Rigidity = involuntary, boardlike: escalate."},
+
+/* ================= M10 Neuro ================= */
+{t:'mc',s:'M10',tp:'Glasgow Coma Scale',d:3,
+q:"A client opens her eyes only to pain, makes incomprehensible sounds, and withdraws her hand from a painful stimulus. What is her Glasgow Coma Scale score?",
+o:[["+8","Correct. Eye to pain = 2, incomprehensible sounds = 2, withdraws from pain = 4. Total 8, which is severe."],
+["6","Withdrawal from pain is a motor score of 4, not 2."],
+["9","Incomprehensible sounds are verbal 2. Inappropriate words would be 3."],
+["10","Eye opening to pain is 2. Opening to voice would be 3."]],
+k:"GCS: Eye (1–4) + Verbal (1–5) + Motor (1–6) = 3–15. 15 is best; 8 or less is severe."},
+
+{t:'mc',s:'M10',tp:'Mental status & LOC',d:2,
+q:"A client admitted after a fall was alert and oriented ×4 at the start of the shift. Two hours later, he is drowsy and keeps asking what hospital he is in. His vital signs are unchanged. What should the nurse do?",
+o:[["+Report the change in level of consciousness to the provider now","Correct. A change in LOC is the earliest sign of neurological decline, often before vital signs change."],
+["Let him sleep, since his vital signs are stable","Stable vital signs do not rule out a worsening brain injury; vital sign changes come late."],
+["Reorient him and recheck at the next scheduled assessment","He needs reorientation, but an acute change from baseline must be reported now."],
+["Document that he is a poor historian","This misses an acute change in mental status."]],
+k:"Mental status: LOC, orientation ×4 (person, place, time, situation), memory, speech, following commands. Know the baseline: a change in LOC is the earliest sign of decline."},
+
+{t:'sata',s:'M10',tp:'Stroke priorities (BE FAST)',d:3,
+q:"A client suddenly develops right arm weakness and slurred speech while eating lunch. Which actions should the nurse take? Select all that apply.",
+o:[["+Note the time the client was last known well","Correct. Last known well decides which treatments are possible."],
+["+Activate the stroke response team","Correct. Time is brain."],
+["+Check the client's blood glucose","Correct. Hypoglycemia can mimic a stroke and must be ruled out."],
+["Offer sips of water to help clear the client's mouth","Keep the client NPO until a swallow screen. Slurred speech suggests the swallow may be impaired, raising aspiration risk."],
+["+Keep the client NPO until a swallow screen is done","Correct. Stroke can impair swallowing."],
+["Wait 30 minutes to see if the symptoms resolve","Waiting wastes the treatment window. A TIA resolves, but you cannot know that in advance."]],
+k:"Stroke priorities: document last known well, activate the stroke response, check glucose (rule out hypoglycemia), NPO until swallow screen, time is brain. Lecture adds: HOB 30°, neuro checks every 15 minutes, stat CT, SBAR."},
+
+{t:'mc',s:'M10',tp:'Motor strength, reflexes & coordination',d:2,
+q:"A nurse taps a client's patellar tendon and the leg jerks briskly, followed by several rhythmic beats of the foot when the ankle is dorsiflexed. How should the nurse grade this reflex?",
+o:[["+4+, hyperactive with clonus","Correct. 4+ is a very brisk, hyperactive reflex with clonus, and it should be reported."],
+["2+, expected","2+ is an average, expected reflex with no clonus."],
+["1+, diminished","1+ is a sluggish, diminished response."],
+["3+, brisk but expected","3+ is brisker than average but without clonus."]],
+k:"DTRs: 0 absent · 1+ diminished · 2+ expected · 3+ brisk · 4+ hyperactive (with clonus). Patellar L2–4, Achilles S1–2, biceps and brachioradialis C5–6."},
+
+{t:'mc',s:'M10',tp:'Motor strength, reflexes & coordination',d:1,
+q:"A client can lift his left leg off the bed against gravity but cannot hold it up against any resistance from the nurse. How should the nurse document his motor strength?",
+o:[["+3/5","Correct. 3 = full movement against gravity, but no added resistance."],
+["2/5","2 = moves only with gravity eliminated (sliding along the bed)."],
+["4/5","4 = moves against some resistance."],
+["1/5","1 = only a trace flicker of contraction."]],
+k:"Motor strength: 0 none · 1 trace · 2 moves with gravity eliminated · 3 against gravity · 4 some resistance · 5 normal. Compare sides."},
+
+{t:'mc',s:'M10',tp:'Motor strength, reflexes & coordination',d:2,
+q:"During a Romberg test, a client stands with feet together and eyes closed for 30 seconds. She sways slightly but keeps her balance. How should the nurse interpret this?",
+o:[["+Negative (expected) Romberg","Correct. Slight sway with balance maintained is a negative, expected result."],
+["Positive Romberg indicating cerebellar or proprioceptive dysfunction","A positive Romberg is loss of balance (needing to step out or be caught), not slight sway."],
+["Abnormal; the client should stand perfectly still","Some sway is normal with the eyes closed."],
+["Inconclusive; the test must be done with eyes open","The test is done with the eyes closed to remove visual cues."]],
+k:"Coordination: finger-to-nose, rapid alternating movements, Romberg (feet together, eyes closed: slight sway is negative/expected)."},
+
+/* ================= M11 Musculoskeletal ================= */
+{t:'mc',s:'M11',tp:'MSK anatomy & physiology',d:1,
+q:"A client tore the anterior cruciate ligament (ACL) in her knee. Which structures does a ligament connect?",
+o:[["+Bone to bone","Correct. Ligaments connect bone to bone and stabilize joints."],
+["Muscle to bone","That is a tendon."],
+["Muscle to muscle","Muscles connect to bone through tendons, not to each other by ligaments."],
+["Cartilage to skin","Ligaments do not connect to skin."]],
+k:"Ligaments: bone to bone. Tendons: muscle to bone. Hinge joints: knee, elbow. Ball and socket: hip, shoulder."},
+
+{t:'sata',s:'M11',tp:'Neurovascular check',d:2,
+q:"A nurse is performing a neurovascular check on a client with a new cast on the right forearm. Which assessments should the nurse include? Select all that apply.",
+o:[["+Color and warmth of the fingers","Correct. Pale, blue, or cool fingers suggest poor circulation."],
+["+Radial pulse and capillary refill","Correct. Pulses and cap refill (under 2–3 s) show arterial flow below the injury."],
+["+Ability to move the fingers","Correct. Movement tests motor nerve function."],
+["+Sensation (numbness or tingling) in the fingers","Correct. New numbness can signal nerve compression or compartment syndrome."],
+["+Comparison with the left hand","Correct. Always compare with the uninjured side."],
+["Deep tendon reflex at the ankle","Ankle reflexes are part of a neuro exam, not a forearm neurovascular check."]],
+k:"Neurovascular check: color, warmth, movement, sensation, pulses, cap refill, below the injury and compared with the other side."},
+
+{t:'mc',s:'M11',tp:'MSK red flags',d:3,
+q:"Four hours after a client's lower leg is casted, the client reports pain 10/10 that is not relieved by the prescribed opioid, and the toes are numb and pale with a weak pedal pulse. What is the priority action?",
+o:[["+Notify the provider immediately","Correct. Severe pain with neurovascular changes, numbness, and a weakening pulse suggest compartment syndrome, an emergency that can cost the limb."],
+["Elevate the leg well above the heart and recheck in 1 hour","Elevating above the heart can reduce arterial flow in compartment syndrome, and waiting an hour delays care."],
+["Give a second dose of the opioid","Pain out of proportion that does not respond to opioids is a warning sign, not an analgesic problem."],
+["Apply a warm compress to improve circulation","Heat increases swelling and does not treat the cause."]],
+k:"MSK escalate now: loss of distal pulse, new numbness, severe pain with neurovascular changes (possible compartment syndrome), flattened shoulder (dislocation)."},
+
+{t:'mc',s:'M11',tp:'MSK exam, terms & documentation',d:2,
+q:"Which documentation of a musculoskeletal finding is most complete?",
+o:[["+“Right knee swollen, warm, tender at medial joint line; flexion 90° (left knee 135°); pedal pulses 2+ bilaterally.”","Correct. It gives the site, severity, numbers, and a comparison with the other side."],
+["“Right knee looks swollen and painful.”","No measurements or comparison, and “painful” is vague."],
+["“Knee injury, probably a torn meniscus.”","A diagnosis is not an assessment finding, and the side is not named."],
+["“Limited ROM in the knees.”","Does not say which knee, how limited, or compare with the other side."]],
+k:"Document site, severity, and a bilateral comparison. Compare both sides!"},
+
+{t:'mc',s:'M11',tp:'MSK exam, terms & documentation',d:1,
+q:"A nurse moves the arm of a client who cannot move it on his own through flexion and extension at the elbow. Which term describes this?",
+o:[["+Passive range of motion (PROM)","Correct. In PROM, someone else moves the joint while the client is relaxed."],
+["Active range of motion (AROM)","In AROM, the client moves the joint without help."],
+["Muscle tone","Tone is the resistance a muscle has at rest, felt during passive movement, not the movement itself."],
+["Abduction","Abduction is movement away from the midline, not elbow flexion and extension."]],
+k:"ROM: AROM (client moves) vs. PROM (someone else moves). Also know strength vs. tone, atrophy vs. hypertrophy, abduction vs. adduction, pronation vs. supination, dorsiflexion vs. plantar flexion."}
+]});
+
+window.EXAMS = window.EXAMS || [];
+window.EXAMS.push({id:2, qs:[
+/* ================= M1 Foundations ================= */
+{t:'mc',s:'M1',tp:'Purpose & clinical reasoning',d:1,
+q:"A nurse completes a full assessment on a newly admitted client before any treatment begins. What is the main purpose of this assessment?",
+o:[["+To establish a baseline for comparing later findings","Correct. A baseline lets the nurse recognize change. Other purposes: build a database, guide decisions, plan and evaluate care, promote health."],
+["To make a medical diagnosis","Nurses assess to plan nursing care; diagnosing disease is the provider's role."],
+["To meet documentation requirements for billing","Documentation matters, but the purpose of assessment is patient care."],
+["To decide whether the client needs a focused assessment later","Focused assessments happen whenever a problem arises; that is not the purpose of the baseline exam."]],
+k:"Purpose: establish a baseline, identify concerns, guide care. Six purposes: baseline, database, decisions, plan care, evaluate care, promote health. Assessment is the first step of the nursing process (recognize and analyze cues)."},
+
+{t:'mc',s:'M1',tp:'Subjective vs. objective data',d:1,
+q:"An alert, oriented adult client is admitted with chest pain. Her daughter is at the bedside and her chart from a previous admission is available. Who or what is the primary source of data?",
+o:[["+The client","Correct. The client is the primary source whenever they can communicate."],
+["The daughter","Family members are secondary sources."],
+["The old medical record","Records are secondary sources."],
+["The admitting provider's notes","Notes by other caregivers are secondary sources."]],
+k:"The client is the primary source; family, caregivers, and records are secondary sources."},
+
+{t:'mc',s:'M1',tp:'Exam techniques',d:2,
+q:"A nurse percusses over a client's right upper quadrant, over the liver. Which percussion sound is expected?",
+o:[["+Dullness","Correct. Solid organs such as the liver produce a dull, thudding sound."],
+["Tympany","Tympany is the drum-like sound over air-filled organs such as the stomach and bowel."],
+["Resonance","Resonance is the hollow sound over healthy, air-filled lung."],
+["Hyperresonance","Hyperresonance is a booming sound over over-inflated lung, as in emphysema."]],
+k:"Percussion judges density: resonance over lungs, tympany over stomach and bowel, dullness over solid organs or masses. Order of techniques: inspect → palpate → percuss → auscultate (abdomen: inspect → auscultate → percuss → palpate)."},
+
+{t:'sata',s:'M1',tp:'Sensory perception',d:2,
+q:"A nurse is assessing an older adult who has hearing loss in both ears. Which actions will help communication? Select all that apply.",
+o:[["+Face the client in good light","Correct. The client can see the nurse's face and lips."],
+["Speak loudly into the client's better ear","Shouting distorts speech and can be uncomfortable. Speak clearly at a normal or slightly louder volume, facing the client."],
+["+Turn off the television","Correct. Reducing background noise makes speech easier to hear."],
+["+Make sure the client's hearing aids are in and working","Correct. Check that devices are in place and the batteries work."],
+["Stand behind the client so they can concentrate","The client needs to see the speaker's face."],
+["+Speak clearly at a moderate pace","Correct. Clear speech without exaggeration is easiest to follow."]],
+k:"Sensory perception (ATI): face the client in good light, speak clearly without shouting, reduce background noise, make sure glasses and hearing aids are in and working, orient to the room, keep the call light and paths clear."},
+
+/* ================= M2 General survey & history ================= */
+{t:'sata',s:'M2',tp:'General survey & immediate distress',d:1,
+q:"Which areas does the nurse observe during the general survey? Select all that apply.",
+o:[["+Physical appearance","Correct. For example, apparent age, skin color, hygiene, signs of distress."],
+["+Body structure","Correct. For example, build, height and weight, symmetry, posture."],
+["+Mobility","Correct. For example, gait and range of motion."],
+["+Behavior","Correct. For example, facial expression, mood, speech, dress."],
+["Lung sounds","Auscultating lungs is part of the respiratory exam, not the general survey."],
+["Bowel sounds","Bowel sounds are part of the abdominal exam."]],
+k:"The general survey starts at first contact and never really stops. Four areas: physical appearance, body structure, mobility, behavior."},
+
+{t:'mc',s:'M2',tp:'Safety, verification & abuse',d:1,
+q:"Before beginning an assessment, which action best verifies that the nurse has the correct client?",
+o:[["+Ask the client to state full name and date of birth, and compare with the ID band","Correct. Use two identifiers, such as full name and date of birth."],
+["Check the room number on the door","A room number is never an identifier; clients move."],
+["Ask “Are you Mr. Lee?”","A yes/no question can be answered “yes” by a confused or hard-of-hearing client."],
+["Confirm the client's diagnosis with the client","A diagnosis is not an identifier."]],
+k:"Safety & verification: hand hygiene, two identifiers (full name and date of birth), privacy. AIDET: Acknowledge, Introduce, Duration, Explanation, Thank you."},
+
+{t:'mc',s:'M2',tp:'Health history (OLDCARTS & ROS)',d:2,
+q:"During the review of systems, a client says, “No, I haven't had any chest pain or palpitations.” How should the nurse document this?",
+o:[["+As a pertinent negative in the subjective review of systems: “Denies chest pain or palpitations.”","Correct. The ROS is subjective, and pertinent negatives are recorded as well as positives."],
+["As an objective finding in the cardiovascular physical exam","What the client says is subjective. Objective findings belong in the physical exam."],
+["Not at all, since only positive findings are documented","Pertinent negatives matter: they help rule out problems."],
+["As “Heart within normal limits”","The client's report does not prove the heart is normal; that requires an exam."]],
+k:"The ROS is subjective. Record pertinent positives and pertinent negatives (“denies chest pain”). Objective findings belong in the physical exam."},
+
+{t:'mc',s:'M2',tp:'Health history (OLDCARTS & ROS)',d:2,
+q:"A client says, “I've had this awful cough for a week and I can't sleep.” How should the nurse record the chief concern?",
+o:[["+In quotation marks, in the client's own words","Correct. The chief concern is recorded verbatim, in quotes."],
+["As “Acute bronchitis”","That is a diagnosis, not the client's concern."],
+["As “Client has a cough and insomnia”","Paraphrasing loses the client's own words and adds a label (insomnia)."],
+["As “Respiratory symptoms”","Too vague. The chief concern should be the client's words."]],
+k:"History components: chief concern verbatim in quotation marks; HPI; past medical and surgical history; medications; allergies with the actual reaction; ROS."},
+
+/* ================= M3 Respiratory ================= */
+{t:'mc',s:'M3',tp:'Respiratory history & lifespan',d:2,
+q:"A client has smoked 1½ packs of cigarettes a day for 20 years. How many pack-years should the nurse document?",
+o:[["+30 pack-years","Correct. Pack-years = packs per day × years: 1.5 × 20 = 30."],
+["20 pack-years","This counts years only."],
+["15 pack-years","This divides instead of multiplying."],
+["21.5 pack-years","Pack-years are multiplied, not added."]],
+k:"Pack-years = packs/day × years. Respiratory subjective data: shortness of breath, cough and sputum, pleuritic chest pain, home oxygen, smoking."},
+
+{t:'mc',s:'M3',tp:'Breath sounds',d:2,
+q:"A nurse hears low-pitched, snoring sounds over a client's large airways. After the client coughs, the sounds are gone. What did the nurse most likely hear?",
+o:[["+Rhonchi from secretions in the airways","Correct. Rhonchi come from secretions and may clear with a cough."],
+["Fine crackles from fluid in the alveoli","Crackles are popping sounds, often at the bases, that do not clear with coughing."],
+["Wheezes from narrowed airways","Wheezes are high-pitched, musical sounds from narrowed airways."],
+["A pleural friction rub","A rub is a grating sound from inflamed pleura that does not clear with coughing."]],
+k:"Wheezes = narrowed airways. Crackles = fluid or airways popping open. Rhonchi = secretions (may clear with a cough). Stridor = upper-airway obstruction: emergency. Also pleural friction rub, expiratory grunting."},
+
+{t:'mc',s:'M3',tp:'Respiratory history & lifespan',d:2,
+q:"An 88-year-old with pneumonia has a temperature of 37.4 °C (99.3 °F) and no cough, but she has been confused since this morning. Which explanation best fits?",
+o:[["+Older adults may show respiratory infection only as confusion","Correct. With aging, the cough weakens and fever may be blunted, so new confusion may be the main sign."],
+["Pneumonia can be ruled out because there is no cough or high fever","Missing classic signs do not rule out pneumonia in an older adult."],
+["Confusion is a normal part of aging","Sudden confusion is never normal aging."],
+["Older adults have more lung compliance, so they rarely get pneumonia","Older adults have less compliance, a weaker cough, and higher aspiration and infection risk."]],
+k:"Lifespan: older adults have less compliance, a weaker cough, higher aspiration and infection risk; illness may show only as confusion. Children: small airways; infants are obligate nose breathers."},
+
+{t:'sata',s:'M3',tp:'Respiratory red flags',d:2,
+q:"Which respiratory findings should the nurse report right away? Select all that apply.",
+o:[["+SpO₂ 89% on room air in a client whose baseline is 97%","Correct. New hypoxemia, under 92% and well below baseline, needs action."],
+["+Chest expands more on the left than the right","Correct. Asymmetric expansion can mean a collapsed lung or pneumothorax."],
+["+New agitation and restlessness","Correct. Acute agitation or altered LOC can be an early sign of hypoxia."],
+["Respiratory rate 16/min, even and unlabored","This is within the expected 12–20 range."],
+["Vesicular sounds over the peripheral lung fields","Vesicular sounds are expected over most of the lung."],
+["+Suprasternal and intercostal retractions","Correct. Retractions show severe work of breathing."]],
+k:"Report: SpO₂ under 92% (or a drop from baseline), acute stridor, asymmetric chest expansion, worsening shortness of breath, altered LOC or acute agitation, retractions and severe effort."},
+
+/* ================= M4 Lifespan, skin & lymph ================= */
+{t:'mc',s:'M4',tp:'Pressure injuries & Braden',d:2,
+q:"A client's heel wound is covered with thick, black, leathery tissue, and the wound bed cannot be seen. How should the nurse document the stage?",
+o:[["+Unstageable","Correct. Eschar (black, leathery dead tissue) or slough hides the depth, so the injury cannot be staged."],
+["Stage 4","Stage 4 can only be assigned when bone, tendon, or muscle can be seen or felt."],
+["Deep tissue injury","DTI is intact skin that is persistently deep red, maroon, or purple."],
+["Stage 2","Stage 2 is a shallow, partial-thickness wound with a visible pink base."]],
+k:"Unstageable: slough or eschar hides the depth. Deep tissue injury: persistent deep red, maroon, or purple discoloration."},
+
+{t:'mc',s:'M4',tp:'Wounds: tunneling & undermining',d:2,
+q:"A nurse finds a narrow channel extending 3 cm into deeper tissue from the edge of a wound, toward the client's head. How should the nurse document this?",
+o:[["+Tunneling at 12 o'clock, 3 cm","Correct. A narrow channel is tunneling. Use a clock face with 12 o'clock toward the head, and measure in cm with a sterile cotton-tipped applicator."],
+["Undermining at 12 o'clock, 3 cm","Undermining is a wide shelf of tissue loss under the wound edge, not a narrow channel."],
+["Tunneling at 6 o'clock, 3 cm","6 o'clock points toward the feet."],
+["Undermining toward the head, about 1 inch","This uses the wrong term, no clock position, and inches instead of cm."]],
+k:"Tunneling: a narrow channel into deeper tissue. Undermining: a wide shelf of tissue loss under the wound edge. Describe both with a clock face (12 = toward the head); measure in cm with a sterile cotton-tipped applicator."},
+
+{t:'mc',s:'M4',tp:'Pressure injuries & Braden',d:2,
+q:"A client has a Braden score of 21, a nasal cannula, and a nasogastric tube. Which action is most important to prevent skin injury?",
+o:[["+Check the skin under the tubing and devices at least twice a day","Correct. Medical device-related pressure injuries take the shape of the device, and the Braden does not capture device risk."],
+["No skin interventions are needed because the Braden score is above 18","A good Braden score does not cover device pressure."],
+["Tape the tubing tightly so it cannot move","Tight securing increases pressure. Pad and reposition devices instead."],
+["Reassess the Braden score every hour","Hourly Braden scoring does not address device pressure."]],
+k:"Medical device-related pressure injury: shaped like the device. The Braden doesn't capture device risk, so check under devices (tubing, masks, splints) at least twice daily."},
+
+{t:'mc',s:'M4',tp:'Assessment across the lifespan',d:1,
+q:"A nurse is assessing a 6-month-old infant during a well-child visit. Which finding is expected?",
+o:[["+A soft, flat anterior fontanelle","Correct. The anterior fontanelle normally stays open until about 12–18 months and feels soft and flat."],
+["A closed anterior fontanelle","Closure at 6 months is too early and should be reported."],
+["A bulging anterior fontanelle while the infant is calm","A bulging fontanelle can mean increased intracranial pressure."],
+["A deeply sunken anterior fontanelle","A sunken fontanelle suggests dehydration."]],
+k:"Infants: quiet and gentle exam; anterior fontanelle closes at 12–18 months. Toddlers: play. Teens: privacy. Older adults: extra time, glasses and hearing aids; fragile skin with reduced elasticity."},
+
+/* ================= M5 Cardiovascular ================= */
+{t:'mc',s:'M5',tp:'Heart sounds & landmarks',d:2,
+q:"Which statement about S1 is correct?",
+o:[["+It is made by the mitral and tricuspid valves closing and is loudest at the apex","Correct. S1 (lub) = AV valves closing, loudest at the apex."],
+["It is made by the aortic and pulmonic valves closing and is loudest at the base","That describes S2 (dub)."],
+["It is a low-pitched extra sound best heard with the bell","That describes S3 or S4."],
+["It is loudest at the 2nd intercostal space, right sternal border","That is the aortic area at the base, where S2 is louder."]],
+k:"S1 (lub) = AV valves (mitral, tricuspid) close; loudest at the apex. S2 (dub) = semilunar valves (aortic, pulmonic) close; loudest at the base."},
+
+{t:'mc',s:'M5',tp:'Heart A&P, blood flow & conduction',d:1,
+q:"Which structure is the heart's natural pacemaker?",
+o:[["+The sinoatrial (SA) node","Correct. The SA node starts each heartbeat."],
+["The atrioventricular (AV) node","The AV node pauses the impulse so the ventricles can fill."],
+["The bundle of His","The bundle of His carries the impulse from the AV node to the bundle branches."],
+["The Purkinje fibers","Purkinje fibers spread the impulse through the ventricles."]],
+k:"SA node → AV node → bundle of His → bundle branches → Purkinje fibers. The SA node is the pacemaker; the AV node pauses so the ventricles fill."},
+
+{t:'mc',s:'M5',tp:'Perfusion & extremities',d:2,
+q:"A nurse presses a thumb into the client's ankle and leaves a 6-mm indentation. How should the nurse grade the edema?",
+o:[["+3+","Correct. 3+ pitting edema leaves a 5–6 mm indentation."],
+["1+","1+ is 0–2 mm."],
+["2+","2+ is 3–4 mm."],
+["4+","4+ is about 8 mm."]],
+k:"Edema: 1+ 0–2 mm, 2+ 3–4 mm, 3+ 5–6 mm, 4+ 8 mm. Pulses graded 0–4+ (2+ normal); cap refill under 2–3 s."},
+
+{t:'sata',s:'M5',tp:'JVD & cardiac red flags',d:2,
+q:"A 58-year-old woman says she “just doesn't feel right.” Which symptoms could signal a heart attack in a woman and need follow-up? Select all that apply.",
+o:[["+Jaw or neck pain","Correct. Women often have pain in the jaw, neck, or back instead of classic chest pain."],
+["+Nausea","Correct. Nausea is a common atypical symptom."],
+["+Unusual fatigue","Correct. Fatigue can be a main symptom in women."],
+["+Shortness of breath","Correct. Dyspnea may appear without chest pain."],
+["Pain only when pressing on a specific spot on the chest wall","Reproducible chest wall tenderness points to a musculoskeletal cause."],
+["Bilateral ankle swelling that has been stable for months","Chronic, stable edema is not a sign of an acute MI."]],
+k:"Women often have no classic chest pain: back, neck, or jaw pain, nausea, shortness of breath, fatigue. Cardiac red flags: new chest pain, syncope, poor perfusion, sudden pulse changes, new murmur, absent pulse, one warm, red, swollen calf."},
+
+/* ================= M6 HEENT ================= */
+{t:'mc',s:'M6',tp:'Cranial nerves',d:2,
+q:"A nurse asks a client to smile, close the eyes tightly, and puff out the cheeks. Which cranial nerve is being tested?",
+o:[["+CN VII (facial)","Correct. CN VII controls the muscles of facial expression."],
+["CN V (trigeminal)","CN V gives facial sensation and jaw clenching."],
+["CN III (oculomotor)","CN III moves most eye muscles and constricts the pupil."],
+["CN XII (hypoglossal)","CN XII moves the tongue."]],
+k:"V facial sensation, clench jaw · VII smile, close eyes, puff cheeks · IX, X “ah,” gag, swallow · XI shrug · XII tongue midline."},
+
+{t:'mc',s:'M6',tp:'Eyes',d:1,
+q:"A nurse asks a client to follow a finger through an “H” pattern while keeping the head still. What is the nurse assessing?",
+o:[["+Extraocular movements (CN III, IV, VI)","Correct. The six cardinal fields of gaze test the eye muscles and cranial nerves III, IV, and VI."],
+["Visual acuity (CN II)","Acuity is tested with a Snellen chart at 20 feet."],
+["Visual fields by confrontation","Confrontation compares the client's side vision with the nurse's."],
+["Pupillary accommodation","Accommodation is tested by moving an object toward the nose."]],
+k:"EOMs: six cardinal fields of gaze in an “H,” head still, finger 12–18 inches away. Snellen = visual acuity (20 ft, one eye at a time). Confrontation = visual fields."},
+
+{t:'mc',s:'M6',tp:'Neck, thyroid & carotids',d:2,
+q:"Which technique is correct when assessing a client's neck?",
+o:[["+Palpate the carotid arteries one side at a time","Correct. Pressing both carotids at once can lower blood flow to the brain and slow the heart."],
+["Palpate both carotid arteries at the same time to compare them","Never palpate both sides together."],
+["Palpate the thyroid from the front while the client holds their breath","The thyroid is usually palpated from behind as the client swallows."],
+["Expect the trachea to be shifted slightly to the right","The trachea should be midline. Deviation is a red flag."]],
+k:"Trachea midline. Thyroid palpated from behind as the client swallows. Carotids one side at a time; listen for a bruit."},
+
+{t:'mc',s:'M6',tp:'Ears & hearing',d:2,
+q:"During the Weber test, the client with no hearing concerns reports hearing the tuning fork. Which finding is expected?",
+o:[["+The sound is heard equally in both ears (midline)","Correct. With normal hearing, sound does not lateralize."],
+["The sound is louder in the right ear","Lateralization to one ear is unexpected and suggests conductive or sensorineural loss."],
+["The sound is heard only when the fork is held beside the ear","That describes air conduction in the Rinne test."],
+["Bone conduction lasts longer than air conduction","This is an abnormal Rinne result."]],
+k:"Weber: fork on top of the head; expected midline, equal in both ears. Rinne: expected air conduction > bone conduction. Otoscope: TM pearly gray and intact."},
+
+/* ================= M7 Reproductive ================= */
+{t:'sata',s:'M7',tp:'Reproductive history',d:1,
+q:"A nurse is collecting a reproductive history from a 32-year-old female client. Which topics should be included? Select all that apply.",
+o:[["+Last menstrual period","Correct."],
+["+Pregnancy history (GTPAL)","Correct."],
+["+Contraception use","Correct."],
+["+History of sexually transmitted infections","Correct."],
+["Her partner's income","Income is not part of the reproductive history (though social determinants may be explored elsewhere when relevant)."],
+["+Urinary patterns","Correct. The written guide adds urinary patterns to the reproductive history."]],
+k:"History: LMP, menstrual pattern, GTPAL, contraception, STI history, urinary patterns. Also ask about pain, discharge, lesions, bleeding, sexual concerns."},
+
+{t:'mc',s:'M7',tp:'Inclusive care & documentation',d:2,
+q:"A nurse is about to perform a genital examination. Which action is most appropriate?",
+o:[["+Explain the purpose of the exam, ask permission, and offer a chaperone","Correct. Consent, explanation, privacy, and a chaperone are part of patient-centered reproductive care."],
+["Proceed quickly without discussion to reduce embarrassment","Skipping explanation and consent is not acceptable."],
+["Ask a family member to stay as the chaperone","A chaperone is a trained staff member; family presence is the client's choice, not a substitute."],
+["Leave the door open so other staff can help if needed","This violates privacy."]],
+k:"Nonjudgmental, inclusive language; ask permission and explain why; privacy, consent, confidentiality; offer a chaperone; use the client's name and pronouns."},
+
+{t:'mc',s:'M7',tp:'Inclusive care & documentation',d:2,
+q:"Which entry best documents a reproductive assessment?",
+o:[["+“Client reports burning with urination for 3 days. Small amount of thin white vaginal discharge noted; no lesions observed.”","Correct. It separates what the client reports from what the nurse observes and uses objective words."],
+["“Client probably has a yeast infection.”","A guess at a diagnosis, not an assessment."],
+["“Genitalia abnormal.”","Vague: no description of what was seen."],
+["“Client is promiscuous and has discharge.”","Judgmental language has no place in documentation."]],
+k:"Documentation: accurate and objective; separate what the client reports from what you observe."},
+
+{t:'mc',s:'M7',tp:'Reproductive lifespan',d:2,
+q:"A 52-year-old client reports that her periods stopped 14 months ago and she has hot flashes. How should the nurse interpret this?",
+o:[["+Expected menopause, the normal end of menstruation","Correct. Menopause is confirmed after 12 months without a period; hot flashes are common."],
+["A pregnancy that must be ruled out before anything else","Pregnancy is unlikely after 14 months without periods at 52 with menopausal symptoms."],
+["A sign of BPH","BPH is benign prostatic hyperplasia, a male condition."],
+["Tanner stage 2 development","Tanner stages describe puberty, not menopause."]],
+k:"Lifespan: menopause, BPH; Tanner stages 1 (prepubertal) → 5 (adult)."},
+
+/* ================= M8 GU & rectal ================= */
+{t:'mc',s:'M8',tp:'Urinary anatomy',d:1,
+q:"Why are urinary tract infections more common in females than in males?",
+o:[["+The female urethra is only 3–4 cm long, so bacteria reach the bladder more easily","Correct. The male urethra is about 20 cm."],
+["Females have only one kidney that filters urine","Both sexes normally have two kidneys."],
+["The female bladder holds less than 100 mL","The urge to void comes at about 300 mL in adults."],
+["Females lack an internal urethral sphincter","Both sexes have sphincters."]],
+k:"Kidneys → ureters → bladder → urethra. Urge to void at about 300 mL. Female urethra 3–4 cm (more UTIs); male about 20 cm."},
+
+{t:'mc',s:'M8',tp:'UTI & urine appearance',d:2,
+q:"A nurse empties a client's urinary catheter bag. Which urine appearance needs escalation?",
+o:[["+Brown, tea-colored urine","Correct. Brown or tea-colored urine can mean muscle breakdown, liver problems, or old blood, and should be escalated."],
+["Pale straw-colored, clear urine","This is expected."],
+["Dark amber urine in a client who has been NPO","Concentrated urine fits limited intake; encourage fluids if allowed and monitor."],
+["Clear yellow urine with a mild odor","This is expected."]],
+k:"Urine: pale straw expected; dark amber concentrated; cloudy possible infection; pink or red possible blood; brown or tea-colored escalate. Note change from baseline."},
+
+{t:'mc',s:'M8',tp:'Urine output',d:2,
+q:"A client's total urine output for the last 8 hours is 200 mL. No weight is recorded. What should the nurse do?",
+o:[["+Report the low output, since 25 mL/hr is below 30 mL/hr","Correct. 200 ÷ 8 = 25 mL/hr. Without a weight, compare with the 30 mL/hr benchmark."],
+["Document the output as adequate","25 mL/hr is below the benchmark."],
+["Weigh the client before deciding whether to report","Low output should be reported now; 30 mL/hr is the benchmark when no weight is given."],
+["Recheck the output at the end of the next shift","Waiting another shift delays care for possible kidney injury or dehydration."]],
+k:"Output (mL/hr) = total ÷ hours; benchmark ≥30 mL/hr. If a weight is given, use ≥0.5 mL/kg/hr."},
+
+{t:'mc',s:'M8',tp:'Urinary retention & PVR',d:2,
+q:"A client has not voided in 8 hours, reports discomfort low in the abdomen, and says only a weak trickle comes out. What should the nurse assess first?",
+o:[["+Palpate above the symphysis pubis for bladder fullness, and do a bladder scan","Correct. Suprapubic fullness and a scan confirm retention."],
+["Auscultate bowel sounds in all four quadrants","Bowel sounds do not assess the bladder."],
+["Percuss the costovertebral angles first","CVA tenderness checks the kidneys; the symptoms point to the bladder."],
+["Ask the client to drink more fluids and wait","More fluid worsens retention discomfort."]],
+k:"Urinary retention: weak stream, difficulty voiding, suprapubic fullness. Palpate above the symphysis pubis; bladder scan if indicated."},
+
+{t:'sata',s:'M8',tp:'Health promotion',d:2,
+q:"A nurse is teaching a 22-year-old client about reproductive health. Which statements are accurate? Select all that apply.",
+o:[["+“Condoms are the only contraceptive that also protects against STIs.”","Correct."],
+["+“The HPV vaccine can be given starting at age 9.”","Correct."],
+["+“A Pap test is recommended every 3 years from ages 21 to 29.”","Correct."],
+["“Birth control pills protect against STIs.”","Hormonal contraception does not prevent STIs."],
+["“Incontinence is a normal part of aging, so there's nothing to report.”","Incontinence is common in older adults but is not normal aging."]],
+k:"Health promotion: condoms are the only contraceptive that also prevents STIs; HPV vaccine from age 9; Pap smear every 3 years ages 21–29; testicular self-exam."},
+
+/* ================= M9 GI & abdomen ================= */
+{t:'mc',s:'M9',tp:'Abdominal exam sequence',d:1,
+q:"Why does the nurse auscultate the abdomen before percussing or palpating?",
+o:[["+Touching the abdomen can change bowel sounds","Correct. Percussion and palpation can stimulate or alter bowel activity."],
+["Auscultation is less painful, so it builds trust","Comfort is helpful, but the reason is accuracy of bowel sounds."],
+["Palpation can hide a bruit","That is not why the sequence changes."],
+["Percussion must always come last in every system","In most systems percussion comes before auscultation."]],
+k:"Inspect → Auscultate → Percuss → Palpate. Auscultate before you touch, because touch changes bowel sounds."},
+
+{t:'mc',s:'M9',tp:'Bowel sounds & percussion',d:2,
+q:"A nurse listens over all four quadrants for 30 seconds and hears no bowel sounds. What should the nurse do?",
+o:[["+Keep listening, up to about 5 minutes, before documenting bowel sounds as absent","Correct. Bowel sounds are confirmed absent only after prolonged listening."],
+["Document bowel sounds as absent","30 seconds is not enough to call them absent."],
+["Palpate deeply to stimulate bowel sounds","Palpation comes after auscultation and alters sounds."],
+["Document bowel sounds as hypoactive","Hypoactive means sounds are heard but are infrequent."]],
+k:"Bowel sounds: normoactive, hypoactive, hyperactive, absent. Confirm “absent” only after prolonged listening (about 5 minutes)."},
+
+{t:'mc',s:'M9',tp:'Bowel sounds & percussion',d:3,
+q:"A client who had abdominal surgery last year now has a distended abdomen, cramping pain, and vomiting. Which bowel sound finding fits a possible bowel obstruction?",
+o:[["+High-pitched, tinkling sounds","Correct. High-pitched tinkling with distention suggests the bowel is working against an early mechanical obstruction."],
+["Normoactive gurgles every 5–15 seconds","These are expected sounds."],
+["A bruit heard over the aorta","A bruit is a vascular sound, not a bowel sound."],
+["Tympany heard over the stomach","Tympany is a percussion sound and is expected over air."]],
+k:"High-pitched tinkling with distention = possible obstruction. Tympany = air (most of a healthy abdomen); dullness = solid tissue, fluid, or stool."},
+
+{t:'mc',s:'M9',tp:'Palpation, guarding & CVA',d:2,
+q:"A client reports pain in the left lower quadrant. In what order should the nurse palpate the quadrants?",
+o:[["+Palpate the other three quadrants first and the left lower quadrant last","Correct. Palpate the painful area last so pain and guarding don't hide other findings."],
+["Start with the left lower quadrant to locate the problem quickly","Starting with the painful area causes guarding that limits the rest of the exam."],
+["Palpate only the left lower quadrant","All quadrants are assessed."],
+["Use deep palpation first, then light","Light palpation comes first."]],
+k:"Light palpation for tenderness and guarding; painful area last."},
+
+{t:'mc',s:'M9',tp:'Palpation, guarding & CVA',d:2,
+q:"A nurse is checking for costovertebral angle (CVA) tenderness. Which technique is correct?",
+o:[["+With the client sitting, place a flat hand over the angle of the 12th rib and spine and strike it with the other fist, on both sides","Correct. CVA tenderness suggests a possible kidney problem."],
+["With the client supine, press deeply into the right lower quadrant and release quickly","That tests rebound tenderness, not CVA tenderness."],
+["Percuss over the liver in the right upper quadrant","Liver percussion does not test the kidneys."],
+["Palpate the suprapubic area for bladder fullness","That assesses the bladder."]],
+k:"CVA tenderness: possible renal concern. Client sitting; flat hand over the angle of the 12th rib and spine, strike with the other fist; both sides."},
+
+{t:'sata',s:'M9',tp:'GI red flags',d:2,
+q:"Which abdominal findings require prompt action? Select all that apply.",
+o:[["+Sudden, severe abdominal pain","Correct."],
+["+A rigid, boardlike abdomen","Correct. Rigidity suggests peritonitis."],
+["+Vomiting blood with a heart rate of 128/min and BP 88/50 mm Hg","Correct. GI bleeding with instability needs prompt action."],
+["Soft, nontender abdomen with normoactive bowel sounds","Expected findings."],
+["+Persistent vomiting with increasing distention","Correct. This can signal obstruction."],
+["Tympany over most of the abdomen","Tympany is expected in a healthy abdomen."]],
+k:"Escalate: sudden severe pain, rigidity, persistent vomiting or distention, GI bleeding with instability, pulsatile mass (do not palpate)."},
+
+/* ================= M10 Neuro ================= */
+{t:'mc',s:'M10',tp:'Neuro anatomy',d:1,
+q:"A client has trouble with balance and coordination after an injury. Which part of the brain is most likely affected?",
+o:[["+Cerebellum","Correct. The cerebellum controls coordination and balance."],
+["Brainstem","The brainstem controls breathing, heart rate, consciousness, and cranial nerves."],
+["Occipital lobe","The occipital lobe processes vision."],
+["Temporal lobe","The temporal lobe handles hearing and memory."]],
+k:"Cerebrum: movement, sensation, language, memory. Cerebellum: coordination and balance. Brainstem: breathing, HR, consciousness, cranial nerves. Lobes: frontal (movement, judgment), parietal (sensation), temporal (hearing, memory), occipital (vision)."},
+
+{t:'mc',s:'M10',tp:'Stroke priorities (BE FAST)',d:2,
+q:"A client has had a stroke in the left side of the brain. Where does the nurse expect weakness?",
+o:[["+On the right side of the body","Correct. Motor pathways cross, so a left-brain stroke causes right-sided weakness."],
+["On the left side of the body","Same-side weakness is not expected, because the pathways cross."],
+["In both legs only","A one-sided stroke usually affects one side of the body."],
+["Only in the face","Facial droop may occur, but arm and leg weakness on the opposite side is typical."]],
+k:"BE FAST: Balance, Eyes, Face, Arms, Speech, Time. Left-brain stroke → right-sided weakness."},
+
+{t:'mc',s:'M10',tp:'Motor strength, reflexes & coordination',d:2,
+q:"A client holds both arms out with palms up and eyes closed. After 20 seconds, the right arm drifts down and turns inward. What does this indicate?",
+o:[["+Positive pronator drift, suggesting right arm weakness","Correct. Pronator drift is a sensitive sign of weakness on that side."],
+["Negative pronator drift, an expected finding","Expected arms stay level with palms up."],
+["A positive Romberg test","Romberg tests balance standing with feet together and eyes closed."],
+["Hyperactive reflexes of the right arm","Reflexes are tested with a reflex hammer, not by this test."]],
+k:"Motor strength 0–5; compare sides; pronator drift = weakness."},
+
+{t:'mc',s:'M10',tp:'Neuro lifespan & terms',d:2,
+q:"A client after a stroke understands what is said and knows what she wants to say, but her words are slurred because her mouth muscles are weak. Which term describes this?",
+o:[["+Dysarthria","Correct. Dysarthria is a motor problem with forming words."],
+["Aphasia","Aphasia is a language problem: trouble understanding or producing language."],
+["Dysphagia","Dysphagia is difficulty swallowing."],
+["Ataxia","Ataxia is uncoordinated movement."]],
+k:"Terms: aphasia (language) vs. dysarthria (slurred speech from muscle weakness), dysphagia, ataxia, hemiparesis, paresthesia."},
+
+{t:'sata',s:'M10',tp:'Neuro lifespan & terms',d:2,
+q:"Which neuro findings need follow-up? Select all that apply.",
+o:[["+A high-pitched cry and bulging fontanelle in an infant","Correct. These can signal increased intracranial pressure."],
+["+A new headache with blurred vision in a pregnant client at 34 weeks","Correct. This can signal preeclampsia."],
+["+Sudden confusion in an 80-year-old who was oriented yesterday","Correct. Sudden confusion is delirium, not aging."],
+["Slower reaction time in a healthy 75-year-old","Some slowing is expected with aging."],
+["Pupils equal, round, and reactive to light","Expected finding."]],
+k:"Infants: high-pitched cry or bulging fontanelle = possible increased ICP. Pregnancy: new headache or vision change = possible preeclampsia. Older adults: sudden confusion is delirium, not aging."},
+
+{t:'mc',s:'M10',tp:'Stroke priorities (BE FAST)',d:3,
+q:"A client with diabetes is found with new left-sided weakness and slurred speech. Blood glucose is 42 mg/dL (normal 70–99). What should the nurse do first?",
+o:[["+Treat the hypoglycemia per protocol and recheck the neuro exam","Correct. Low blood glucose can mimic a stroke. Correct it right away and reassess; activate the stroke response if deficits remain."],
+["Give nothing by mouth or IV until the CT scan is done","Hypoglycemia is treated at once. If the client cannot swallow safely, give IV dextrose or glucagon per protocol."],
+["Assume the symptoms are from a stroke and document last known well only","Last known well matters, but the glucose of 42 mg/dL must be treated first."],
+["Recheck the glucose in 1 hour","Waiting an hour with a glucose of 42 mg/dL risks brain injury."]],
+k:"Stroke priorities include checking blood glucose to rule out hypoglycemia, which can look exactly like a stroke."},
+
+/* ================= M11 Musculoskeletal ================= */
+{t:'mc',s:'M11',tp:'MSK anatomy & physiology',d:1,
+q:"Which joint has the greatest range of motion but the least stability?",
+o:[["+Shoulder (ball and socket)","Correct. The shallow socket gives the shoulder the most range and the least stability, so it dislocates easily."],
+["Knee (hinge)","Hinge joints move mainly in one plane."],
+["Elbow (hinge)","Hinge joints have limited range."],
+["Hip (ball and socket)","The hip is ball and socket too, but its deep socket makes it much more stable."]],
+k:"Hinge: knee, elbow. Ball and socket: hip, shoulder (shoulder = most range, least stability)."},
+
+{t:'mc',s:'M11',tp:'MSK exam, terms & documentation',d:2,
+q:"While moving a client's knee, the nurse feels a grating, crackling sensation. Which term describes this finding?",
+o:[["+Crepitus","Correct. Crepitus is a grating sound or feeling, often from roughened joint surfaces, as in osteoarthritis."],
+["Contracture","A contracture is a permanent shortening that limits motion."],
+["Atrophy","Atrophy is a decrease in muscle size."],
+["Clonus","Clonus is rhythmic beating with a hyperactive reflex."]],
+k:"Objective: inspect (alignment, symmetry, swelling, deformity) → palpate (tenderness, warmth, crepitus) → ROM active and passive → strength, gait, balance, posture. Compare both sides!"},
+
+{t:'mc',s:'M11',tp:'MSK red flags',d:2,
+q:"After a fall, a client's left shoulder looks flattened compared with the right, and he cannot move the arm. What should the nurse do?",
+o:[["+Immobilize the arm, check neurovascular status, and notify the provider","Correct. A flattened shoulder suggests a dislocation, which needs prompt escalation."],
+["Have the client move the arm through full range of motion","Forcing movement can damage nerves and vessels."],
+["Apply heat and recheck tomorrow","Heat increases swelling, and a possible dislocation needs prompt care."],
+["Document a normal shoulder contour","A flattened shoulder is not expected."]],
+k:"Escalate: loss of distal pulse, new numbness, severe pain with NV changes, flattened shoulder (dislocation)."},
+
+{t:'mc',s:'M11',tp:'MSK exam, terms & documentation',d:3,
+q:"An 85-year-old client fell and injured her right hip. The x-ray report and surgical orders say “left hip fracture.” What should the nurse do?",
+o:[["+Clarify the side mismatch with the provider before acting on the orders","Correct. The nurse confirms the correct side before acting, to prevent wrong-site care."],
+["Follow the orders because the x-ray report is the most reliable source","The client's report and assessment conflict with the order, so it must be clarified."],
+["Correct the orders to say right hip","Nurses do not change provider orders."],
+["Ignore the discrepancy because surgery will confirm the side","Wrong-site errors are prevented by clarifying early."]],
+k:"Lecture case: hip fracture after a fall; NV checks every 15 minutes, ice 20 min on/off. The case slides listed the wrong side: clarify any side mismatch before acting."},
+
+{t:'sata',s:'M11',tp:'MSK lifespan',d:2,
+q:"Which musculoskeletal findings are linked with the right age group? Select all that apply.",
+o:[["+Infant: screened for hip dysplasia","Correct."],
+["+School-age child: screened for scoliosis","Correct."],
+["+Older adult: kyphosis from osteoporosis","Correct."],
+["+Older adult: sarcopenia (loss of muscle mass) and higher fall risk","Correct."],
+["Infant: osteoarthritis","Osteoarthritis is a condition of older adults."],
+["Teen: expected kyphosis from aging","Kyphosis from bone loss is an older-adult finding."]],
+k:"Lifespan: infants (hip dysplasia screen), children (growth plates, scoliosis), older adults (osteoporosis, sarcopenia, osteoarthritis, kyphosis, fall risk)."}
+]});
+
+
+(function(){
+'use strict';
+var SYS = {
+  M1:{name:'Mod 1 · Foundations', bp:'3–4 Qs', target:4, part:1},
+  M2:{name:'Mod 2 · General survey & history', bp:'3–4 Qs', target:4, part:1},
+  M3:{name:'Mod 3 · Respiratory', bp:'3–4 Qs', target:4, part:1},
+  M4:{name:'Mod 4 · Lifespan, skin & lymph', bp:'3–4 Qs', target:4, part:1},
+  M5:{name:'Mod 5 · Cardiovascular', bp:'3–4 Qs', target:4, part:1},
+  M6:{name:'Mod 6 · HEENT', bp:'3–4 Qs', target:4, part:1},
+  M7:{name:'Mod 7 · Reproductive', bp:'3–4 Qs', target:4, part:1},
+  M8:{name:'Mod 8 · GU & rectal', bp:'4–5 Qs', target:5, part:2},
+  M9:{name:'Mod 9 · GI & abdomen', bp:'4–5 Qs', target:6, part:2},
+  M10:{name:'Mod 10 · Neuro', bp:'4–5 Qs', target:6, part:2},
+  M11:{name:'Mod 11 · Musculoskeletal', bp:'4–5 Qs', target:5, part:2}
+};
+var SYS_ORDER = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11'];
+var EXAM_IDS = [1,2];
+var DIFF = {1:'Easy',2:'Medium',3:'Hard'};
+var TYPE = {
+  mc:{name:'Multiple choice', max:1, instr:'Select one answer.'},
+  sata:{name:'Select all that apply', max:2, instr:''}
+};
+var KEY = 'haFinalExams.v1';
+var app = document.getElementById('app');
+var tip = document.getElementById('tip');
+
+/* ---------- storage ---------- */
+function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)||'null'); if(s && s.exams) return s; }catch(e){} return {exams:{}}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+var S = load();
+function ex(id){ if(!S.exams[id]) S.exams[id] = {resp:{}, done:{}, cur:0, attempts:[], active:false}; return S.exams[id]; }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+// [[value|ref]] -> lab chip ; **x** -> bold ; table rows "||a|b||"
+function fmt(s){
+  if(s==null) return '';
+  var h = esc(s);
+  h = h.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, function(_,v,r){ return '<span class="lab">'+v+'<span class="ref">ref '+r+'</span></span>'; });
+  h = h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  h = h.replace(/\n/g,'<br>');
+  return h;
+}
+function stemHtml(s){
+  // support simple tables: lines starting with | are table rows; first row = header
+  var lines = s.split('\n'), out = [], tbl = null;
+  function flush(){ if(tbl){ out.push('<div class="tablewrap"><table>'+tbl.join('')+'</table></div>'); tbl=null; } }
+  lines.forEach(function(l){
+    if(/^\|/.test(l)){
+      var cells = l.replace(/^\||\|$/g,'').match(/(\[\[[^\]]*\]\]|[^|])+/g) || [];
+      if(!tbl){ tbl=[]; tbl.push('<tr>'+cells.map(function(c){return '<th>'+fmt(c.trim())+'</th>';}).join('')+'</tr>'); }
+      else tbl.push('<tr>'+cells.map(function(c){return '<td>'+fmt(c.trim())+'</td>';}).join('')+'</tr>');
+    } else { flush(); if(l.trim()) out.push('<p>'+fmt(l)+'</p>'); }
+  });
+  flush();
+  return out.join('');
+}
+function seeded(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return function(){ h+=0x6D2B79F5; var t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+function perm(n, key){ var a=[]; for(var i=0;i<n;i++) a.push(i); var r=seeded(key); for(var j=n-1;j>0;j--){ var k=Math.floor(r()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; } return a; }
+function isRight(o){ return o[0].charAt(0)==='+'; }
+function otext(o){ return isRight(o) ? o[0].slice(1) : o[0]; }
+function r2(x){ return Math.round(x*100)/100; }
+function pct(p,m){ return m ? Math.round(p/m*1000)/10 : 0; }
+function fmtPts(x){ return (Math.round(x*100)/100).toString(); }
+
+/* ---------- exam prep ---------- */
+var EX = {};
+(window.EXAMS||[]).forEach(function(e){
+  e.qs.forEach(function(q,i){ q.id = 'e'+e.id+'q'+(i+1); q.max = q.t==='sata' ? q.o.filter(isRight).length : TYPE[q.t].max; if(q.t==='sn') q.q = q.q.replace(/\s*Select \d\.\s*$/,''); });
+  // mix systems: deterministic shuffle of question order
+  var order = perm(e.qs.length, 'order-exam-'+e.id);
+  e.list = order.map(function(i){ return e.qs[i]; });
+  EX[e.id] = e;
+});
+
+function score(q, r){
+  if(r==null) return 0;
+  if(q.t==='mc') return isRight(q.o[r]) ? 1 : 0;
+  if(q.t==='sata'){
+    var nC = q.o.filter(isRight).length, c=0, w=0;
+    r.forEach(function(i){ if(isRight(q.o[i])) c++; else w++; });
+    return Math.max(0,c-w);
+  }
+  if(q.t==='sn'){ var cc=0; r.forEach(function(i){ if(isRight(q.o[i])) cc++; }); return r2(cc/q.n*2); }
+  var ok = q.b.map(function(bl,i){ return r[i]!=null && r[i]>=0 && isRight(bl[r[i]]); });
+  if(q.t==='cz'){ return r2(ok.filter(Boolean).length/ok.length*2); }
+  if(q.t==='dy'){ return (ok[0]&&ok[1]) ? 2 : 0; }
+  if(q.t==='tr'){ return (ok[0]?1:0) + ((ok[0]&&ok[1])?1:0) + ((ok[0]&&ok[2])?1:0); }
+  return 0;
+}
+function scoreNote(q, r, pts){
+  if(q.t==='sata'){
+    var nC=q.o.filter(isRight).length,c=0,w=0; r.forEach(function(i){ if(isRight(q.o[i])) c++; else w++; });
+    return 'NCLEX +/− scoring: '+c+' correct pick'+(c===1?'':'s')+' minus '+w+' incorrect pick'+(w===1?'':'s')+' = '+Math.max(0,c-w)+' of '+nC+' possible.';
+  }
+  if(q.t==='sn'){ var cc=0; r.forEach(function(i){ if(isRight(q.o[i])) cc++; }); return '0/1 scoring: '+cc+' of '+q.n+' picks correct. Wrong picks earn 0 but do not subtract.'; }
+  if(q.t==='cz'){ var k=q.b.filter(function(bl,i){return r[i]>=0&&isRight(bl[r[i]]);}).length; return '0/1 scoring per drop-down: '+k+' of '+q.b.length+' correct.'; }
+  if(q.t==='dy') return 'Rationale scoring: the dyad earns credit only when both drop-downs are correct.';
+  if(q.t==='tr') return 'Rationale scoring: 1 pt for the condition, plus 1 pt for each finding that is correctly paired with a correct condition.';
+  return '';
+}
+
+/* ---------- routing ---------- */
+var view = {name:'home'};
+function go(v){ view=v; hideTip(); render(); window.scrollTo(0,0); }
+function render(){
+  if(view.name==='home') renderHome();
+  else if(view.name==='exam') renderExam();
+  else if(view.name==='results') renderResults();
+  linkTerms(app);
+}
+
+/* ---------- home ---------- */
+function latest(id){ var a=ex(id).attempts; return a.length ? a[a.length-1] : null; }
+function renderHome(){
+  var h = '';
+  h += '<header class="masthead"><div class="eyebrow">NURA 330 · Health Assessment · Final exam</div><h1>Health Assessment Practice Finals</h1>'+
+       '<p>Two full-length practice finals built from the NURA 330 Final Exam Study Guide: 50 questions each, multiple choice and select all that apply, cumulative across Modules 1–11 (about 4 per module for Mods 1–7 and 5–6 per module for Mods 8–11). No question repeats between the two exams. Every question shows a rationale for each option right after you submit, and your scores stay on this device so you can compare Exam 1 with Exam 2.</p></header>';
+  h += '<div class="blueprint">'+SYS_ORDER.map(function(k){ return '<div class="bp sys-'+k+'"><b>'+SYS[k].name+'</b><span>'+SYS[k].target+' questions · blueprint '+SYS[k].bp+'</span></div>'; }).join('')+'</div>';
+  h += '<div class="exams" style="margin-top:16px">';
+  EXAM_IDS.forEach(function(id){
+    var e=EX[id], st=ex(id), L=latest(id), answered=Object.keys(st.done).length;
+    var status, btns;
+    if(st.active && answered>0){ status='In progress: '+answered+' of '+e.list.length+' answered'; btns='<button class="btn primary" data-act="resume" data-id="'+id+'">Resume</button>'; }
+    else if(L){ status='Last score'; btns='<button class="btn" data-act="results" data-id="'+id+'">Results</button><button class="btn primary" data-act="start" data-id="'+id+'">Retake</button>'; }
+    else { status='50 questions · about 75 min'; btns='<button class="btn primary" data-act="start" data-id="'+id+'">Start exam</button>'; }
+    if(st.active && answered>0 && L) btns += '<button class="btn" data-act="results" data-id="'+id+'">Last results</button>';
+    h += '<div class="examcard"><div class="eyebrow">Practice final</div><div class="num">Exam '+id+'</div>'+
+      '<div class="status">'+status+(L && !(st.active&&answered>0) ? '<div class="score">'+pct(L.pts,L.max)+'% <span class="muted" style="font-size:.85rem;font-weight:600">('+fmtPts(L.pts)+' / '+L.max+' pts)</span></div>' : '')+'</div>'+
+      '<div class="btns">'+btns+'</div></div>';
+  });
+  h += '</div>';
+  h += '<section class="panel" style="margin-top:16px"><div><h2>Your progress</h2><p class="muted">Latest score on each exam, overall and by study guide section.</p></div>'+progressChart()+'</section>';
+  h += '<details class="panel" style="margin-top:16px"><summary>How these exams are scored</summary>'+
+    '<ul class="scoring-list">'+
+    '<li><b>Multiple choice</b> (1 pt): right or wrong.</li>'+
+    '<li><b>Select all that apply</b> (1 pt per correct answer): NCLEX +/− scoring. SATA questions are worth 1 to 5 points depending on how many answers are correct, and the point value is hidden until you submit so it does not give away how many to pick. Each correct pick earns 1 point and each incorrect pick takes 1 away, never below zero. Picking everything does not pay.</li>'+
+    
+    '</ul><p class="muted">Formats match the instructor’s guide: multiple choice and select all that apply only. Each exam is 50 questions worth 73 to 76 points, since each SATA question is worth one point per correct answer. Difficulty leans easy and medium with a few hard items, like the real exam. Lab values show their normal range next to them, the way the NCLEX does. Dotted-underlined terms show a definition on hover or tap. Difficulty tags: Easy, Medium, Hard. The module and topic of each question appear after you answer it.</p>'+
+    '<p class="muted">Scores are saved only in this browser. Each person in your group sees their own.</p>'+
+    '<div class="row"><button class="btn ghost" data-act="askreset">Clear all my saved scores</button></div><div id="resetbox"></div></details>';
+  app.innerHTML = '<div class="stack">'+h+'</div>';
+  app.querySelectorAll('[data-act]').forEach(function(b){ b.addEventListener('click', homeAct); });
+}
+function homeAct(ev){
+  var a=ev.currentTarget.getAttribute('data-act'), id=+ev.currentTarget.getAttribute('data-id');
+  if(a==='start'){ var st=ex(id); st.resp={}; st.done={}; st.cur=0; st.active=true; save(); go({name:'exam', id:id}); }
+  else if(a==='resume'){ go({name:'exam', id:id}); }
+  else if(a==='results'){ go({name:'results', id:id}); }
+  else if(a==='askreset'){ document.getElementById('resetbox').innerHTML='<div class="confirm"><span>Delete every saved answer and score on this device?</span><button class="btn" data-x="yes">Delete</button><button class="btn ghost" data-x="no">Keep them</button></div>';
+    document.querySelectorAll('[data-x]').forEach(function(b){ b.addEventListener('click',function(){ if(b.getAttribute('data-x')==='yes'){ S={exams:{}}; save(); } render(); }); }); }
+}
+function partPct(a,part){ var p=0,m=0; SYS_ORDER.forEach(function(k){ if(SYS[k].part===part && a.sys[k]){ p+=a.sys[k][0]; m+=a.sys[k][1]; } }); return pct(p,m); }
+function progressChart(){
+  var pts=EXAM_IDS.map(function(id){ return latest(id); });
+  if(!pts.some(Boolean)) return '<p class="muted">Finish Exam 1 to see your baseline here. Exam 2 will plot against it.</p>';
+  var W=640,H=260,L=44,R=120,T=16,B=36, iw=W-L-R, ih=H-T-B;
+  function x(i){ return L + iw*(0.15+0.7*i/(EXAM_IDS.length-1)); } function y(v){ return T + ih*(1-v/100); }
+  var s='<div class="chartwrap"><svg class="chart" viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:420px" role="img" aria-label="Score by exam">';
+  [0,25,50,75,100].forEach(function(v){ s+='<line x1="'+L+'" x2="'+(L+iw)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>'; });
+  s+='<line x1="'+L+'" x2="'+(L+iw)+'" y1="'+y(77)+'" y2="'+y(77)+'" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/><text x="'+(L+iw+6)+'" y="'+(y(77)+4)+'">77% line</text>';
+  EXAM_IDS.forEach(function(_,i){ s+='<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle" class="lbl">Exam '+(i+1)+'</text>'; });
+  var series = [{k:'ALL',color:'var(--accent)',w:4,label:'Overall'},{k:'P1',color:'var(--p1)',w:2,label:'Mods 1–7 (Exams 1–2 content)'},{k:'P2',color:'var(--p2)',w:2,label:'Mods 8–11 (new content)'}];
+  var lastY = [];
+  series.forEach(function(se){
+    var p=[]; pts.forEach(function(a,i){ if(!a) return; var v = se.k==='ALL' ? pct(a.pts,a.max) : partPct(a, se.k==='P1'?1:2); p.push([x(i),y(v),v]); });
+    if(p.length>1) s+='<polyline fill="none" stroke="'+se.color+'" stroke-width="'+se.w+'" stroke-linejoin="round" stroke-linecap="round" points="'+p.map(function(q){return q[0]+','+q[1];}).join(' ')+'"/>';
+    p.forEach(function(q,j){ s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(se.w+2)+'" fill="'+se.color+'"><title>'+se.label+': '+q[2]+'%</title></circle>'; });
+    if(se.k==='ALL') p.forEach(function(q){ s+='<text x="'+q[0]+'" y="'+(q[1]-12)+'" text-anchor="middle" class="lbl">'+q[2]+'%</text>'; });
+  });
+  s+='</svg></div>';
+  s+='<div class="legend">'+series.map(function(se){ return '<span style="color:'+se.color+'"><i></i><span style="color:var(--muted)">'+se.label+'</span></span>'; }).join('')+'</div>';
+  return s;
+}
+
+/* ---------- exam ---------- */
+function renderExam(){
+  var e=EX[view.id], st=ex(view.id), n=e.list.length;
+  if(st.cur>=n) st.cur=n-1;
+  var q=e.list[st.cur], done=!!st.done[q.id], r=st.resp[q.id];
+  var answered=Object.keys(st.done).length;
+  var h='<div class="topbar"><div class="row"><button class="btn ghost" id="exit">← Save &amp; exit</button><span class="spacer"></span><b style="font-family:var(--display)">Exam '+view.id+'</b><span class="muted">Question '+(st.cur+1)+' of '+n+'</span></div>'+
+        '<div class="progress"><i style="width:'+(answered/n*100)+'%"></i></div></div>';
+  h+='<article class="qcard"><div class="qmeta">'+
+     '<span class="chip d'+q.d+'"><span class="bars">'+[1,2,3].map(function(i){return '<i class="'+(i<=q.d?'on':'')+'" style="height:'+(3+i*2)+'px"></i>';}).join('')+'</span>'+DIFF[q.d]+'</span>'+
+     (done?'<span class="chip sys-'+q.s+'"><span class="dot"></span>'+esc(SYS[q.s].name)+'</span><span class="chip topicchip">'+esc(q.tp)+'</span>':'')+'<span class="spacer"></span><span class="qtype">'+TYPE[q.t].name+'</span></div>';
+  h+='<div class="stem">'+stemHtml(q.q)+'</div>';
+  var instr = q.t==='sn' ? 'Select '+q.n+'.' : TYPE[q.t].instr;
+  h+='<div class="instr">'+instr+'</div>';
+  if(q.t==='mc'||q.t==='sata'||q.t==='sn') h+=renderOpts(q, r, done);
+  else h+=renderCloze(q, r, done);
+  if(done){
+    var pts=score(q,r), cls = pts>=q.max?'full':(pts>0?'part':'zero');
+    h+='<div class="feedback '+cls+'"><div class="pts">'+(cls==='full'?'Correct':cls==='part'?'Partly correct':'Incorrect')+' · '+fmtPts(pts)+' / '+q.max+' pts</div>'+
+       (q.t!=='mc' ? '<div class="muted" style="font-size:.9rem">'+scoreNote(q,r,pts)+'</div>' : '')+'</div>';
+    if(q.k) h+='<div class="takeaway"><b>Key point:</b> '+fmt(q.k)+'</div>';
+  }
+  h+='</article>';
+  var canSubmit = ready(q, r);
+  h+='<div class="navrow"><button class="btn" id="back" '+(st.cur===0?'disabled':'')+'>← Back</button><span class="spacer"></span>';
+  if(!done) h+='<button class="btn primary" id="submit" '+(canSubmit?'':'disabled')+'>Submit answer</button>';
+  else if(st.cur<n-1) h+='<button class="btn primary" id="next">Next question →</button>';
+  else h+='<button class="btn primary" id="finish">'+(answered===n?'See my results':'Finish ('+answered+' of '+n+' answered)')+'</button>';
+  h+='</div>';
+  if(done && st.cur<n-1 && answered===n) h+='<div class="row" style="margin-top:8px"><span class="spacer"></span><button class="btn" id="finish2">See my results</button></div>';
+  // navigator
+  h+='<details style="margin-top:18px"><summary class="muted" style="cursor:pointer">Jump to a question</summary><div class="navgrid">'+
+     e.list.map(function(qq,i){ var d=st.done[qq.id]; var c=''; if(d){ var p=score(qq,st.resp[qq.id]); c=p>=qq.max?'full':(p>0?'part':'zero'); }
+       var reachable = d || i===firstOpen(e,st);
+       return '<button data-j="'+i+'" class="'+c+(i===st.cur?' cur':'')+'" '+(reachable?'':'disabled')+' aria-label="Question '+(i+1)+'">'+(i+1)+'</button>'; }).join('')+
+     '</div><p class="muted" style="font-size:.85rem;margin-top:6px">Answered questions open with their rationales. Unanswered questions open in order.</p></details>';
+  app.innerHTML=h;
+  bindExam(q, done);
+}
+function firstOpen(e,st){ for(var i=0;i<e.list.length;i++){ if(!st.done[e.list[i].id]) return i; } return e.list.length-1; }
+function ready(q,r){
+  if(r==null) return false;
+  if(q.t==='mc') return true;
+  if(q.t==='sata') return r.length>0;
+  if(q.t==='sn') return r.length===q.n;
+  return r.every(function(x){ return x!=null && x>=0; });
+}
+function renderOpts(q, r, done){
+  var multi = q.t!=='mc', order = perm(q.o.length, q.id), sel = multi ? (r||[]) : (r==null?[]:[r]);
+  var h='<div class="opts" role="'+(multi?'group':'radiogroup')+'">';
+  order.forEach(function(i, pos){
+    var o=q.o[i], chosen = sel.indexOf(i)>-1, right=isRight(o);
+    var cls='opt '+(multi?'check':'radio'), tag='';
+    if(!done && chosen) cls+=' sel';
+    if(done){
+      if(chosen && right){ cls+=' right'; tag='Your pick · correct'; }
+      else if(chosen && !right){ cls+=' wrong'; tag='Your pick · incorrect'; }
+      else if(!chosen && right){ cls+=' missed'; tag='Correct answer'+(multi?' (missed)':''); }
+    }
+    var mk = chosen ? (multi?'✓':'●') : '';
+    h+='<button class="'+cls+'" data-o="'+i+'" '+(done?'disabled':'')+' role="'+(multi?'checkbox':'radio')+'" aria-checked="'+chosen+'">'+
+       '<span class="line"><span class="mark" aria-hidden="true">'+mk+'</span><span>'+String.fromCharCode(65+pos)+'. '+fmt(otext(o))+(tag?'<br><span class="tag">'+tag+'</span>':'')+'</span></span>'+
+       (done?'<span class="rat'+(right||chosen?'':' dim')+'">'+fmt(o[1])+'</span>':'')+'</button>';
+  });
+  return h+'</div>';
+}
+function renderCloze(q, r, done){
+  r = r || q.b.map(function(){return -1;});
+  var orders = q.b.map(function(bl,bi){ return perm(bl.length, q.id+'-b'+bi); });
+  var html = fmt(q.c).replace(/\{(\d)\}/g, function(_,d){
+    var bi=+d-1, bl=q.b[bi], cls='';
+    if(done) cls = (r[bi]>=0 && isRight(bl[r[bi]])) ? 'right' : 'wrong';
+    var s='<select data-b="'+bi+'" id="'+q.id+'-b'+bi+'" class="'+cls+'" '+(done?'disabled':'')+' aria-label="Drop-down '+(bi+1)+'"><option value="-1">Select…</option>';
+    orders[bi].forEach(function(oi){ s+='<option value="'+oi+'" '+(r[bi]===oi?'selected':'')+'>'+esc(otext(bl[oi]))+'</option>'; });
+    return s+'</select>';
+  });
+  var h='<div class="cloze">'+html+'</div>';
+  if(done){
+    h+='<div class="blankrats">'+q.b.map(function(bl,bi){
+      var ok = r[bi]>=0 && isRight(bl[r[bi]]);
+      return '<div class="blankrat"><div><b>Drop-down '+(bi+1)+'</b> · <span style="color:var(--'+(ok?'good':'bad')+')">'+(ok?'correct':'incorrect')+'</span></div><ul>'+
+        orders[bi].map(function(oi){ var o=bl[oi], right=isRight(o), mine=r[bi]===oi;
+          return '<li class="'+(right?'ok':'')+'"><b>'+(right?'✓ ':mine?'✗ ':'')+esc(otext(o))+(mine?' (your pick)':'')+'</b>: <span>'+fmt(o[1])+'</span></li>'; }).join('')+'</ul></div>';
+    }).join('')+'</div>';
+  }
+  return h;
+}
+function bindExam(q, done){
+  var st=ex(view.id), e=EX[view.id];
+  document.getElementById('exit').onclick=function(){ save(); go({name:'home'}); };
+  var back=document.getElementById('back'); if(back) back.onclick=function(){ st.cur=Math.max(0,st.cur-1); save(); go(view); };
+  var next=document.getElementById('next'); if(next) next.onclick=function(){ st.cur++; save(); go(view); };
+  var fin=document.getElementById('finish'); if(fin) fin.onclick=finish;
+  var fin2=document.getElementById('finish2'); if(fin2) fin2.onclick=finish;
+  var sub=document.getElementById('submit'); if(sub) sub.onclick=function(){ if(!ready(q,st.resp[q.id])) return; st.done[q.id]=true; save(); render(); };
+  app.querySelectorAll('[data-j]').forEach(function(b){ b.onclick=function(){ st.cur=+b.getAttribute('data-j'); save(); go(view); }; });
+  if(done) return;
+  app.querySelectorAll('[data-o]').forEach(function(b){ b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-o');
+    if(q.t==='mc') st.resp[q.id]=i;
+    else { var a=(st.resp[q.id]||[]).slice(), k=a.indexOf(i); if(k>-1) a.splice(k,1); else { if(q.t==='sn' && a.length>=q.n) a.shift(); a.push(i); } st.resp[q.id]=a; }
+    save(); render();
+  }); });
+  app.querySelectorAll('select[data-b]').forEach(function(sel){ sel.addEventListener('change',function(){
+    var a=(st.resp[q.id]||q.b.map(function(){return -1;})).slice(); a[+sel.getAttribute('data-b')]=+sel.value; st.resp[q.id]=a; save();
+    var s=document.getElementById('submit'); if(s) s.disabled=!ready(q,a);
+  }); });
+}
+function finish(){
+  var st=ex(view.id), e=EX[view.id];
+  var res={at:Date.now(), pts:0, max:0, answered:0, sys:{}, topic:{}, diff:{}, type:{}};
+  SYS_ORDER.forEach(function(k){ res.sys[k]=[0,0]; });
+  e.list.forEach(function(q){
+    var p = st.done[q.id] ? score(q, st.resp[q.id]) : 0;
+    if(st.done[q.id]) res.answered++;
+    res.pts+=p; res.max+=q.max; res.sys[q.s][0]+=p; res.sys[q.s][1]+=q.max;
+    var tk=q.s+'|'+q.tp; if(!res.topic[tk]) res.topic[tk]=[0,0,0]; res.topic[tk][0]+=p; res.topic[tk][1]+=q.max; res.topic[tk][2]++;
+    if(!res.diff[q.d]) res.diff[q.d]=[0,0]; res.diff[q.d][0]+=p; res.diff[q.d][1]+=q.max;
+    if(!res.type[q.t]) res.type[q.t]=[0,0]; res.type[q.t][0]+=p; res.type[q.t][1]+=q.max;
+  });
+  res.pts=r2(res.pts);
+  st.attempts.push(res); st.active=false; save();
+  go({name:'results', id:view.id});
+}
+
+/* ---------- results ---------- */
+function verdict(p){
+  if(p>=85) return ['On track','var(--good)','Strong, consistent understanding. Keep sharpening the hard and very hard items.'];
+  if(p>=77) return ['Near the passing line','var(--accent)','You are around the score most nursing programs require to pass an exam (about 77–80%; check your syllabus). Close the gaps below to build a margin.'];
+  if(p>=65) return ['Below the passing line','var(--warn)','Targeted review will move this quickly. Start with the sections and topics flagged below.'];
+  return ['Needs foundational review','var(--bad)','Go back to the study guide rows for the modules below: expected vs. unexpected findings, technique, and what to escalate.'];
+}
+function deltaHtml(now, prev){ if(prev==null) return ''; var d=Math.round((now-prev)*10)/10; if(d===0) return '<span class="delta">±0</span>'; return '<span class="delta '+(d>0?'up':'down')+'">'+(d>0?'▲ +':'▼ ')+d+'</span>'; }
+function renderResults(){
+  var id=view.id, st=ex(id), A=st.attempts, res=A[A.length-1];
+  if(!res){ go({name:'home'}); return; }
+  var P=pct(res.pts,res.max), v=verdict(P);
+  var prevExam=null; for(var k=id-1;k>=1;k--){ if(latest(k)){ prevExam={id:k, a:latest(k)}; break; } }
+  var prevSame = A.length>1 ? A[A.length-2] : null;
+  var C=2*Math.PI*54, off=C*(1-P/100);
+  var h='<div class="row"><button class="btn ghost" id="home">← All exams</button></div>';
+  h+='<section class="panel"><div class="eyebrow">Exam '+id+' results</div><div class="scorehero">'+
+     '<svg class="ring" viewBox="0 0 132 132" aria-label="'+P+' percent"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--sunk)" stroke-width="14"/><circle cx="66" cy="66" r="54" fill="none" stroke="'+v[1]+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 66 66)"/><text x="66" y="72" text-anchor="middle" font-size="28">'+P+'%</text></svg>'+
+     '<div class="stack" style="gap:6px"><div class="verdict" style="color:'+v[1]+'">'+v[0]+'</div><div><b>'+fmtPts(res.pts)+' of '+res.max+' points</b> · '+res.answered+' of 50 questions answered</div><p class="muted">'+v[2]+'</p>'+
+     (prevExam ? '<p>Compared with Exam '+prevExam.id+': <b>'+pct(prevExam.a.pts,prevExam.a.max)+'% → '+P+'%</b> '+deltaHtml(P,pct(prevExam.a.pts,prevExam.a.max))+'</p>' : '')+
+     (prevSame ? '<p class="muted">Your previous attempt at Exam '+id+': '+pct(prevSame.pts,prevSame.max)+'% '+deltaHtml(P,pct(prevSame.pts,prevSame.max))+'</p>' : '')+
+     '</div></div><p class="muted" style="font-size:.88rem">Mods 1–7: <b>'+partPct(res,1)+'%</b> · Mods 8–11: <b>'+partPct(res,2)+'%</b>. Select-all-that-apply items use NCLEX +/− scoring.</p></section>';
+  // sections
+  h+='<section class="panel"><div><h2>By module</h2><p class="muted">The marker on each bar is 77%.'+(prevExam?' Change is versus Exam '+prevExam.id+'.':'')+'</p></div><div class="secbars">'+
+    SYS_ORDER.map(function(k){ var s=res.sys[k], p=pct(s[0],s[1]); var pv = prevExam ? pct(prevExam.a.sys[k][0],prevExam.a.sys[k][1]) : null;
+      return '<div class="secbar sys-'+k+'"><div class="name"><b style="color:var(--ink)">'+SYS[k].name+'</b> <span class="muted" style="font-size:.85rem">'+fmtPts(s[0])+'/'+s[1]+' pts</span></div><div class="track"><i style="width:'+p+'%"></i><span class="goal" style="left:77%"></span></div><div class="val">'+p+'% '+deltaHtml(p,pv)+'</div></div>'; }).join('')+
+    '</div></section>';
+  // focus recommendations
+  var topics = Object.keys(res.topic).map(function(tk){ var t=res.topic[tk], sp=tk.split('|'); return {sys:sp[0], tp:sp[1], p:t[0], m:t[1], n:t[2], pc:pct(t[0],t[1])}; });
+  var weak = topics.filter(function(t){ return t.pc<77; }).sort(function(a,b){ return a.pc-b.pc || b.m-a.m; });
+  var sysRank = SYS_ORDER.slice().sort(function(a,b){ return pct(res.sys[a][0],res.sys[a][1]) - pct(res.sys[b][0],res.sys[b][1]); });
+  h+='<section class="panel"><div><h2>What to study next</h2><p class="muted">Your weakest section is <b style="color:var(--ink)">'+SYS[sysRank[0]].name+'</b>'+(pct(res.sys[sysRank[0]][0],res.sys[sysRank[0]][1])<77?'':' (still above 77%)')+'. These topics cost you the most points, worst first, with what to review for each. The <a href="study-guide.html">color-coded study guide</a> has every fact.</p></div><div class="focus">';
+  if(!weak.length) h+='<p>Every topic scored 77% or better. Use the missed-question review below and retake on a different day.</p>';
+  weak.slice(0,6).forEach(function(t){
+    var g=(window.GUIDE||{})[t.tp]||{};
+    h+='<div class="focusitem sys-'+t.sys+'"><div class="row"><b style="color:var(--ink)">'+esc(t.tp)+'</b><span class="chip sys-'+t.sys+'"><span class="dot"></span>'+SYS[t.sys].name+'</span><span class="spacer"></span><span class="muted" style="font-family:var(--mono);font-size:.85rem">'+fmtPts(t.p)+'/'+t.m+' pts</span></div>'+
+      (g.focus?'<p>'+fmt(g.focus)+'</p>':'')+(g.qs?'<ul>'+g.qs.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+'</div>';
+  });
+  if(weak.length>6) h+='<p class="muted">Also below 77%: '+weak.slice(6).map(function(t){return esc(t.tp);}).join(', ')+'.</p>';
+  h+='</div></section>';
+  // topic table
+  h+='<details class="panel"><summary>Every topic on this exam</summary><div class="tablewrap"><table class="topics"><tr><th>Topic</th><th>Section</th><th>Qs</th><th>Score</th></tr>'+
+     topics.sort(function(a,b){ return SYS_ORDER.indexOf(a.sys)-SYS_ORDER.indexOf(b.sys) || a.pc-b.pc; }).map(function(t){ return '<tr><td>'+esc(t.tp)+'</td><td class="sys-'+t.sys+'">'+SYS[t.sys].name+'</td><td class="num">'+t.n+'</td><td class="num" style="color:var(--'+(t.pc>=77?'good':t.pc>=50?'warn':'bad')+')">'+t.pc+'%</td></tr>'; }).join('')+
+     '</table></div></details>';
+  // difficulty & type
+  h+='<details class="panel"><summary>By difficulty and question format</summary><div class="tablewrap"><table class="topics"><tr><th>Difficulty</th><th>Score</th></tr>'+
+     [1,2,3].filter(function(d){return res.diff[d];}).map(function(d){ var x=res.diff[d]; return '<tr><td class="d'+d+'">'+DIFF[d]+'</td><td class="num">'+fmtPts(x[0])+'/'+x[1]+' · '+pct(x[0],x[1])+'%</td></tr>'; }).join('')+
+     '</table><table class="topics" style="margin-top:12px"><tr><th>Format</th><th>Score</th></tr>'+
+     Object.keys(TYPE).filter(function(t){return res.type[t];}).map(function(t){ var x=res.type[t]; return '<tr><td>'+TYPE[t].name+'</td><td class="num">'+fmtPts(x[0])+'/'+x[1]+' · '+pct(x[0],x[1])+'%</td></tr>'; }).join('')+
+     '</table></div><p class="muted" style="font-size:.9rem">If select-all-that-apply is your lowest format, you are probably over-picking: under +/− scoring, a wrong pick cancels a right one.</p></details>';
+  // missed review
+  var e=EX[id], missed=e.list.map(function(q,i){return [q,i];}).filter(function(x){ var q=x[0]; return st.done[q.id] && score(q,st.resp[q.id])<q.max; });
+  h+='<section class="panel"><h2>Review missed questions</h2>'+(missed.length?'<p class="muted">Open any question to see your answer and every rationale.</p><div class="navgrid">'+missed.map(function(x){ var p=score(x[0],st.resp[x[0].id]); return '<button data-rev="'+x[1]+'" class="'+(p>0?'part':'zero')+'">'+(x[1]+1)+'</button>'; }).join('')+'</div>':'<p>No missed questions. Nice work.</p>')+'</section>';
+  h+='<section class="panel"><h2>Progress across exams</h2>'+progressChart()+'</section>';
+  var nextId = id<EXAM_IDS.length ? id+1 : null;
+  h+='<div class="row">'+(nextId?'<button class="btn primary" id="nextExam">'+(latest(nextId)?'Retake':'Start')+' Exam '+nextId+'</button>':'')+'<button class="btn" id="retake">Retake Exam '+id+'</button></div>';
+  app.innerHTML='<div class="stack">'+h+'</div>';
+  document.getElementById('home').onclick=function(){ go({name:'home'}); };
+  document.getElementById('retake').onclick=function(){ st.resp={}; st.done={}; st.cur=0; st.active=true; save(); go({name:'exam',id:id}); };
+  var ne=document.getElementById('nextExam'); if(ne) ne.onclick=function(){ var s2=ex(nextId); if(!(s2.active && Object.keys(s2.done).length)){ s2.resp={}; s2.done={}; s2.cur=0; s2.active=true; save(); } go({name:'exam',id:nextId}); };
+  app.querySelectorAll('[data-rev]').forEach(function(b){ b.onclick=function(){ go({name:'review', id:id, i:+b.getAttribute('data-rev')}); }; });
+}
+// review mode reuses exam rendering read-only on a snapshot of the finished attempt
+var _renderExam = renderExam;
+render = (function(orig){ return function(){
+  if(view.name==='review'){
+    var st=ex(view.id); var saved={cur:st.cur, active:st.active};
+    st.cur=view.i; _renderExam();
+    st.cur=saved.cur;
+    var top=app.querySelector('.topbar .row'); top.innerHTML='<button class="btn ghost" id="toRes">← Back to results</button><span class="spacer"></span><b style="font-family:var(--display)">Exam '+view.id+' review</b><span class="muted">Question '+(view.i+1)+'</span>';
+    document.getElementById('toRes').onclick=function(){ go({name:'results',id:view.id}); };
+    var nav=app.querySelector('.navrow'); nav.innerHTML='<button class="btn" id="rb" '+(view.i===0?'disabled':'')+'>← Previous</button><span class="spacer"></span><button class="btn primary" id="rn" '+(view.i>=EX[view.id].list.length-1?'disabled':'')+'>Next →</button>';
+    document.getElementById('rb').onclick=function(){ go({name:'review',id:view.id,i:view.i-1}); };
+    document.getElementById('rn').onclick=function(){ go({name:'review',id:view.id,i:view.i+1}); };
+    var det=app.querySelector('details'); if(det) det.remove();
+    var f2=document.getElementById('finish2'); if(f2) f2.parentNode.remove();
+    linkTerms(app); return;
+  }
+  orig();
+}; })(render);
+
+/* ---------- glossary tooltips ---------- */
+var G = window.GLOSS || {}, gRe=null, gMap={};
+(function(){
+  var keys=Object.keys(G); keys.forEach(function(k){ gMap[k.toLowerCase()]=k; });
+  keys.sort(function(a,b){ return b.length-a.length; });
+  if(!keys.length) return;
+  var src = keys.map(function(k){ return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|');
+  gRe = new RegExp('(^|[^A-Za-z0-9])('+src+')(?![A-Za-z0-9])','gi');
+})();
+function linkTerms(root){
+  if(!gRe) return;
+  var scopes = root.querySelectorAll('.qcard, .focusitem');
+  scopes.forEach(function(scope){
+    var used={}, walker=document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+      var p=n.parentNode; while(p && p!==scope){ if(p.nodeName==='SELECT'||p.nodeName==='OPTION'||(p.classList&&p.classList.contains('opt')&&!p.disabled)||(p.classList&&(p.classList.contains('term')||p.classList.contains('ref')||p.classList.contains('chip')||p.classList.contains('tag')||p.classList.contains('qtype')))) return NodeFilter.FILTER_REJECT; p=p.parentNode; }
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text=node.nodeValue, out=[], last=0, m, changed=false; gRe.lastIndex=0;
+      while((m=gRe.exec(text))){
+        var term=m[2], key=gMap[term.toLowerCase()];
+        // abbreviations (contain an uppercase letter in the key beyond the first) must match case
+        if(!key){ continue; }
+        // abbreviations (two or more capitals, e.g. ALL, ICP, SpO2) must match exactly so "all" or "ms" never link
+        if(/[A-Z].*[A-Z]/.test(key) && term!==key) continue;
+        if(used[key]) continue;
+        used[key]=true; changed=true;
+        var start=m.index+m[1].length;
+        out.push(document.createTextNode(text.slice(last,start)));
+        var sp=document.createElement('span'); sp.className='term'; sp.tabIndex=0; sp.setAttribute('data-term',key); sp.textContent=term; out.push(sp);
+        last=start+term.length;
+      }
+      if(!changed) return;
+      out.push(document.createTextNode(text.slice(last)));
+      var frag=document.createDocumentFragment(); out.forEach(function(x){frag.appendChild(x);}); node.parentNode.replaceChild(frag,node);
+    });
+  });
+}
+var lastPointer='mouse', tipFor=null;
+document.addEventListener('pointerdown',function(e){ lastPointer=e.pointerType||'mouse'; if(tipFor && !(e.target.closest&&e.target.closest('.term'))) hideTip(); },true);
+function showTip(el){
+  var k=el.getAttribute('data-term'); tip.innerHTML='<b>'+esc(k)+'</b>'+esc(G[k]); tip.hidden=false; tipFor=el;
+  var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, vw=window.innerWidth;
+  var left=Math.min(Math.max(12, r.left + r.width/2 - tw/2), vw - tw - 12);
+  var top = r.top - th - 8; if(top<8) top = r.bottom + 8;
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+function hideTip(){ tip.hidden=true; tipFor=null; }
+document.addEventListener('mouseover',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(t && lastPointer==='mouse') showTip(t); });
+document.addEventListener('mouseout',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(t && lastPointer==='mouse') hideTip(); });
+document.addEventListener('focusin',function(e){ if(e.target.classList&&e.target.classList.contains('term')) showTip(e.target); });
+document.addEventListener('focusout',function(e){ if(e.target.classList&&e.target.classList.contains('term')) hideTip(); });
+document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(!t) return;
+  if(lastPointer!=='mouse'){ e.preventDefault(); e.stopPropagation(); if(tipFor===t) hideTip(); else showTip(t); } },true);
+window.addEventListener('scroll',function(){ if(tipFor && lastPointer==='mouse') hideTip(); else if(tipFor) showTip(tipFor); },{passive:true});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') hideTip(); });
+
+render();
+})();
+
+</script>
+
+</body></html>
