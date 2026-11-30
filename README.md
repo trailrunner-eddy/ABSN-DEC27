@@ -50,8 +50,9 @@ A course's `practice:` list in `js/program.js` (same fields as an exam, plus `ki
 - `nura340/final/group-exam.html`: Patho Final Practice Exam 4 for study groups (up to 6 people, one shared screen, per-person scores and feedback)
 - `nura340/final/nightly-review.html`: every 340 Final study guide question answered, with a self-test mode
 - `nura350/final/practice-exams.html`: Pharm Final, 3 practice exams plus drug cards and a suffix chart
+- `nura330/final/practice-exams.html`: Health Assessment Final, 2 × 50 questions (MC and SATA only, per the instructor's guide) weighted like the Mods 1–11 blueprint, mostly easy and medium. Results by module (sections) and topic, with Mods 1–7 vs. Mods 8–11 tracked across exams
 
-Each is one self-contained page (its own questions, glossary, and lab ranges) with a small nav bar back to the hub and its course's other pages. Progress saves in the browser under its own key (`pathoFinalExams.v1`, `pathoFinalGroupExam4.v1`, `pf-done`, `pharmFinalExams.v1`).
+Each is one self-contained page (its own questions, glossary, and lab ranges) with a small nav bar back to the hub and its course's other pages. Progress saves in the browser under its own key (`pathoFinalExams.v1`, `pathoFinalGroupExam4.v1`, `pf-done`, `pharmFinalExams.v1`, `haFinalExams.v1`).
 
 ## Name decoder (Pharm)
 
