@@ -49,6 +49,15 @@ window.PROGRAM = {
               topics: ["ATI blueprint", "Management of Care", "Safety & Infection", "Basic Care", "Pharm & Dosage", "Risk Reduction", "Case items"],
               stats: "ATI plan page · 35 topics · 109 questions (14 case items) · 131 flashcards · 60-question practice exam"
             }
+          ],
+          practice: [
+            {
+              name: "Final · 2 More ATI Practice Exams", status: "ready", kind: "practice",
+              path: "nura320/final/practice-exams.html",
+              blurb: "Two more full-length 60-question ATI RN Fundamentals practice exams, dealt by the same Form B blueprint, with no question repeated from each other or from the study lab's bank and its 60-question exam. ATI formats: multiple choice, select all, ordered response, dosage fill-in, and Next Gen case items with chart tabs (highlight, drop-down, select N). Rationales after each answer and a results page with scores by ATI area and topic that tells you what to study next.",
+              topics: ["Management of Care", "Safety & Infection", "Basic Care", "Pharm & Dosage", "Risk Reduction", "Case items"],
+              stats: "120 new questions (18 case items) · difficulty-rated · scores tracked Exam 1 → 2"
+            }
           ]
         },
         {

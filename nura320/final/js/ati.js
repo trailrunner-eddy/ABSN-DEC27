@@ -8,6 +8,7 @@
     title: "ATI RN Fundamentals",
     lead: "Your final follows the ATI RN Fundamentals assessment. This page gives the blueprint from the 60-item practice assessment (Form B), maps every area it tested to the topics on this site, and starts a 60-question practice exam built the same way.",
     mockN: 60,
+    moreExams: "practice-exams.html",
     mockNote: "dealt by the ATI blueprint (Management of Care 9, Safety 10, Health Promotion 6, Psychosocial 4, Basic Care 8, Pharm 5, Risk Reduction 6, Physiological Adaptation 3, Clinical Judgment case items 9), all formats and difficulties.",
     setNote: "written in ATI's voice (\"A nurse is caring for a client who…\") in ATI's formats: multiple choice, select all that apply, ordered response, dosage fill-in-the-blank, and Next Gen case items with chart tabs (drop-down sentences, select N, highlight).",
     blueprint: { mgmt: 9, safety: 10, health: 6, psych: 4, comfort: 8, pharm: 5, risk: 6, phys: 3, cj: 9 },
