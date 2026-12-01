@@ -1,0 +1,1904 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>.hubnav{max-width:900px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 14px system-ui,-apple-system,sans-serif}.hubnav a{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px solid transparent}.hubnav a:hover{opacity:1;border-bottom-color:currentColor}.hubnav a[aria-current]{opacity:1;border-bottom-color:currentColor}</style><nav class="hubnav" aria-label="Study hub"><a href="../../index.html#course/nura320">← Study hub</a><a href="index.html">Fundamentals study lab</a><a href="index.html#ati">ATI exam plan</a><a href="practice-exams.html" aria-current="page">Practice exams</a></nav>
+<title>Fundamentals Practice Exams</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single centered exam column (max 760px) like a testing console; home = exam cards + progress panel */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --sunk:#eaeef1; --ink:#16212c; --muted:#56636f; --line:#d9e0e5;
+  --accent:#0b6b74; --accent-soft:#dcefef; --on-accent:#ffffff;
+  --good:#1b7643; --good-soft:#e1f2e7; --bad:#b3261e; --bad-soft:#fbe5e3; --warn:#9a5800; --warn-soft:#fbefdc;
+  --p1:#1d5ca8; --p2:#a8501a;
+  --display:"Manrope",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141a; --surface:#16202a; --sunk:#1c2833; --ink:#e5ebf0; --muted:#9aa7b3; --line:#2b3743;
+  --accent:#55b6bf; --accent-soft:#163a3e; --on-accent:#06191b;
+  --good:#5dc98b; --good-soft:#15301f; --bad:#ff8f86; --bad-soft:#3a1a18; --warn:#f0b45c; --warn-soft:#3a2a12;
+  --p1:#70aaf2; --p2:#f0a066; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#16202a; --sunk:#1c2833; --ink:#e5ebf0; --muted:#9aa7b3; --line:#2b3743;
+  --accent:#55b6bf; --accent-soft:#163a3e; --on-accent:#06191b;
+  --good:#5dc98b; --good-soft:#15301f; --bad:#ff8f86; --bad-soft:#3a1a18; --warn:#f0b45c; --warn-soft:#3a2a12;
+  --p1:#70aaf2; --p2:#f0a066; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+#app{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:800}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.sys-mgmt,.sys-safety,.sys-health,.sys-psych,.sys-comfort,.sys-pharm,.sys-risk,.sys-phys{color:var(--p1)} .sys-cj{color:var(--p2)}
+.d1{color:var(--good)} .d2{color:var(--accent)} .d3{color:var(--warn)} .d4{color:var(--bad)}
+.bars{display:inline-flex;gap:2px;align-items:flex-end}
+.bars i{display:block;width:4px;background:currentColor;border-radius:1px;opacity:.25}
+.bars i.on{opacity:1}
+
+/* home */
+.masthead{display:flex;flex-direction:column;gap:8px;padding-block:8px 6px}
+.masthead p{max-width:62ch;color:var(--muted)}
+.blueprint{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:2px;border-top:3px solid currentColor}
+.bp b{font-family:var(--display);font-size:1rem;color:var(--ink)}
+.bp span{font-size:.85rem;color:var(--muted)}
+.exams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.examcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.examcard .num{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--accent)}
+.examcard .status{font-size:.92rem;color:var(--muted);min-height:2.6em}
+.examcard .score{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--ink)}
+.examcard .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:14px}
+details.panel summary{cursor:pointer;font-family:var(--display);font-weight:700}
+details.panel[open] summary{margin-bottom:6px}
+.scoring-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.chartwrap{overflow-x:auto}
+.chart text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart .lbl{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:currentColor}
+
+/* exam */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.progress{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtype{font-weight:700;font-size:.9rem;color:var(--muted)}
+.stem{font-size:1.06rem}
+.stem table,.rat table{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+.stem td,.stem th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.tablewrap{overflow-x:auto}
+.instr{font-size:.92rem;color:var(--muted);font-style:italic}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--surface);text-align:left;width:100%}
+.opt .line{display:flex;gap:12px;align-items:flex-start}
+.opt .mark{flex:none;width:22px;height:22px;border:2px solid var(--muted);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.opt.radio .mark{border-radius:50%}
+.opt.check .mark{border-radius:5px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .mark{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.opt:not(:disabled):hover{border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.missed{border-color:var(--good);border-style:dashed}
+.opt .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.opt.right .tag,.opt.missed .tag{color:var(--good)}
+.opt.wrong .tag{color:var(--bad)}
+.opt .rat{font-size:.94rem;color:var(--ink);padding-left:34px;border-top:1px dashed var(--line);padding-top:6px}
+.opt .rat.dim{color:var(--muted)}
+.cloze{font-size:1.06rem;line-height:2.3}
+.cloze select{font:inherit;font-size:.98rem;padding:4px 8px;border-radius:7px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);max-width:100%}
+.cloze select.right{border-color:var(--good);background:var(--good-soft)}
+.cloze select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.blankrats{display:flex;flex-direction:column;gap:12px}
+.blankrat{border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.blankrat ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.94rem}
+.blankrat li.ok{color:var(--good)}
+.blankrat li.ok span,.blankrat li span{color:var(--ink)}
+.feedback{border-radius:9px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.feedback.full{background:var(--good-soft)} .feedback.part{background:var(--warn-soft)} .feedback.zero{background:var(--bad-soft)}
+.feedback .pts{font-family:var(--display);font-weight:800}
+.takeaway{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.96rem}
+.navrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:10px}
+.navgrid button{height:34px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:.78rem}
+.navgrid button.full{background:var(--good-soft);border-color:var(--good)}
+.navgrid button.part{background:var(--warn-soft);border-color:var(--warn)}
+.navgrid button.zero{background:var(--bad-soft);border-color:var(--bad)}
+.navgrid button.cur{outline:2px solid var(--accent);outline-offset:1px}
+.navgrid button:disabled{opacity:.35;cursor:not-allowed}
+.lab{white-space:nowrap}
+.ref{font-family:var(--mono);font-size:.74em;color:var(--muted);background:var(--sunk);border-radius:4px;padding:1px 5px;margin-left:3px;white-space:nowrap}
+.term{text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 12px;font-size:.9rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
+#tip b{display:block;font-family:var(--display);margin-bottom:2px}
+
+/* results */
+.scorehero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{width:132px;height:132px}
+.ring text{font-family:var(--display);font-weight:800;fill:var(--ink)}
+.verdict{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.secbars{display:flex;flex-direction:column;gap:12px}
+.secbar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 64px;gap:10px;align-items:center}
+.secbar .track{height:12px;background:var(--sunk);border-radius:99px;overflow:hidden;position:relative}
+.secbar .track i{display:block;height:100%;background:currentColor;border-radius:99px}
+.secbar .track .goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.secbar .val{font-family:var(--mono);font-size:.85rem;text-align:right;color:var(--ink)}
+.delta{font-family:var(--mono);font-size:.78rem}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+table.topics{width:100%;border-collapse:collapse;font-size:.95rem}
+table.topics th{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.topics td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.topics td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.focus{display:flex;flex-direction:column;gap:12px}
+.focusitem{border:1px solid var(--line);border-left:4px solid currentColor;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.focusitem p,.focusitem li{color:var(--ink)}
+.focusitem ul{margin:0;padding-left:18px;font-size:.95rem}
+.confirm{background:var(--warn-soft);border-radius:9px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+
+/* case items, highlight, ordered response, fill-in */
+.case{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--sunk)}
+.casetabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 6px 0;border-bottom:1px solid var(--line)}
+.ctab{border:1px solid var(--line);border-bottom:none;background:var(--surface);border-radius:7px 7px 0 0;padding:8px 12px;font-weight:600;font-size:.9rem;color:var(--muted);min-height:40px}
+.ctab.on{color:var(--ink);background:var(--surface);box-shadow:inset 0 3px 0 var(--accent)}
+.casebody{background:var(--surface);padding:12px 14px;font-size:.98rem;max-height:340px;overflow:auto}
+.hlbox{line-height:2.4;background:var(--surface);border:1px dashed var(--line);border-radius:9px;padding:10px 12px}
+.opt.hl{display:inline;width:auto;padding:3px 6px;border:1.5px solid var(--line);border-radius:5px;background:var(--sunk);font-size:1rem;line-height:1.6;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.opt.hl:not(:disabled):hover{border-color:var(--accent)}
+.opt.hl.on{background:#ffe27a;color:#1a1400;border-color:#d8b300}
+.opt.hl.right{background:var(--good-soft);border-color:var(--good)}
+.opt.hl.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.hl.missed{border-color:var(--good);border-style:dashed}
+.ordlist{list-style:decimal;margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px}
+.orditem{border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface)}
+.orditem{display:list-item}
+.orditem .ordtext{display:inline}
+.ordbtns{float:right;display:inline-flex;gap:6px;margin-left:8px}
+.orditem.right{border-color:var(--good);background:var(--good-soft)}
+.orditem.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.orditem .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--bad)}
+.btn.mini{min-height:36px;min-width:40px;padding:4px 8px}
+.fill{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fill input{font:inherit;font-size:1.1rem;width:9em;padding:8px 10px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink)}
+.fill input.right{border-color:var(--good);background:var(--good-soft)}
+.fill input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.blankrat p{margin:0}
+.takeaway + .row a, .focusitem .row a{color:var(--accent)}
+.blueprint{grid-template-columns:repeat(3,1fr)}
+.exams{grid-template-columns:repeat(2,1fr)}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .exams{grid-template-columns:1fr}
+  .blueprint{grid-template-columns:repeat(2,1fr)}
+  .scorehero{grid-template-columns:1fr;justify-items:start}
+  .secbar{grid-template-columns:1fr 56px}
+  .secbar .name{grid-column:1/-1}
+  .qcard{padding:16px}
+  h1{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<div id="app" aria-live="polite"></div>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+window.GUIDE = {
+ "Delegation & assignment":{focus:"Five rights of delegation: right task, circumstance, person, directions, supervision. RN keeps assessment, teaching plans, evaluation, and unstable clients. LPN: stable, predictable clients, reinforces teaching. AP: routine tasks (vitals on stable clients, I&O, ambulation, hygiene). The RN follows up on every abnormal finding an AP reports.", topics:["deleg"]},
+ "Prioritizing care":{focus:"ABCs, then Maslow (physiological → safety → love → esteem → self-actualization). Acute before chronic, unexpected before expected, actual before risk. New restlessness or confusion can be the first sign of hypoxia. Airway compromise after neck surgery comes first.", topics:["priority","timemgmt"]},
+ "Confidentiality & HIPAA":{focus:"Share client information only with people involved in that client's care, and only what they need. No looking up friends or family. No talking about clients in public spaces. Clients may see their own records.", topics:["legal"]},
+ "Legal & ethical practice":{focus:"Assault = threat; battery = touch without consent; false imprisonment = unjustified restraint; negligence = failing the standard of care. Ethical principles: autonomy, beneficence, nonmaleficence, justice, fidelity, veracity. Unsafe order: clarify, then chain of command. Leaving AMA: explore reasons, notify provider, explain risks, AMA form. Incident reports: facts only, never mentioned in the chart.", topics:["legal"]},
+ "Informed consent":{focus:"The provider explains the procedure, risks, benefits, and alternatives. The nurse witnesses the signature and confirms understanding. Consent must be signed before sedating medication by a competent adult (or legal representative). If the client has questions, the provider returns before the procedure.", topics:["legal"]},
+ "Discharge planning & referrals":{focus:"Discharge planning starts at admission. Swallowing → speech-language pathologist; gait and transfers → PT; ADLs → OT; home support and resources → case manager or social worker; home health for skilled care at home.", topics:["handoff"]},
+ "Advance directives & advocacy":{focus:"Living will = written wishes about treatment. Durable power of attorney for health care = names a proxy decision-maker. Both apply only when the client cannot decide. Advocate for the client's own wishes.", topics:["legal"]},
+ "Quality & performance improvement":{focus:"Sentinel events (unexpected death or serious harm) get a root cause analysis that looks for system failures, not blame. Report errors and near misses. Just culture.", topics:["legal"]},
+ "Documentation":{focus:"Correct errors with one line, “error,” and initials. Late entries are labeled. Chart facts, times, and quotes, not opinions. Do Not Use: U, IU, q.d., trailing zeros, missing leading zeros, MS/MSO₄.", topics:["handoff"]},
+ "Hand hygiene & asepsis":{focus:"Soap and water for visible soil, C. difficile spores, before eating, after the restroom. Sterile field: above the waist, in view, 1-inch border contaminated, no reaching across. Sterile gloves: bare hand touches only the inside cuff.", topics:["infection"]},
+ "Infection control basics":{focus:"Chain of infection: agent → reservoir → portal of exit → mode of transmission → portal of entry → susceptible host. Local signs: redness, warmth, swelling, pain, drainage at one site. Systemic: fever, high WBC, malaise, tachycardia.", topics:["infection"]},
+ "Isolation & PPE":{focus:"Contact: gown and gloves (MRSA, C. diff). Droplet: surgical mask within 3–6 ft (influenza, pertussis, meningitis). Airborne: N95 and negative pressure (TB, measles, varicella). Protective environment for neutropenia. Doffing: gloves → goggles → gown → mask → hand hygiene.", topics:["infection"]},
+ "Fire & equipment safety":{focus:"RACE: Rescue, Alarm, Contain, Extinguish. PASS: Pull, Aim at the base, Squeeze, Sweep. Damaged electrical equipment: remove from service, tag, report. No extension cords.", topics:["homesafe"]},
+ "Seizure precautions":{focus:"Precautions: suction, oxygen, low bed, padded rails, IV access. During a seizure: side-lying, protect the head, loosen clothing, time it, nothing in the mouth, never restrain.", topics:["neurofluid"]},
+ "Restraints & alternatives":{focus:"Try alternatives first: hide lines, distraction, frequent rounding, family, bed alarms, room near the station. Restraints need a prescription, frequent checks, and release for care. Chemical restraints are also a last resort.", topics:["falls"]},
+ "Occupational safety":{focus:"Needlestick: wash with soap and water, report, follow-up testing and prophylaxis. Never recap. Radiation implants: time, distance, shielding, no pregnant staff or young visitors, long forceps and lead container.", topics:["medsafety","ergo"]},
+ "Home safety across the lifespan":{focus:"Infants and toddlers: rear-facing car seat, stair gates, water heater 120 °F or lower, lock up poisons, Poison Control 1-800-222-1222, no ipecac. Older adults: CO and smoke detectors, no space heaters in closed rooms, remove throw rugs, grab bars, lighting.", topics:["homesafe"]},
+ "Allergy & latex safety":{focus:"Latex cross-reactive foods: banana, avocado, kiwi, chestnut (also tomato, potato, papaya). Use latex-free supplies and room; flag the allergy.", topics:["medsafety"]},
+ "Client identification & procedures":{focus:"Two identifiers before care. Universal Protocol: verification, site marking with the client awake, time-out immediately before the procedure.", topics:["medsafety"]},
+ "Growth & development":{focus:"Erikson: trust, autonomy, initiative, industry, identity, intimacy, generativity, integrity. Piaget preoperational (2–7): magical thinking, learns by play. Infant nutrition: solids at about 6 months, no cow's milk or honey before 12 months.", topics:["growth"]},
+ "Screening & immunizations":{focus:"Colorectal screening from 45. Flu vaccine yearly; Td/Tdap every 10 years; zoster at 50+; pneumococcal at 65+.", topics:["screen"]},
+ "Client teaching":{focus:"Cognitive (knowledge), affective (attitudes), psychomotor (skills: demonstrate, return demonstration). Teach-back checks understanding. Stages of change: precontemplation, contemplation, preparation, action, maintenance.", topics:["teach"]},
+ "Physical assessment":{focus:"Abdomen: inspect → auscultate → percuss → palpate. Other systems: inspect → palpate → percuss → auscultate. Dorsal hand for temperature, finger pads for texture and pulses, palm or ulnar surface for vibration.", topics:["vitals"]},
+ "Aging changes":{focus:"Expected: thin dry skin, less elasticity, presbyopia, presbycusis (high pitches first), slower GI motility, less muscle mass. Not normal: sudden confusion (delirium), incontinence, falls.", topics:["growth"]},
+ "Therapeutic communication":{focus:"Use open-ended questions, reflection, restating, clarifying, silence. Avoid false reassurance, “why” questions, changing the subject, advice, approving or disapproving, generalizing.", topics:["therapeutic"]},
+ "Grief, loss & end of life":{focus:"Kübler-Ross: denial, anger, bargaining, depression, acceptance. Signs of approaching death: mottling, Cheyne-Stokes, noisy secretions, less urine. Postmortem care: supine with a pillow, close eyes, remove tubes if no autopsy, family time.", topics:["grief"]},
+ "Stress & coping":{focus:"Mild and moderate anxiety: can learn and problem-solve. Severe and panic: stay with the client, short simple sentences, calm voice, less stimulation, teach later.", topics:["coping"]},
+ "Cultural & spiritual care":{focus:"Use a qualified medical interpreter, never family or children. Speak to the client. Respect religious decisions of competent adults (such as refusing blood) and advocate for alternatives.", topics:["therapeutic","grief"]},
+ "Sleep & rest":{focus:"Sleep hygiene: regular schedule, limit caffeine and alcohol, quiet dark room, no screens, short naps only, get up after about 20 minutes awake.", topics:["mobility"]},
+ "Hygiene":{focus:"Unconscious oral care: side-lying, suction, small amounts of fluid, no fingers. Diabetic foot care: daily checks, lukewarm water, no lotion between toes, nails straight across. Dementia bathing: routine, warmth, privacy, one-step cues, towel bath.", topics:["hygiene"]},
+ "Positioning & mobility":{focus:"Cane on the strong side, moves with the weak leg. Stairs: up with the good, down with the bad. Immobility affects every system: orthostatic hypotension, atelectasis, stones, constipation, atrophy, pressure injury, VTE.", topics:["mobility"]},
+ "Pain & comfort measures":{focus:"Cold: cloth barrier, 15–20 min, first 24–48 hr. Nonpharmacological: imagery, massage, TENS, distraction, positioning. Nonverbal clients: PAINAD (dementia), FLACC.", topics:["pain"]},
+ "Urinary elimination":{focus:"CAUTI prevention: remove early, closed system, bag below the bladder and off the floor, secure to thigh, daily perineal care. Catheter in the vagina: leave as a landmark, new sterile catheter.", topics:["elim"]},
+ "Bowel elimination":{focus:"Prevent constipation: fluids, fiber, activity, respond to the urge. Fecal impaction: no BM for days with liquid stool leaking around it.", topics:["elim"]},
+ "Skin & pressure injury prevention":{focus:"Braden 6–23 (18 or less at risk). Turn every 2 hr, HOB 30° or lower, lift sheet, no massage of red areas, no donut cushions, manage moisture and nutrition.", topics:["skin"]},
+ "Nutrition & feeding":{focus:"Dysphagia: upright 90°, chin tuck, small bites, food on the strong side, thickened liquids as ordered, no straws, stay upright after meals.", topics:["diets"]},
+ "Dosage calculation":{focus:"Desired ÷ Have × Quantity. Convert lb to kg (÷ 2.2). gtt/min = mL × drop factor ÷ minutes. Units/hr ÷ units/mL = mL/hr. Round only at the end.", topics:["calc"]},
+ "Medication administration":{focus:"Sublingual: under the tongue until dissolved; buccal: between cheek and gum. Transdermal: remove the old patch, rotate sites, no heat, never cut.", topics:["medadmin"]},
+ "Blood transfusion":{focus:"Reaction (chills, fever, back pain, hives, dyspnea): stop the blood, saline with new tubing, assess, notify provider and blood bank, send bag and tubing. Stay with the client for the first 15 minutes.", topics:["ivtherapy"]},
+ "Analgesics & opioid safety":{focus:"Sedation comes before respiratory depression. RR under 10/min or hard to arouse: stop the opioid, stimulate, naloxone. PCA: only the client presses the button.", topics:["pain"]},
+ "IV therapy & central lines":{focus:"Air embolism: clamp, left side with head down, oxygen, notify. Prevent: clamp before opening, Valsalva during cap changes.", topics:["ivtherapy"]},
+ "Lab values":{focus:"Know the normal ranges: K⁺ 3.5–5.0 mEq/L, Na⁺ 135–145 mEq/L, glucose 70–99 mg/dL, INR 0.8–1.1 (2–3 on warfarin), platelets 150,000–400,000/mm³, Hgb female 12–16, male 14–18 g/dL.", topics:["labs"]},
+ "NG tubes & enteral feeding":{focus:"X-ray confirms placement before the first use. Then check pH (5 or lower) and the external length mark before each use. HOB 30–45° during feedings.", topics:["enteral"]},
+ "Vital signs technique":{focus:"SpO₂: warm site, no dark polish, limit movement; check the client, not just the number. Irregular pulse: apical for 1 full minute.", topics:["vitals"]},
+ "Specimen collection":{focus:"Clean catch: cleanse front to back, void a little first, collect midstream, don't touch the inside of the cup. Capillary glucose: let alcohol dry, side of the fingertip, don't squeeze hard.", topics:["labs"]},
+ "Postoperative care":{focus:"VTE prevention: early ambulation, leg exercises, SCDs, anticoagulants, no pillows under knees. Evisceration: cover with sterile saline-moistened dressing, low Fowler's with knees bent, stay with the client.", topics:["postop"]},
+ "Preoperative care":{focus:"Report any NPO breach to the surgeon and anesthesia provider. Stop supplements that raise bleeding risk (garlic, ginger, ginkgo, ginseng, fish oil, vitamin E).", topics:["postop"]},
+ "Diagnostic procedures":{focus:"Before IV contrast: allergies, creatinine, metformin, pregnancy. Encourage fluids after.", topics:["labs"]},
+ "Fluid, electrolytes & thermoregulation":{focus:"Deficit: tachycardia, weak pulses, orthostatic hypotension, concentrated urine, weight loss. Hypokalemia: weakness, cramps, decreased bowel sounds, dysrhythmias. Fever: antipyretic, fluids, light covers, stop cooling if shivering.", topics:["neurofluid"]},
+ "Airway & suctioning":{focus:"Trach suction: hyperoxygenate, sterile technique, suction only on withdrawal, 10 seconds or less per pass, 100–150 mm Hg.", topics:["trach"]},
+ "Oxygen therapy & airway":{focus:"Nasal cannula 1–6 L/min; simple mask 5–8 L/min; nonrebreather 10–15 L/min with the bag staying inflated; Venturi for a precise concentration.", topics:["trach"]},
+ "Wound care & drains":{focus:"JP/Hemovac: empty when half full, measure, compress and close to restore suction. Drainage: sanguineous → serosanguineous → serous; purulent = infection.", topics:["wound"]},
+ "Recognize cues: postoperative pneumonia":{focus:"Compare with baseline: new confusion, fever, crackles, purulent sputum, falling SpO₂ after surgery point to a respiratory complication. Poor incentive spirometer use is a risk factor.", topics:["ncjmm","postop"]},
+ "Analyze cues: postoperative pneumonia":{focus:"Link fever, high WBC, crackles, sputum, and hypoxia into one explanation, and rule out hemorrhage and circulation problems with the findings that don't fit.", topics:["ncjmm","postop"]},
+ "Take actions: postoperative pneumonia":{focus:"Oxygen to the ordered target, HOB up, cough and deep breathing, incentive spirometer, cultures before antibiotics. No sedatives or restraints for hypoxic confusion.", topics:["ncjmm","postop"]},
+ "Recognize cues: fluid volume deficit":{focus:"Dry mucous membranes, slow skin recoil over the sternum, low dark urine, postural dizziness, and rapid weight loss (1 kg ≈ 1 L).", topics:["ncjmm","neurofluid"]},
+ "Analyze cues: fluid volume deficit":{focus:"Hemoconcentration: high Hct, high BUN with normal creatinine, high sodium, high urine specific gravity. Orthostatic hypotension plus confusion = fall risk.", topics:["ncjmm","neurofluid"]},
+ "Generate solutions: fluid volume deficit":{focus:"Dangle before standing and assist, contact precautions for possible C. difficile, daily weights, IV and oral fluids, no antidiarrheals until C. diff is ruled out.", topics:["ncjmm","neurofluid"]},
+ "Take actions: hypoglycemia":{focus:"Treat first. NPO or unable to swallow: IV dextrose or glucagon. Then recheck in 15 minutes, report, and teach once the client is stable.", topics:["ncjmm","inject"]},
+ "Evaluate outcomes: hypoglycemia":{focus:"Effective treatment: glucose above 70 mg/dL and symptoms (shakiness, sweating, confusion, tachycardia) resolved.", topics:["ncjmm","inject"]},
+ "Recognize cues: urosepsis":{focus:"Older adults: new confusion is often the first sign. Cloudy, foul urine, low output, fever, tachycardia, hypotension. A catheter bag on the floor is a CAUTI risk.", topics:["ncjmm","infection"]},
+ "Analyze cues: urosepsis":{focus:"Sepsis = infection + organ dysfunction (low BP, high lactate, confusion, low urine output). Name the source with the findings that support it.", topics:["ncjmm","infection"]},
+ "Take actions: urosepsis":{focus:"Sepsis bundle: cultures before antibiotics, antibiotics within 1 hr, 30 mL/kg crystalloid, remove the source, MAP 65 or higher.", topics:["ncjmm","infection"]},
+ "Recognize cues: opioid respiratory depression":{focus:"Risk factors: sleep apnea, first 24 hr after surgery, PCA by proxy. Cues: snoring, drifting off mid-sentence (POSS 3), pinpoint pupils, RR under 10.", topics:["ncjmm","pain"]},
+ "Take actions: opioid respiratory depression":{focus:"Stop the opioid, stimulate, support airway and oxygen, naloxone in small doses, notify provider, then teach the family about PCA by proxy.", topics:["ncjmm","pain"]},
+ "Evaluate outcomes: opioid respiratory depression":{focus:"Improvement: RR and depth normal, SpO₂ back to baseline, POSS 2 or lower. Naloxone wears off sooner than morphine, so keep monitoring.", topics:["ncjmm","pain"]},
+ "Analyze cues: diabetic foot ulcer":{focus:"Peripheral neuropathy (lost monofilament sensation) lets injuries go unnoticed. A1C reflects about 3 months of glucose; goal under 7%.", topics:["ncjmm","inject"]},
+ "Generate solutions: diabetic foot ulcer":{focus:"Priority outcomes address the most urgent actual problem and are specific, measurable, realistic, and time-bound.", topics:["ncjmm","skin"]},
+ "Evaluate outcomes: diabetic foot ulcer":{focus:"Diabetic foot teaching: daily checks with a mirror, socks and proper shoes, check inside shoes, no soaking or heating pads, report any injury, wear the offloading boot.", topics:["ncjmm","hygiene"]}
+};
+window.GLOSS = {
+ "LPN":"Licensed practical nurse: cares for stable clients under RN direction; can reinforce, not create, teaching.",
+ "AP":"Assistive personnel (nursing assistant): does routine tasks the RN delegates, such as vital signs on stable clients, hygiene, and ambulation.",
+ "AMA":"Against medical advice: a competent client leaving before the provider discharges them.",
+ "HIPAA":"Health Insurance Portability and Accountability Act: the federal law that protects the privacy of health information.",
+ "SpO₂":"Oxygen saturation measured by a pulse oximeter. Expected 95–100%.",
+ "PRN":"As needed (from Latin pro re nata).",
+ "SBAR":"Situation, Background, Assessment, Recommendation: a structured way to report about a client.",
+ "VTE":"Venous thromboembolism: a blood clot in a vein (DVT) that can travel to the lungs (PE).",
+ "SCDs":"Sequential compression devices: leg sleeves that inflate in turn to push blood out of the leg veins.",
+ "CAUTI":"Catheter-associated urinary tract infection.",
+ "PPE":"Personal protective equipment: gloves, gown, mask or respirator, goggles or face shield.",
+ "N95":"A fitted respirator mask that filters airborne particles; used for airborne precautions such as TB.",
+ "ADLs":"Activities of daily living: bathing, dressing, eating, toileting, moving around.",
+ "ORIF":"Open reduction and internal fixation: surgery to realign a broken bone and hold it with plates, screws, or pins.",
+ "PCA":"Patient-controlled analgesia: a pump that lets the client give themself a set dose of pain medicine, with a lockout to prevent overdose.",
+ "POSS":"Pasero Opioid-Induced Sedation Scale: S = asleep, easy to arouse; 1 awake; 2 slightly drowsy; 3 frequently drowsy, drifts off mid-conversation; 4 minimal or no response.",
+ "PAINAD":"Pain Assessment in Advanced Dementia: scores breathing, vocalization, facial expression, body language, and consolability.",
+ "MAP":"Mean arterial pressure: (systolic + 2 × diastolic) ÷ 3. Below 65 mm Hg means organs may not be perfused well.",
+ "A1C":"Hemoglobin A1C: average blood glucose over about 3 months.",
+ "INR":"International normalized ratio: measures clotting time; used to monitor warfarin.",
+ "WBC":"White blood cell count: rises with infection or inflammation.",
+ "BUN":"Blood urea nitrogen: a kidney and hydration marker; rises with dehydration.",
+ "Hct":"Hematocrit: the percentage of blood made up of red cells; rises with dehydration.",
+ "Hgb":"Hemoglobin: the oxygen-carrying protein in red blood cells.",
+ "TENS":"Transcutaneous electrical nerve stimulation: a small device that sends mild current through the skin to reduce pain.",
+ "neutropenia":"A low number of neutrophils (a type of white blood cell), which raises infection risk.",
+ "atelectasis":"Collapse of alveoli (air sacs) in part of the lung, common after surgery with shallow breathing.",
+ "orthostatic hypotension":"A drop in blood pressure when standing (20 mm Hg systolic or 10 diastolic) that can cause dizziness and falls.",
+ "dysphagia":"Difficulty swallowing.",
+ "presbycusis":"Age-related hearing loss, starting with high-pitched sounds.",
+ "presbyopia":"Age-related loss of near vision because the lens stiffens.",
+ "evisceration":"Abdominal organs coming out through a separated surgical incision.",
+ "dehiscence":"Separation of the layers of a surgical wound.",
+ "hemoconcentration":"Blood that is more concentrated than normal because water has been lost, so Hct, sodium, and BUN rise.",
+ "sepsis":"A life-threatening body-wide response to infection that harms organs.",
+ "Cheyne-Stokes":"A breathing pattern of deep breaths that get shallower, then a pause (apnea), repeating.",
+ "mottled":"Blotchy purple or blue skin from poor circulation.",
+ "naloxone":"An opioid antagonist that reverses opioid sedation and respiratory depression.",
+ "hypoxia":"Too little oxygen reaching the tissues.",
+ "tachycardia":"Heart rate over 100/min.",
+ "leukocytosis":"A high white blood cell count.",
+ "peripheral neuropathy":"Nerve damage, often from diabetes, that causes numbness or tingling, usually in the feet.",
+ "thoracentesis":"Removing fluid from the space around the lungs with a needle.",
+ "Braden":"Braden Scale: a pressure injury risk score from 6 to 23; lower means higher risk, 18 or less is at risk.",
+ "Erikson":"Psychologist who described 8 stages of psychosocial development across the lifespan.",
+ "Piaget":"Psychologist who described stages of cognitive development in children.",
+ "kosher":"Food prepared according to Jewish dietary laws.",
+ "thyroidectomy":"Surgical removal of all or part of the thyroid gland.",
+ "Jackson-Pratt":"A closed-suction wound drain with a squeezable bulb.",
+ "Clostridioides difficile":"A spore-forming bacterium that causes severe diarrhea; spores are killed by soap-and-water friction, not alcohol.",
+ "midazolam":"A short-acting IV benzodiazepine sedative.",
+ "enoxaparin":"A low-molecular-weight heparin injected SubQ to prevent clots.",
+ "metformin":"An oral diabetes medication; held around IV contrast when kidney function is poor because of lactic acidosis risk.",
+ "lactate":"A blood marker of poor tissue perfusion; high in sepsis and shock.",
+ "Valsalva":"Bearing down against a closed airway, which raises chest pressure.",
+ "Trendelenburg":"Lying flat with the head lower than the feet."
+};
+
+window.CASES = window.CASES || {};
+window.CASES.A1 = [
+ ["Nurses' Notes","Day 2 after an open reduction and internal fixation (ORIF) of the left hip. 78-year-old client, alert and oriented ×3 on admission.\n0800: Client is picking at the bed linens and asks the nurse why “the hotel” has bars on the bed. Oriented to self only. Breath sounds diminished in the right base with crackles. Productive cough with thick yellow sputum. Has used the incentive spirometer twice since surgery per flow sheet. Dressing to left hip dry and intact. Left foot warm, pedal pulse 2+, cap refill less than 3 seconds."],
+ ["Vital Signs","Post-op day 1, 2000: T 37.2 °C (99 °F), HR 88/min, RR 18/min, BP 132/78 mm Hg, SpO₂ 96% on room air.\nPost-op day 2, 0800: T 38.6 °C (101.5 °F), HR 112/min, RR 26/min, BP 118/70 mm Hg, SpO₂ 89% on room air."],
+ ["Diagnostic Results","WBC 15,800/mm³ (normal 5,000–10,000)\nHgb 12.4 g/dL (normal female 12–16, male 14–18)\nGlucose 108 mg/dL (normal 70–99)"],
+ ["Provider Orders","Oxygen to keep SpO₂ 92% or higher. Chest x-ray. Sputum culture. Acetaminophen 650 mg PO every 6 hr PRN fever. Incentive spirometer 10 times/hr while awake."]
+];
+window.CASES.A2 = [
+ ["Nurses' Notes","84-year-old client admitted from home with 4 days of watery diarrhea and poor oral intake. Lives alone. Daughter reports the client “has been sleepy and not making sense since yesterday.”\nAssessment: Oriented to person only. Oral mucous membranes dry and sticky. Skin tenting on the sternum lasts 4 seconds. Voided 90 mL dark amber urine in the last 6 hr. Reports lightheadedness when sitting up. Lungs clear. Weight 54 kg (baseline 57 kg 1 week ago)."],
+ ["Vital Signs","Lying: BP 108/64 mm Hg, HR 98/min. Standing (1 min): BP 86/52 mm Hg, HR 122/min, client reports dizziness.\nT 37.4 °C (99.3 °F), RR 20/min, SpO₂ 96% on room air."],
+ ["Diagnostic Results","Sodium 149 mEq/L (normal 135–145)\nPotassium 3.3 mEq/L (normal 3.5–5.0)\nBUN 34 mg/dL (normal 10–20)\nCreatinine 1.1 mg/dL (normal 0.6–1.2)\nHct 51% (normal female 37–47%, male 42–52%)\nUrine specific gravity 1.034 (normal 1.005–1.030)"],
+ ["Provider Orders","0.9% sodium chloride 1,000 mL IV at 125 mL/hr. Stool for Clostridioides difficile toxin. Strict I&O. Daily weight. Fall precautions."]
+];
+window.CASES.A3 = [
+ ["Nurses' Notes","52-year-old client with type 1 diabetes, NPO since midnight for a laparoscopic cholecystectomy scheduled at 1100.\n0715: Client took the usual full dose of insulin glargine at home last night and lispro this morning “out of habit.”\n0840: Client is diaphoretic and shaky, says “my heart is racing,” and is slow to answer questions. Skin cool and clammy."],
+ ["Vital Signs","0700: HR 78/min, BP 128/80 mm Hg, RR 16/min.\n0840: HR 116/min, BP 138/84 mm Hg, RR 20/min, SpO₂ 98% on room air."],
+ ["Diagnostic Results","0700 capillary glucose 96 mg/dL (normal 70–99)\n0842 capillary glucose 52 mg/dL (normal 70–99)"],
+ ["Provider Orders","NPO. Hypoglycemia protocol: if glucose less than 70 mg/dL and client NPO or unable to swallow safely, give dextrose 50% 25 mL IV push; recheck glucose in 15 min. Notify surgeon of any glucose less than 70 mg/dL."]
+];
+
+window.EXAMS = window.EXAMS || [];
+window.EXAMS.push({id:1, qs:[
+/* ===== MANAGEMENT OF CARE (9) ===== */
+{t:'mc',s:'mgmt',tp:'Delegation & assignment',d:2,
+q:"A nurse is working with a licensed practical nurse (LPN). Which task should the nurse assign to the LPN?",
+o:[["Completing the admission assessment for a client transferred from the emergency department","Initial and admission assessments need RN judgment. The LPN can collect data but not complete the admission assessment."],
+["+Reinforcing teaching on a low-sodium diet for a client who has heart failure","Correct. The RN creates the teaching plan, and the LPN can reinforce teaching that has already been given."],
+["Developing the discharge teaching plan for a client going home with a new colostomy","Planning teaching is an RN responsibility."],
+["Evaluating whether a client's pain improved 30 minutes after IV morphine","Evaluating a client's response, especially to an IV opioid, stays with the RN."]],
+k:"LPN: stable clients, data collection, reinforcing teaching, most oral and injectable meds. RN: initial assessment, teaching plans, evaluation, unstable clients."},
+
+{t:'mc',s:'mgmt',tp:'Prioritizing care',d:2,
+q:"A nurse receives change-of-shift report on four clients. Which client should the nurse assess first?",
+o:[["A client who has a urinary tract infection and new urinary frequency","Frequency is expected with a UTI and is not a threat to airway or breathing."],
+["A client who is 1 day postoperative and rates incisional pain 6 on a scale of 0 to 10","Pain needs attention soon, but it is expected after surgery and is not a physiological emergency."],
+["+A client who has pneumonia and is newly restless and picking at the sheets, with an SpO₂ of 87%","Correct. New restlessness with a low SpO₂ suggests hypoxia, an airway and breathing problem that comes first."],
+["A client who has diabetes and is due for a scheduled glucose check before breakfast","A routine scheduled check can wait a few minutes for the unstable client."]],
+k:"Prioritize airway, breathing, circulation, then acute over chronic and unexpected over expected. Restlessness can be the first sign of hypoxia."},
+
+{t:'mc',s:'mgmt',tp:'Confidentiality & HIPAA',d:1,
+q:"A nurse is in the cafeteria when a coworker from another unit asks about the condition of a mutual friend who was admitted last night. Which response should the nurse make?",
+o:[["“I'll check the chart when I get back and let you know at lunch.”","Accessing a record without a care-related reason violates HIPAA, even for a friend."],
+["“She's doing okay, but please don't tell anyone I told you.”","Sharing any health information without the client's permission is a breach of confidentiality."],
+["“You can look her up in the system yourself, since you're an employee here and have a login.”","Employees can access only the records of clients they care for."],
+["+“I can't share any client information. You could ask her yourself.”","Correct. The nurse protects the client's privacy and redirects the coworker to the client."]],
+k:"HIPAA: share only with people directly involved in the client's care, and only what they need. Never discuss clients in public areas."},
+
+{t:'mc',s:'mgmt',tp:'Legal & ethical practice',d:2,
+q:"A client who has chest pain tells the nurse, “I'm leaving. I don't want to stay here anymore.” Which action should the nurse take first?",
+o:[["Tell the client that security will be called if they try to leave","Threatening or preventing a competent adult from leaving can be false imprisonment."],
+["+Ask the client what is making them want to leave and notify the provider","Correct. The nurse explores the reason, explains the risks, and notifies the provider, who discusses the risks of leaving against medical advice (AMA)."],
+["Have the client sign the against-medical-advice form and remove the IV","The form comes after the provider talks with the client about risks, and the nurse first explores why the client wants to leave."],
+["Document that the client is leaving against medical advice and let the client go","Documentation comes after the client actually leaves and after the risks were explained."]],
+k:"Leaving AMA: competent adults have the right to leave. Explore reasons, notify the provider, explain risks, have the client sign the AMA form, document. Never physically stop them."},
+
+{t:'mc',s:'mgmt',tp:'Informed consent',d:2,
+q:"A nurse is preparing a client for surgery and finds that the consent form has not been signed. The client received IV midazolam 20 minutes ago. Which action should the nurse take?",
+o:[["Have the client sign the form now, since the medication was a low dose","A client under the effect of a sedative cannot give valid informed consent."],
+["Ask the client's adult son, who is in the waiting room, to sign the form","A competent adult client consents for themself. Family signs only when the client is not competent and is the legal representative."],
+["+Notify the surgeon that the consent form was not signed before sedation","Correct. The consent is not valid after sedation. The surgeon must be informed so the procedure can be delayed or another legal process followed."],
+["Sign the form as a witness and note that the client agreed verbally earlier","The nurse cannot sign for the client, and verbal agreement before sedation does not replace written consent."]],
+k:"Valid consent needs a competent client, full disclosure by the provider, and voluntary agreement before any sedating medication."},
+
+{t:'sata',s:'mgmt',tp:'Discharge planning & referrals',d:2,
+q:"A nurse is planning discharge for an older adult client who lives alone and had a stroke with right-sided weakness and difficulty swallowing. Which referrals should the nurse anticipate? Select all that apply.",
+o:[["+Speech-language pathologist","Correct. Speech therapy evaluates swallowing and teaches safe swallowing strategies."],
+["+Physical therapist","Correct. PT works on gait, strength, transfers, and mobility aids."],
+["+Occupational therapist","Correct. OT helps the client relearn activities of daily living such as dressing and eating."],
+["Respiratory therapist for home ventilator setup","Nothing in this client's situation indicates a need for ventilator support."],
+["+Home health nursing or social services to plan for support at home","Correct. The client lives alone, so the team arranges home support and services."]],
+k:"Discharge planning starts at admission. Match each problem to the right discipline: swallowing → speech, mobility → PT, ADLs → OT, home support → case management or social work."},
+
+{t:'mc',s:'mgmt',tp:'Legal & ethical practice',d:1,
+q:"A nurse tells a client the truth about a medication error rather than hiding it. Which ethical principle is the nurse demonstrating?",
+o:[["Fidelity","Fidelity is keeping promises and commitments."],
+["+Veracity","Correct. Veracity is telling the truth."],
+["Nonmaleficence","Nonmaleficence is avoiding harm."],
+["Justice","Justice is treating all clients fairly and distributing resources equitably."]],
+k:"Autonomy (self-determination), beneficence (do good), nonmaleficence (do no harm), justice (fairness), fidelity (keep promises), veracity (truth)."},
+
+{t:'sata',s:'mgmt',tp:'Legal & ethical practice',d:2,
+q:"A nurse finds a client's IV pump running at 250 mL/hr instead of the prescribed 25 mL/hr. After assessing the client and notifying the provider, the nurse completes an incident report. Which information belongs in the incident report? Select all that apply.",
+o:[["+The time the error was found and the rate the pump was running","Correct. The report gives objective facts: what happened and when."],
+["+The client's assessment findings and the actions taken","Correct. Objective findings and interventions are included."],
+["+The name of the provider who was notified","Correct. Who was notified and when is part of the facts."],
+["A statement that the night nurse was careless when programming the pump","Incident reports state facts and do not assign blame or give opinions."],
+["A note in the client's medical record that an incident report was completed","The incident report is a risk-management document and is never mentioned in the medical record."]],
+k:"Incident reports: objective facts, client condition, actions, who was notified. No blame, no opinions, not copied into or mentioned in the chart."},
+
+{t:'mc',s:'mgmt',tp:'Prioritizing care',d:3,
+q:"A nurse is planning care for a client who is 1 day postoperative after a bowel resection. Using Maslow's hierarchy of needs, which client problem is the priority?",
+o:[["Anxiety about being away from work for 6 weeks","Psychosocial needs come after physiological ones."],
+["Risk for disturbed body image related to the abdominal incision","Self-esteem needs are a higher level on Maslow's hierarchy."],
+["Lack of knowledge about the new low-residue diet","Learning needs are important but not before physiological needs."],
+["+Shallow, guarded breathing because coughing and deep breaths hurt the incision","Correct. Shallow breathing threatens oxygenation, a physiological need, and can lead to atelectasis."]],
+k:"Maslow: physiological (airway, breathing, circulation) → safety → love and belonging → self-esteem → self-actualization. Actual problems usually come before risk problems."},
+
+/* ===== SAFETY & INFECTION CONTROL (10) ===== */
+{t:'sata',s:'safety',tp:'Hand hygiene & asepsis',d:1,
+q:"A nurse is teaching a group of assistive personnel about hand hygiene. In which situations should they wash with soap and water instead of using an alcohol-based hand rub? Select all that apply.",
+o:[["+When hands are visibly soiled","Correct. Alcohol rub does not remove visible dirt or body fluids."],
+["+After caring for a client who has diarrhea from Clostridioides difficile","Correct. Alcohol does not kill C. difficile spores, so friction with soap and water is needed."],
+["Before taking a stable client's blood pressure","Alcohol-based hand rub is appropriate before routine contact when hands are not soiled."],
+["+Before eating and after using the restroom","Correct. Soap and water is used before eating and after toileting."],
+["After removing gloves when hands look clean","Alcohol rub is fine when hands are not visibly soiled and no spore-forming organism is involved."]],
+k:"Soap and water: visible soil, spores (C. diff), before eating, after the restroom. Wash at least 15–20 seconds. Otherwise, alcohol rub until hands are dry."},
+
+{t:'sata',s:'safety',tp:'Hand hygiene & asepsis',d:2,
+q:"A nurse is setting up a sterile field for a dressing change. Which actions maintain sterile technique? Select all that apply.",
+o:[["+Keeping the sterile field above waist level and in view at all times","Correct. Anything below the waist or out of sight is considered contaminated."],
+["+Treating a 1-inch (2.5-cm) border around the edge of the field as contaminated","Correct. The outer 1-inch border is not sterile."],
+["Reaching across the sterile field to place supplies on the far side","Reaching over the field can drop contaminants onto it."],
+["+Opening the first flap of a sterile package away from the body","Correct. The first flap opens away so the nurse does not reach over the sterile contents."],
+["Pouring sterile saline with the bottle cap lip touching the sterile container","The bottle must not touch the sterile container. Pour from a few inches above."]],
+k:"Sterile rules: above the waist, in sight, 1-inch border is contaminated, don't reach across, sterile touches only sterile, if in doubt it's contaminated."},
+
+{t:'ord',s:'safety',tp:'Fire & equipment safety',d:1,
+q:"A nurse discovers a small fire in a client's room. In what order should the nurse take the following actions? (Place the first action at the top.)",
+o:[["Move the client out of the room away from the fire","R: Rescue the client in immediate danger first."],
+["Pull the fire alarm and report the location","A: Alarm. Activate the alarm and call the facility code."],
+["Close the door to the room","C: Contain the fire by closing doors and windows."],
+["Use an extinguisher if the fire is small and the nurse is trained","E: Extinguish (or Evacuate) only after the first three steps."]],
+k:"RACE: Rescue, Alarm, Contain, Extinguish. Extinguisher use is PASS: Pull the pin, Aim at the base, Squeeze, Sweep."},
+
+{t:'sata',s:'safety',tp:'Seizure precautions',d:2,
+q:"A nurse is admitting a client who has a history of generalized tonic-clonic seizures. Which seizure precautions should the nurse put in place? Select all that apply.",
+o:[["+Oxygen and suction equipment ready at the bedside","Correct. Suction clears secretions and oxygen supports breathing after a seizure."],
+["+Bed in the lowest position with padded side rails","Correct. A low bed and padded rails reduce injury."],
+["A padded tongue blade taped to the head of the bed","Nothing goes in the client's mouth during a seizure. It can break teeth or block the airway."],
+["+Intravenous access in place","Correct. IV access allows fast administration of antiseizure medication."],
+["Wrist restraints applied while the client sleeps","Restraints can cause injury during a seizure and are not a seizure precaution."]],
+k:"Seizure precautions: suction, oxygen, low bed, padded rails, IV access. During a seizure: side-lying, protect the head, time it, loosen clothing, nothing in the mouth."},
+
+{t:'mc',s:'safety',tp:'Restraints & alternatives',d:2,
+q:"An older adult client who is confused keeps pulling at an IV catheter. Which action should the nurse take first?",
+o:[["Request a prescription for soft bilateral wrist restraints to protect the IV line","Restraints are a last resort after less restrictive measures fail."],
+["Give the PRN lorazepam that is prescribed for anxiety and agitation at night","A chemical restraint is also a last resort and can worsen confusion in older adults."],
+["+Cover the IV site with a sleeve and give the client something to hold","Correct. Hiding the device and offering a distraction is a less restrictive alternative to try first."],
+["Remove the IV and ask the provider to change all medications to oral","The IV may still be needed. The nurse first tries simple alternatives that protect the line."]],
+k:"Restraint alternatives first: hide lines, distraction (busy apron, rolled washcloth), frequent rounding, family at bedside, bed or chair alarm, room near the station."},
+
+{t:'ord',s:'safety',tp:'Isolation & PPE',d:2,
+q:"A nurse is leaving the room of a client on contact and droplet precautions. In what order should the nurse remove personal protective equipment? (Place the first step at the top.)",
+o:[["Gloves","Gloves are the most contaminated, so they come off first."],
+["Goggles or face shield","The eye protection is removed by the headband or earpieces next."],
+["Gown","The gown is untied and rolled inside out, away from the body."],
+["Mask","The mask is removed last by the ties or ear loops, then hand hygiene is performed."]],
+k:"Doffing order: gloves → goggles/face shield → gown → mask or respirator → hand hygiene. (Donning is the reverse: gown → mask → goggles → gloves.)"},
+
+{t:'mc',s:'safety',tp:'Isolation & PPE',d:2,
+q:"A nurse is caring for a client who has an absolute neutrophil count of 400/mm³ (normal 2,200–7,700) after chemotherapy. Which action should the nurse include in the plan of care?",
+o:[["Place a vase of fresh flowers in the room to improve the client's mood","Fresh flowers and plants can carry bacteria and fungi and are not allowed in a protective environment."],
+["+Assign a private room and screen every visitor for signs of illness before entering the room","Correct. A client with severe neutropenia needs protective precautions: private room, strict hand hygiene, and no sick visitors."],
+["Encourage fresh raw fruit and salads at every meal to boost the client's immune function","Raw fruits and vegetables can carry organisms. A low-microbial diet is usually ordered."],
+["Have the client wear an N95 respirator at all times in the room","The client wears a mask when leaving the room. An N95 in the room is not part of protective precautions."]],
+k:"Protective environment (neutropenia): private room, positive-pressure airflow if available, hand hygiene, no flowers or plants, no sick visitors, mask when outside the room."},
+
+{t:'mc',s:'safety',tp:'Occupational safety',d:1,
+q:"A nurse sticks their finger with a used needle after giving an injection. Which action should the nurse take first?",
+o:[["Report the exposure to the employee health department","Reporting is required, but first aid comes first."],
+["+Wash the puncture site right away with soap and running water","Correct. Immediate first aid is washing the site with soap and water."],
+["Squeeze the site firmly to force out as much blood as possible","Squeezing or milking the wound is not recommended and may damage tissue."],
+["Ask the client to consent to HIV and hepatitis testing","Source testing follows the facility protocol after first aid and reporting."]],
+k:"Needlestick: wash with soap and water → report to supervisor and employee health → follow-up testing and post-exposure prophylaxis (ideally within hours). Prevent: never recap, use safety devices, sharps container."},
+
+{t:'mc',s:'safety',tp:'Fire & equipment safety',d:1,
+q:"A nurse notices that the power cord on a client's electric bed is frayed. Which action should the nurse take?",
+o:[["Wrap the frayed area with tape and continue using the bed","Tape does not make a damaged cord safe and can still cause shock or fire."],
+["Unplug the bed only when the client is out of it","Damaged equipment must be removed from use right away."],
+["+Remove the bed from service, tag it, and report it to maintenance","Correct. Damaged electrical equipment is taken out of use, labeled, and reported."],
+["Plug the bed into an extension cord to keep it away from the client","Extension cords are a fire and trip hazard and do not fix the damaged cord."]],
+k:"Electrical safety: use three-prong grounded plugs, no extension cords, inspect cords, remove and tag damaged equipment, never unplug by pulling the cord."},
+
+{t:'sata',s:'safety',tp:'Home safety across the lifespan',d:2,
+q:"A nurse is teaching the parents of a 9-month-old infant about home safety. Which instructions should the nurse include? Select all that apply.",
+o:[["+Keep the car seat rear-facing in the back seat","Correct. Children ride rear-facing as long as possible, at least until about age 2."],
+["+Set the water heater to 120 °F (49 °C) or lower","Correct. A lower water heater temperature prevents scald burns."],
+["Place the crib next to the window so the infant can see outside","Window cords are a strangulation risk and cribs belong away from windows."],
+["+Install gates at the top and bottom of stairs","Correct. Infants begin to crawl and pull up, so gates prevent falls."],
+["Give the infant small pieces of hot dog to practice self-feeding","Round foods like hot dogs and grapes are choking hazards unless cut lengthwise into small pieces."]],
+k:"Infant safety: back to sleep, rear-facing car seat, water heater 120 °F or lower, stair gates, outlet covers, no small round foods, poison control number posted."},
+
+/* ===== HEALTH PROMOTION (6) ===== */
+{t:'mc',s:'health',tp:'Growth & development',d:2,
+q:"A nurse is caring for a 78-year-old client who is reviewing their life with the nurse and says, “I'm proud of my family and the work I did.” According to Erikson, which developmental task is the client achieving?",
+o:[["Generativity vs. stagnation","Generativity is the middle-adult task of guiding the next generation."],
+["Intimacy vs. isolation","Intimacy is the young-adult task of forming close relationships."],
+["+Integrity vs. despair","Correct. Older adults review their lives and find meaning and acceptance."],
+["Identity vs. role confusion","Identity is the adolescent task of forming a sense of self."]],
+k:"Erikson: infant trust, toddler autonomy, preschool initiative, school-age industry, teen identity, young adult intimacy, middle adult generativity, older adult integrity."},
+
+{t:'mc',s:'health',tp:'Growth & development',d:1,
+q:"A nurse is teaching the parent of a 4-month-old infant about nutrition. Which statement by the parent indicates understanding?",
+o:[["“I can switch to whole cow's milk once my baby is 6 months old.”","Cow's milk is not given before 12 months because it lacks iron and is hard on the kidneys."],
+["“I'll add rice cereal to the bottle so my baby sleeps longer.”","Cereal in a bottle is a choking risk and does not help infants sleep."],
+["“I'll put a little honey on my baby's pacifier to soothe them when they're teething.”","Honey is avoided before 12 months because of the risk of infant botulism."],
+["+“I'll start iron-fortified cereal at about 6 months.”","Correct. Solid foods start around 6 months, one new food at a time."]],
+k:"Infant nutrition: breast milk or formula only to about 6 months, then solids one at a time. No cow's milk or honey before 12 months."},
+
+{t:'mc',s:'health',tp:'Screening & immunizations',d:2,
+q:"A nurse is reviewing health screening with a 46-year-old client who has no family history of colon cancer. Which recommendation should the nurse give?",
+o:[["Colorectal screening can wait until age 60","Average-risk adults begin colorectal screening at age 45."],
+["+Begin colorectal cancer screening now, at age 46, even without symptoms","Correct. Current guidelines recommend average-risk adults start colorectal screening at 45."],
+["Colorectal screening is needed only if blood is seen in the stool","Screening is done for people with no symptoms. Blood in the stool needs a diagnostic workup."],
+["A yearly chest x-ray is the most important screening at this age","Chest x-rays are not recommended for routine cancer screening."]],
+k:"Adult screening highlights: colorectal from 45, mammogram every 1–2 yr from 40–50 depending on guideline, Pap/HPV 21–65, BP and lipids regularly, pneumococcal vaccine at 65, flu vaccine yearly."},
+
+{t:'mc',s:'health',tp:'Client teaching',d:2,
+q:"A nurse is teaching a client how to walk with crutches. This teaching addresses which domain of learning?",
+o:[["Cognitive","Cognitive learning is knowledge, such as understanding why crutches are needed."],
+["Affective","Affective learning involves attitudes, values, and feelings."],
+["+Psychomotor","Correct. Psychomotor learning is a physical skill, best taught by demonstration and return demonstration."],
+["Developmental","Development is not one of the three domains of learning."]],
+k:"Cognitive = knowledge (lecture, reading). Affective = feelings and values (discussion, role-play). Psychomotor = skills (demonstration, return demonstration)."},
+
+{t:'mc',s:'health',tp:'Client teaching',d:2,
+q:"A nurse has finished teaching a client who has limited health literacy about a new medication. Which method should the nurse use to check understanding?",
+o:[["Ask, “Do you understand how to take this medicine?”","A yes-or-no question does not show what the client actually understands."],
+["Give the client a detailed pamphlet and a list of websites to read at home later","Written material alone is not enough when health literacy is limited and does not check understanding."],
+["+Ask the client to explain how they'll take it","Correct. The teach-back method shows what the client understood and what needs re-teaching."],
+["Have the client sign the discharge instructions to confirm they were reviewed","A signature shows receipt, not understanding."]],
+k:"Teach-back: “Tell me in your own words…” Use plain language, short sessions, pictures, and the most important points first."},
+
+{t:'ord',s:'health',tp:'Physical assessment',d:2,
+q:"A nurse is preparing to assess a client's abdomen. In what order should the nurse perform the assessment techniques? (Place the first technique at the top.)",
+o:[["Inspection","The nurse always begins by looking."],
+["Auscultation","For the abdomen, listen before touching so palpation does not change bowel sounds."],
+["Percussion","Percussion follows auscultation."],
+["Palpation","Palpation is last, and painful areas are palpated last of all."]],
+k:"Abdomen: inspect → auscultate → percuss → palpate. Every other system: inspect → palpate → percuss → auscultate."},
+
+/* ===== PSYCHOSOCIAL (4) ===== */
+{t:'mc',s:'psych',tp:'Therapeutic communication',d:2,
+q:"A client who is scheduled for surgery in the morning says, “I'm scared I won't wake up.” Which response by the nurse is therapeutic?",
+o:[["“Your surgeon has done this procedure hundreds of times, so there's nothing to worry about.”","This gives false reassurance and shuts down the client's feelings."],
+["+“You're worried about the anesthesia. Tell me more about that.”","Correct. Reflecting the feeling and asking an open-ended question invites the client to share."],
+["“Why do you think you won't wake up?”","“Why” questions can sound judgmental and make clients defensive."],
+["“Try not to think about it. Let's talk about something else.”","Changing the subject dismisses the client's concern."]],
+k:"Therapeutic: open-ended questions, reflection, restating, silence, clarifying. Nontherapeutic: false reassurance, “why” questions, changing the subject, giving advice, approving or disapproving."},
+
+{t:'mc',s:'psych',tp:'Grief, loss & end of life',d:1,
+q:"A client who has terminal cancer tells the nurse, “If I can just make it to my granddaughter's wedding in June, I'll be ready to go.” Which stage of grief is the client showing?",
+o:[["Denial","Denial is refusing to believe the diagnosis."],
+["Anger","Anger is directed at others, God, or the situation."],
+["+Bargaining","Correct. Bargaining is trying to make a deal for more time."],
+["Acceptance","Acceptance is coming to terms with death, without conditions."]],
+k:"Kübler-Ross: denial, anger, bargaining, depression, acceptance. People move back and forth between stages."},
+
+{t:'sata',s:'psych',tp:'Grief, loss & end of life',d:2,
+q:"A nurse is performing postmortem care for a client who died in the hospital. No autopsy is planned. Which actions should the nurse take? Select all that apply.",
+o:[["+Place the body supine with a pillow under the head","Correct. A pillow keeps blood from pooling in the face and discoloring it."],
+["+Remove tubes and lines per facility policy","Correct. When no autopsy is planned, tubes are removed per policy."],
+["Tie the wrists and ankles tightly together","Tight ties can bruise the skin. Wrists are padded and loosely secured if at all."],
+["+Ask the family if they want to see the body before it is moved","Correct. Families are offered time with the client in a clean, private room."],
+["Close the eyes by taping the eyelids with adhesive tape","Eyes are closed gently, and a moist cotton ball may be used, not adhesive tape."]],
+k:"Postmortem care: supine with pillow, close eyes and mouth, dentures in, remove tubes if no autopsy, clean body, ID tags, give the family time, respect cultural practices."},
+
+{t:'mc',s:'psych',tp:'Cultural & spiritual care',d:2,
+q:"A nurse is admitting a client who speaks only Vietnamese. The client's 12-year-old grandson speaks English and offers to translate. Which action should the nurse take?",
+o:[["Let the grandson translate, since he knows the client best","Children and family should not interpret. They may filter information, and sensitive topics are inappropriate for a child."],
+["+Use a qualified medical interpreter","Correct. A trained interpreter protects accuracy and confidentiality."],
+["Speak slowly and loudly in English while using gestures and pictures to explain","The client does not speak English. Volume does not improve understanding."],
+["Ask another nurse who took Vietnamese in high school to help","Only qualified interpreters are used for health information."]],
+k:"Interpreters: use a qualified medical interpreter. Speak to the client, not the interpreter. Never use children or family for health information."},
+
+/* ===== BASIC CARE & COMFORT (8) ===== */
+{t:'sata',s:'comfort',tp:'Sleep & rest',d:1,
+q:"A client tells the nurse that they have trouble falling asleep at night. Which instructions should the nurse include in teaching? Select all that apply.",
+o:[["+Go to bed and wake up at the same time every day","Correct. A regular schedule supports the body's sleep rhythm."],
+["+Avoid caffeine in the late afternoon and evening","Correct. Caffeine is a stimulant that can last for hours."],
+["Have a glass of wine to relax before bed","Alcohol may cause drowsiness but disrupts sleep later in the night."],
+["+Get out of bed and do a quiet activity if unable to fall asleep after about 20 minutes","Correct. This keeps the bed linked with sleep, not with lying awake."],
+["Take a long nap in the afternoon to make up for lost sleep","Long daytime naps make it harder to fall asleep at night."]],
+k:"Sleep hygiene: regular schedule, dark quiet cool room, no screens before bed, limit caffeine, alcohol, and nicotine, exercise earlier in the day, short naps only."},
+
+{t:'mc',s:'comfort',tp:'Hygiene',d:2,
+q:"A nurse is providing oral care to a client who is unconscious. Which action should the nurse take?",
+o:[["Place the client supine with the head of the bed flat","Supine and flat increases the risk of aspiration."],
+["+Position the client side-lying","Correct. Side-lying lets fluid drain out of the mouth and lowers the risk of aspiration."],
+["Use a large amount of water to rinse the mouth thoroughly","Large amounts of fluid can be aspirated. Use a small amount with suction."],
+["Use gloved fingers to gently hold the client's mouth open during care","Fingers can be bitten. Use a padded tongue blade or bite block."]],
+k:"Oral care for an unconscious client: side-lying, suction ready, small amount of fluid, soft toothbrush or swab, padded tongue blade, never fingers."},
+
+{t:'mc',s:'comfort',tp:'Hygiene',d:2,
+q:"A nurse is teaching foot care to a client who has diabetes mellitus. Which statement by the client indicates understanding?",
+o:[["“I'll soak my feet in hot water every evening to keep them soft and clean.”","Soaking dries the skin, and reduced sensation can cause burns from hot water."],
+["“I'll cut my toenails in a curved shape to match my toes.”","Nails are cut straight across to prevent ingrown toenails."],
+["+“I'll check my feet every day, using a mirror to see the bottoms of my feet.”","Correct. Daily inspection finds injuries early when sensation is reduced."],
+["“I'll put lotion between my toes to keep the skin soft.”","Moisture between the toes promotes fungal infection. Lotion goes on the tops and bottoms only."]],
+k:"Diabetic foot care: inspect daily, wash in lukewarm water and dry between toes, lotion but not between toes, cut nails straight across, never barefoot, well-fitting shoes."},
+
+{t:'mc',s:'comfort',tp:'Positioning & mobility',d:2,
+q:"A nurse is teaching a client who has weakness in the right leg to use a cane. Which instruction should the nurse give?",
+o:[["“Hold the cane in your right hand so it supports the weak side.”","The cane goes on the strong side to support the weak leg."],
+["+“Hold the cane in your left hand.”","Correct. The cane is held on the stronger side and moves forward with the weaker leg."],
+["“Move your left leg forward first, followed by the cane.”","The cane and weak leg move together, then the strong leg follows."],
+["“Keep the cane about 15 inches to the side of your foot.”","The cane tip is placed about 6 inches (15 cm) to the side of the foot."]],
+k:"Cane: hold on the strong side, elbow flexed 15–30°, advance cane and weak leg together, then the strong leg. Stairs: up with the good, down with the bad."},
+
+{t:'mc',s:'comfort',tp:'Pain & comfort measures',d:2,
+q:"A nurse is applying a cold pack to a client's sprained ankle. Which action should the nurse take?",
+o:[["Leave the cold pack in place until the swelling goes down","Prolonged cold causes rebound vasodilation and can damage tissue."],
+["Place the cold pack directly on the skin for the best effect","Direct contact can cause frostbite injury to the skin."],
+["Apply a heating pad between cold treatments to improve comfort","Heat increases swelling in an acute injury, usually in the first 24–48 hr."],
+["+Apply the pack over a cloth cover for no more than 20 minutes","Correct. A barrier protects the skin, and limiting time to 20 minutes prevents rebound vasodilation and injury."]],
+k:"Cold: first 24–48 hr, cloth barrier, 15–20 min. Heat: after acute swelling, check skin often. Check skin and sensation frequently with either."},
+
+{t:'sata',s:'comfort',tp:'Pain & comfort measures',d:1,
+q:"A nurse is planning nonpharmacological pain relief for a client who has chronic low back pain. Which interventions should the nurse include? Select all that apply.",
+o:[["+Guided imagery","Correct. Imagery focuses attention away from pain."],
+["+Massage","Correct. Massage relaxes muscles and stimulates large nerve fibers that can block pain signals."],
+["+Transcutaneous electrical nerve stimulation (TENS)","Correct. TENS uses mild electrical current to reduce pain."],
+["Placebo injections","Placebos are deceptive and are not used for pain management."],
+["Bed rest for several weeks","Prolonged bed rest weakens muscles and worsens back pain."]],
+k:"Nonpharmacological pain relief: distraction, imagery, relaxation, massage, TENS, heat or cold, positioning, music. They add to medication, not replace it."},
+
+{t:'sata',s:'comfort',tp:'Urinary elimination',d:2,
+q:"A nurse is caring for a client who has an indwelling urinary catheter. Which actions help prevent a catheter-associated urinary tract infection (CAUTI)? Select all that apply.",
+o:[["+Keep the drainage bag below the level of the bladder","Correct. This prevents backflow of urine into the bladder."],
+["+Secure the catheter to the client's thigh","Correct. Securing prevents tugging and movement that bring bacteria into the urethra."],
+["Disconnect the tubing to collect a urine specimen","Opening the closed system lets bacteria in. Use the sampling port."],
+["+Clean the perineum and catheter with soap and water daily","Correct. Routine perineal hygiene lowers bacterial load."],
+["Irrigate the catheter every shift to keep it clear","Routine irrigation opens the system and is not recommended."],
+["+Ask the provider each day whether the catheter is still needed","Correct. Removing the catheter as soon as possible is the best way to prevent CAUTI."]],
+k:"CAUTI prevention: remove as soon as possible, closed system, bag below the bladder and off the floor, secure to thigh, daily perineal care, no kinks."},
+
+{t:'mc',s:'comfort',tp:'Bowel elimination',d:1,
+q:"A nurse is teaching an older adult client how to prevent constipation. Which instruction should the nurse include?",
+o:[["“Use a stimulant laxative every night so your bowels move on a schedule.”","Regular laxative use can cause dependence."],
+["+“Drink at least 1,500 mL of fluid each day, along with high-fiber foods and a daily walk.”","Correct. Fluid keeps stool soft (unless the client has a fluid restriction). Teaching also includes fiber and activity."],
+["“Avoid fruits and vegetables because they cause gas.”","Fruits and vegetables add fiber, which prevents constipation."],
+["“Wait until you have several urges before using the toilet.”","Ignoring the urge leads to harder stool and constipation."]],
+k:"Constipation prevention: fluids, fiber (20–35 g/day), activity, respond to the urge, regular toileting time, limit laxatives."},
+
+/* ===== PHARMACOLOGICAL & PARENTERAL (5) ===== */
+{t:'fill',s:'pharm',tp:'Dosage calculation',d:1,
+q:"A provider prescribes metoprolol 75 mg PO daily. Available is metoprolol 50 mg tablets. How many tablets should the nurse give? (Round to the nearest tenth. Use a leading zero if needed.)",
+a:1.5, tol:0, u:'tablet(s)',
+w:"Desired ÷ Have × Quantity: 75 mg ÷ 50 mg × 1 tablet = 1.5 tablets. Metoprolol tartrate tablets are scored, so a half tablet can be given.",
+k:"Formula method: Desired ÷ Have × Quantity. Check that the answer makes sense: more than one tablet because 75 is more than 50."},
+
+{t:'fill',s:'pharm',tp:'Dosage calculation',d:2,
+q:"A provider prescribes lactated Ringer's 1,500 mL IV to infuse over 12 hr. The drop factor is 15 gtt/mL. How many gtt/min should the nurse set the manual IV to deliver? (Round to the nearest whole number.)",
+a:31, tol:0, u:'gtt/min',
+w:"Volume (mL) × drop factor (gtt/mL) ÷ time (min): 1,500 mL × 15 gtt/mL ÷ 720 min = 31.25, which rounds to 31 gtt/min. (12 hr × 60 = 720 min.)",
+k:"gtt/min = mL × gtt/mL ÷ minutes. Convert hours to minutes first. Round drops to a whole number."},
+
+{t:'mc',s:'pharm',tp:'Medication administration',d:2,
+q:"A nurse is preparing to give a client nitroglycerin 0.4 mg sublingually for chest pain. Which instruction should the nurse give the client?",
+o:[["“Swallow the tablet with a full glass of water.”","Swallowing destroys most of the drug in the liver before it can work."],
+["“Chew the tablet thoroughly before swallowing so it works faster.”","Chewing and swallowing defeats the sublingual route."],
+["+“Let the tablet dissolve under your tongue.”","Correct. Sublingual tablets absorb through the vessels under the tongue directly into the bloodstream."],
+["“Hold the tablet between your cheek and gum and switch sides next time.”","That describes the buccal route."]],
+k:"Sublingual: under the tongue until dissolved. Buccal: between cheek and gum, alternate sides. No food or drink until dissolved for either."},
+
+{t:'mc',s:'pharm',tp:'Blood transfusion',d:2,
+q:"Ten minutes after a unit of packed red blood cells is started, a client reports chills and low back pain. The client's temperature has risen from 37 °C (98.6 °F) to 38.4 °C (101.1 °F). Which action should the nurse take first?",
+o:[["Slow the transfusion rate and recheck vital signs in 15 minutes","Any suspected reaction needs the blood stopped, not slowed."],
+["+Stop the transfusion and infuse 0.9% sodium chloride","Correct. Stopping the blood limits how much incompatible blood the client receives. Saline runs through new tubing to keep IV access without giving more blood."],
+["Give the prescribed acetaminophen and continue the transfusion at the same rate","Treating the fever without stopping the transfusion lets the reaction continue."],
+["Send the blood bag and tubing back to the blood bank","This is done, but after stopping the transfusion and caring for the client."]],
+k:"Transfusion reaction: stop the blood → saline with new tubing → assess and notify provider and blood bank → return bag and tubing, send blood and urine samples. Stay with the client the first 15 minutes of every unit."},
+
+{t:'mc',s:'pharm',tp:'Analgesics & opioid safety',d:3,
+q:"A client received hydromorphone 2 mg IV 30 minutes ago. The client is difficult to arouse, has a respiratory rate of 7/min, and SpO₂ 86%. After calling for help and stimulating the client, which medication should the nurse anticipate giving?",
+o:[["Flumazenil","Flumazenil reverses benzodiazepines, not opioids."],
+["Protamine sulfate","Protamine reverses heparin."],
+["+Naloxone","Correct. Naloxone reverses opioid-induced respiratory depression. Give it slowly and monitor, since its effect can wear off before the opioid's."],
+["Atropine","Atropine treats symptomatic bradycardia, not opioid overdose."]],
+k:"Opioid overdose: sedation comes before respiratory depression. RR under 10/min or hard to arouse: stimulate, support breathing, give naloxone, monitor for recurrence."},
+
+/* ===== REDUCTION OF RISK POTENTIAL (6) ===== */
+{t:'mc',s:'risk',tp:'Lab values',d:2,
+q:"A nurse is reviewing a client's morning laboratory results. Which result should the nurse report to the provider?",
+o:[["Sodium 140 mEq/L (normal 135–145)","Within the expected range."],
+["+Potassium 5.9 mEq/L (normal 3.5–5.0)","Correct. Hyperkalemia can cause dangerous cardiac dysrhythmias and must be reported."],
+["Glucose 92 mg/dL (normal 70–99)","Within the expected fasting range."],
+["Hgb 13.5 g/dL (normal female 12–16, male 14–18)","Within the expected range for a female client and close to the low end for a male, which is not urgent."]],
+k:"Know your critical labs: potassium affects the heart (high or low). Report results outside the range, especially K⁺, Na⁺, glucose, Hgb, and platelets."},
+
+{t:'mc',s:'risk',tp:'NG tubes & enteral feeding',d:2,
+q:"A nurse has just inserted a nasogastric tube for a client who will receive enteral feedings. Which method is the most reliable way to confirm placement before the first feeding?",
+o:[["Insert 10 mL of air and listen over the stomach for a whoosh","Auscultating air is not reliable. A tube in the lungs can produce the same sound."],
+["+Obtain an x-ray to confirm the tube's placement before using it","Correct. X-ray is the most reliable way to confirm placement before the first feeding."],
+["Place the end of the tube in water and watch for bubbles","Bubbles may mean the tube is in the airway, and this test is unsafe and unreliable."],
+["Check the color of the aspirated fluid","Color helps but is not reliable alone. Gastric pH of 5 or lower plus color support placement between x-rays."]],
+k:"NG placement: x-ray before the first use. Then check aspirate pH (5 or lower = gastric) and the external length mark before each feeding or med. HOB 30–45° during feedings."},
+
+{t:'mc',s:'risk',tp:'Vital signs technique',d:2,
+q:"A nurse is checking a client's oxygen saturation with a finger probe. The reading is 84%, but the client is talking comfortably and has pink mucous membranes. Which action should the nurse take first?",
+o:[["Apply oxygen at 6 L/min by nasal cannula","The client shows no distress. The nurse first checks whether the reading is accurate."],
+["Call the rapid response team and stay with the client","The client is not in distress. A probe problem is more likely."],
+["+Check the probe site and reposition the probe","Correct. Cold fingers, poor circulation, movement, and dark nail polish give falsely low readings."],
+["Document the reading and recheck the client's oxygen saturation in 1 hour","A low reading must be verified, not left for an hour."]],
+k:"SpO₂ accuracy: warm site, no dark polish or artificial nails, limit movement, try earlobe or forehead probe. Check the client, not just the monitor."},
+
+{t:'mc',s:'risk',tp:'Specimen collection',d:1,
+q:"A nurse is teaching a female client how to collect a clean-catch midstream urine specimen. Which instruction should the nurse include?",
+o:[["“Collect the first urine you pass in the morning into the sterile cup.”","The first part of the stream washes away bacteria from the urethra and is not collected."],
+["+“Start urinating into the toilet, then collect the sample.”","Correct. After cleaning front to back, the first part of the stream flushes the urethra, and collecting midstream lowers contamination."],
+["“Touch the inside of the cup to make sure it is dry before you start.”","The inside of the cup and lid must stay sterile."],
+["“Keep the specimen at room temperature overnight before bringing it in.”","Specimens go to the lab promptly or are refrigerated, since bacteria multiply at room temperature."]],
+k:"Clean catch: cleanse front to back, void a little into the toilet, collect midstream, don't touch the inside of the cup, send within 1 hr or refrigerate."},
+
+{t:'sata',s:'risk',tp:'Postoperative care',d:2,
+q:"A nurse is caring for a client who had a total hip arthroplasty. Which actions help prevent venous thromboembolism? Select all that apply.",
+o:[["+Applying sequential compression devices while the client is in bed","Correct. SCDs promote venous return."],
+["+Encouraging ankle pumps and early ambulation","Correct. Muscle movement pumps blood out of the leg veins."],
+["Placing a pillow under the client's knees","A pillow under the knees compresses the popliteal vessels and slows blood flow."],
+["+Giving prescribed anticoagulants such as enoxaparin","Correct. Prophylactic anticoagulants are standard after hip replacement."],
+["Massaging the calves when the client reports leg cramps","Massaging a leg that may have a clot can dislodge it."]],
+k:"VTE prevention: early ambulation, leg exercises, SCDs, anticoagulants, fluids, avoid pillows under knees and crossed legs. Warning signs: one swollen, warm, tender calf."},
+
+{t:'mc',s:'risk',tp:'Preoperative care',d:2,
+q:"A nurse is completing a preoperative checklist for a client scheduled for surgery under general anesthesia in 2 hours. The client says, “I had a cup of coffee with cream and a piece of toast an hour ago.” Which action should the nurse take?",
+o:[["Have the client vomit to empty the stomach","Inducing vomiting is unsafe and does not reliably empty the stomach."],
+["Document the intake and continue preparing the client","The surgical team must know, because food raises the risk of aspiration during anesthesia."],
+["+Notify the surgeon and anesthesia provider","Correct. Recent food intake increases aspiration risk, and the surgery may need to be delayed."],
+["Give the prescribed preoperative sedative to help the client relax","Sedation does not address the risk and may make delay decisions harder."]],
+k:"NPO rules vary by facility, but light meals are usually stopped about 6–8 hr before anesthesia. Any intake breach is reported to the surgeon and anesthesia provider."},
+
+/* ===== PHYSIOLOGICAL ADAPTATION (3) ===== */
+{t:'mc',s:'phys',tp:'Fluid, electrolytes & thermoregulation',d:2,
+q:"A client has a temperature of 39.6 °C (103.3 °F). Which nursing action is appropriate to reduce the fever?",
+o:[["Cover the client with extra blankets to stop the chills","Extra blankets trap heat and raise body temperature further."],
+["Restrict oral fluids so the client does not vomit during the fever","Fever increases fluid loss, so fluids are encouraged unless restricted for another reason."],
+["Give a cold-water sponge bath until the client shivers","Shivering produces heat and raises temperature. Cooling stops before shivering starts."],
+["+Give the prescribed antipyretic and remove extra linens","Correct. Antipyretics lower the set point, and removing extra covers increases heat loss."]],
+k:"Fever care: antipyretic, increase fluids, light clothing and linens, cool compresses, stop cooling if shivering starts, check temperature 30–60 min after interventions."},
+
+{t:'sata',s:'phys',tp:'Fluid, electrolytes & thermoregulation',d:2,
+q:"A nurse is assessing an older adult client for dehydration. Which findings are consistent with fluid volume deficit? Select all that apply.",
+o:[["+Urine specific gravity 1.036 (normal 1.005–1.030)","Correct. Concentrated urine shows the kidneys are conserving water."],
+["+Heart rate 110/min","Correct. The heart rate rises to maintain cardiac output with low volume."],
+["Bounding peripheral pulses","Bounding pulses suggest fluid volume excess. Deficit causes weak, thready pulses."],
+["+Orthostatic drop in blood pressure","Correct. Low circulating volume causes BP to drop on standing."],
+["Crackles in both lung bases","Crackles suggest fluid overload."]],
+k:"Deficit: thirst, dry mucous membranes, tachycardia, weak pulses, orthostatic hypotension, concentrated urine, weight loss, confusion in older adults. Skin turgor is less reliable in older adults; check over the sternum or forehead."},
+
+{t:'mc',s:'phys',tp:'Airway & suctioning',d:3,
+q:"A nurse is suctioning a client's tracheostomy. Which action should the nurse take?",
+o:[["Apply suction while inserting the catheter to clear secretions on the way in","Suction is applied only while withdrawing, to avoid damaging the mucosa and removing oxygen."],
+["+Limit each suction pass to 10 seconds or less","Correct. Longer passes cause hypoxia, bradycardia, and mucosal injury."],
+["Use clean gloves and a clean catheter for each pass","Tracheal suctioning in the hospital uses sterile technique."],
+["Set wall suction to 200 mm Hg for an adult","Adult wall suction is usually 100–150 mm Hg. Higher pressure damages tissue."]],
+k:"Trach suctioning: hyperoxygenate before and after, sterile technique, no suction on insertion, intermittent suction on withdrawal, 10 seconds or less per pass, 1–2 min between passes, wall suction 100–150 mm Hg."},
+
+/* ===== CLINICAL JUDGMENT CASE ITEMS (9) ===== */
+{t:'hl',s:'cj',tp:'Recognize cues: postoperative pneumonia',d:2,cs:'A1',
+q:"The nurse is reviewing the client's 0800 assessment. Highlight the findings that require follow-up.",
+o:[["+Oriented to self only","Correct. A new change in mental status from oriented ×3 is a key cue; new confusion in older adults often signals infection or hypoxia."],
+["+Breath sounds diminished in the right base with crackles","Correct. This suggests consolidation or atelectasis."],
+["+Productive cough with thick yellow sputum","Correct. Purulent sputum suggests a respiratory infection."],
+["+Has used the incentive spirometer twice since surgery","Correct. Poor spirometer use raises the risk of atelectasis and pneumonia."],
+["Dressing to left hip dry and intact","Expected finding."],
+["Left foot warm, pedal pulse 2+","Expected. Neurovascular status of the operative leg is intact."]],
+k:"Recognize cues: compare with baseline. New confusion + fever + crackles + low SpO₂ after surgery = think respiratory complication."},
+
+{t:'cz',s:'cj',tp:'Analyze cues: postoperative pneumonia',d:3,cs:'A1',
+q:"Complete the following sentence by choosing from the lists of options.",
+c:"The client is most likely developing {1}, as shown by the client's {2}.",
+b:[[["+pneumonia","Correct. Fever, crackles, purulent sputum, low SpO₂, high WBC, and new confusion all point to pneumonia."],["hemorrhage","The dressing is dry, Hgb is near normal, and BP is stable, so bleeding is not supported."],["fat embolism","Fat embolism can cause hypoxia and confusion after a long bone fracture, but it doesn't cause purulent sputum or a high WBC."],["compartment syndrome","The foot is warm with a 2+ pulse, so circulation to the leg is intact."]],
+[["+WBC 15,800/mm³ (normal 5,000–10,000) and temperature 38.6 °C (101.5 °F)","Correct. Fever and leukocytosis support an infection."],["glucose 108 mg/dL (normal 70–99)","A mildly high glucose is common with surgical stress and does not explain the picture."],["Hgb 12.4 g/dL (normal female 12–16, male 14–18)","Hgb is close to normal and does not explain the findings."],["BP 118/70 mm Hg","BP is within the expected range."]]],
+k:"Analyze cues: link the findings into one explanation, and rule out the alternatives using the findings that don't fit."},
+
+{t:'sn',s:'cj',tp:'Take actions: postoperative pneumonia',d:2,cs:'A1',n:3,
+q:"The nurse is planning care for the client. Select the 3 actions the nurse should take first.",
+o:[["+Apply oxygen to keep SpO₂ 92% or higher","Correct. The SpO₂ is 89% and the order is to keep it 92% or higher."],
+["+Raise the head of the bed and coach the client through the incentive spirometer and coughing","Correct. Upright position and lung expansion improve oxygenation and clear secretions."],
+["+Obtain the sputum culture before the first dose of any antibiotic","Correct. The culture is collected before antibiotics start so results are accurate."],
+["Apply bilateral wrist restraints so the client does not pull out the IV","Confusion is caused by hypoxia and infection. Treat the cause and use alternatives, not restraints."],
+["Give a sedative to help the client rest","Sedatives can worsen confusion and depress breathing in a hypoxic client."],
+["Place the client flat to reduce strain on the hip incision","Flat positioning worsens lung expansion."]],
+k:"Take actions: oxygen first, then position, lung expansion, cultures before antibiotics, and reorient the confused client safely."},
+
+{t:'hl',s:'cj',tp:'Recognize cues: fluid volume deficit',d:2,cs:'A2',
+q:"The nurse is reviewing the client's admission assessment. Highlight the findings that indicate fluid volume deficit.",
+o:[["+Oral mucous membranes dry and sticky","Correct. Dry mucous membranes are a sign of dehydration."],
+["+Skin tenting on the sternum lasts 4 seconds","Correct. Delayed recoil over the sternum suggests fluid loss."],
+["+Voided 90 mL dark amber urine in the last 6 hr","Correct. That's about 15 mL/hr, below the 30 mL/hr minimum, and concentrated."],
+["+Reports lightheadedness when sitting up","Correct. Postural lightheadedness reflects low circulating volume."],
+["Lungs clear","Clear lungs are expected and do not indicate a deficit."],
+["+Weight 54 kg (baseline 57 kg 1 week ago)","Correct. A 3-kg loss in a week is about 3 L of fluid."]],
+k:"1 kg of rapid weight loss ≈ 1 L of fluid. Urine output under 30 mL/hr (0.5 mL/kg/hr) needs attention."},
+
+{t:'cz',s:'cj',tp:'Analyze cues: fluid volume deficit',d:3,cs:'A2',
+q:"Complete the following sentence by choosing from the lists of options.",
+c:"The client's laboratory results show {1}, and the client's confusion and orthostatic vital signs put the client at highest risk for {2}.",
+b:[[["+hemoconcentration","Correct. High Hct, high BUN with normal creatinine, high sodium, and high urine specific gravity all reflect water loss."],["fluid overload","Overload dilutes the blood and lowers Hct and sodium."],["acute kidney failure","Creatinine is normal, so the high BUN reflects dehydration rather than kidney damage."],["anemia","Hct is high, not low."]],
+[["+falls","Correct. A drop in BP with standing, dizziness, and confusion together make falls the highest immediate risk."],["pressure injury","Pressure injury is a concern for an immobile client but is not the most immediate risk here."],["aspiration","Nothing in the case suggests swallowing difficulty."],["hypothermia","Temperature is normal."]]],
+k:"Orthostatic hypotension = drop of 20 mm Hg systolic or 10 diastolic, or HR rise of 20 or more, on standing. Dizziness + confusion = high fall risk."},
+
+{t:'sata',s:'cj',tp:'Generate solutions: fluid volume deficit',d:2,cs:'A2',
+q:"The nurse is planning care for the client. Which actions should the nurse include? Select all that apply.",
+o:[["+Have the client sit on the side of the bed before standing, and assist with all ambulation","Correct. Slow position changes and help reduce falls from orthostatic hypotension."],
+["+Place the client on contact precautions until the C. difficile result returns","Correct. Infectious diarrhea is managed with contact precautions while the result is pending."],
+["+Weigh the client every morning on the same scale before breakfast","Correct. Daily weight is the best measure of fluid balance."],
+["Give an over-the-counter antidiarrheal to stop the stools quickly","Antidiarrheals are avoided until C. difficile is ruled out, because they can keep the toxin in the bowel."],
+["Restrict oral fluids while the IV is running","Oral fluids are encouraged when the client can swallow safely."]],
+k:"Generate solutions: safety for orthostatic hypotension, isolation for suspected infection, accurate I&O and daily weight, replace fluid."},
+
+{t:'mc',s:'cj',tp:'Take actions: hypoglycemia',d:2,cs:'A3',
+q:"Which action should the nurse take first?",
+o:[["Give 4 oz (120 mL) of orange juice with a packet of sugar to drink","The client is NPO for surgery and slow to respond, so oral carbohydrate is unsafe per the protocol."],
+["+Give dextrose 50% 25 mL IV push as the hypoglycemia protocol directs","Correct. Glucose is 52 mg/dL and the client is NPO and slow to respond, which meets the protocol for IV dextrose."],
+["Notify the surgeon that the procedure should be canceled","The surgeon is notified, but treating the low glucose comes first."],
+["Recheck the capillary glucose to confirm the result","Symptoms match the result. Treatment should not wait for a recheck."]],
+k:"Hypoglycemia: treat first. Alert and able to swallow: 15 g fast carbohydrate. NPO or unable to swallow safely: IV dextrose or IM/SubQ glucagon. Recheck in 15 minutes."},
+
+{t:'ord',s:'cj',tp:'Take actions: hypoglycemia',d:3,cs:'A3',
+q:"Place the nurse's actions for this client in the order they should be performed. (Place the first action at the top.)",
+o:[["Give dextrose 50% IV per protocol","Treat the low glucose immediately."],
+["Recheck capillary glucose 15 minutes after treatment","Evaluate the response at the time the protocol states."],
+["Notify the surgeon of the glucose result and treatment","The protocol requires notifying the surgeon of any glucose under 70 mg/dL."],
+["Review with the client how to adjust insulin when NPO before procedures","Teaching comes last, once the client is stable and alert."]],
+k:"Order: treat → evaluate → report → teach. Teaching is never done while the client is symptomatic."},
+
+{t:'sn',s:'cj',tp:'Evaluate outcomes: hypoglycemia',d:2,cs:'A3',n:2,
+q:"Twenty minutes after treatment, the nurse reassesses the client. Select the 2 findings that indicate the treatment was effective.",
+o:[["+Capillary glucose 118 mg/dL (normal 70–99)","Correct. Glucose is now above 70 mg/dL."],
+["+Client answers questions promptly and is no longer diaphoretic","Correct. Neurological and adrenergic symptoms have resolved."],
+["Heart rate 122/min","Tachycardia means adrenergic symptoms are still present."],
+["Client says, “I still feel shaky and confused.”","Ongoing symptoms suggest treatment is not yet effective."],
+["Capillary glucose 64 mg/dL (normal 70–99)","Still below 70 mg/dL, so treatment is repeated."]],
+k:"Evaluate outcomes: compare with the goal (glucose above 70 mg/dL) and with the symptoms that triggered treatment."}
+]});
+
+window.CASES = window.CASES || {};
+window.CASES.B1 = [
+ ["Nurses' Notes","81-year-old client in a long-term care facility, transferred to the medical unit. Indwelling urinary catheter in place for 6 days after a hip fracture repair. Usually alert and oriented ×3 and enjoys crossword puzzles.\n1400: Client is drowsy and oriented to name only. Skin warm and flushed. Urine in the drainage bag is cloudy with sediment and a strong odor. Catheter bag resting on the floor. 120 mL urine output in the last 4 hr. Lungs clear. Hip incision clean, dry, edges approximated."],
+ ["Vital Signs","Admission (0800): T 37.0 °C (98.6 °F), HR 84/min, RR 16/min, BP 136/78 mm Hg, SpO₂ 97% on room air.\n1400: T 38.9 °C (102 °F), HR 118/min, RR 24/min, BP 92/54 mm Hg, SpO₂ 94% on room air."],
+ ["Diagnostic Results","WBC 17,200/mm³ (normal 5,000–10,000)\nLactate 3.1 mmol/L (normal 0.5–2.2)\nCreatinine 1.4 mg/dL (normal 0.6–1.2)\nUrinalysis: positive nitrites and leukocyte esterase, many bacteria"],
+ ["Provider Orders","Sepsis bundle: blood cultures ×2 and urine culture, then ceftriaxone 1 g IV. 0.9% sodium chloride 30 mL/kg IV bolus. Remove indwelling catheter and obtain urine culture from new catheter. Recheck lactate in 2 hr. Notify provider for MAP less than 65 mm Hg."]
+];
+window.CASES.B2 = [
+ ["Nurses' Notes","58-year-old client, 1 day postoperative after an open abdominal hysterectomy. History of obstructive sleep apnea; uses CPAP at home, but the machine was not brought to the hospital. Receiving morphine by PCA (patient-controlled analgesia).\n0200: Husband says he has been pressing the PCA button “whenever she groans so she won't hurt.” Client is snoring loudly, arouses to voice but falls asleep mid-sentence. Pupils constricted. Abdominal dressing dry."],
+ ["Vital Signs","2200: HR 82/min, RR 16/min, BP 124/76 mm Hg, SpO₂ 95% on 2 L/min nasal cannula. Sedation (POSS) 2.\n0200: HR 64/min, RR 9/min and shallow, BP 104/62 mm Hg, SpO₂ 88% on 2 L/min nasal cannula. Sedation (POSS) 3."],
+ ["Medication Administration Record","Morphine PCA: 1 mg demand dose, 10-min lockout, no basal rate, 4-hr limit 20 mg. PCA history 2200–0200: 18 mg delivered.\nNaloxone 0.4 mg diluted, 0.04 mg IV every 2 min PRN RR less than 10/min or POSS 3–4.\nOndansetron 4 mg IV every 6 hr PRN nausea."]
+];
+window.CASES.B3 = [
+ ["Nurses' Notes","63-year-old client with type 2 diabetes admitted for an infected ulcer on the ball of the right foot. Works as a truck driver and eats most meals at fast-food restaurants. States, “I didn't feel the blister. I only noticed when my sock was wet.”\nRight foot: 2-cm ulcer with yellow drainage, surrounding redness. Decreased sensation to monofilament on both feet. Pedal pulses 1+ bilaterally. Wears work boots without socks in summer."],
+ ["Vital Signs","T 37.9 °C (100.2 °F), HR 92/min, RR 18/min, BP 146/90 mm Hg."],
+ ["Diagnostic Results","Glucose (fasting) 248 mg/dL (normal 70–99)\nA1C 9.4% (normal less than 5.7%)\nWBC 12,900/mm³ (normal 5,000–10,000)\nWound culture: Staphylococcus aureus, methicillin sensitive"],
+ ["Provider Orders","Cefazolin IV. Wet-to-moist saline dressing changes twice daily. Insulin glargine and lispro per protocol. Diabetes educator and dietitian consult. Podiatry consult. Offloading boot to right foot."]
+];
+
+window.EXAMS = window.EXAMS || [];
+window.EXAMS.push({id:2, qs:[
+/* ===== MANAGEMENT OF CARE (9) ===== */
+{t:'mc',s:'mgmt',tp:'Delegation & assignment',d:2,
+q:"A charge nurse is making assignments for an RN and an LPN on a medical-surgical unit. Which client should the charge nurse assign to the LPN?",
+o:[["A client admitted 1 hour ago with new-onset atrial fibrillation","A new admission with an unstable condition needs RN assessment."],
+["A client who is receiving the first unit of packed red blood cells","Transfusion monitoring, especially early in the unit, is an RN responsibility in most facilities."],
+["+A client who has COPD and is being discharged tomorrow","Correct. A stable client with a predictable, chronic condition is appropriate for the LPN."],
+["A client who returned from a cardiac catheterization 30 minutes ago","Immediate post-procedure monitoring needs RN assessment."]],
+k:"Assign LPNs stable clients with predictable outcomes. Keep new admissions, fresh post-procedure clients, unstable clients, and blood products with the RN."},
+
+{t:'mc',s:'mgmt',tp:'Delegation & assignment',d:2,
+q:"An assistive personnel (AP) tells the nurse that a client's blood pressure is 86/50 mm Hg. Earlier in the shift it was 128/74 mm Hg. Which action should the nurse take?",
+o:[["Ask the AP to recheck the blood pressure in 1 hour","A big drop needs prompt follow-up by the RN, not a delayed recheck."],
+["+Go to the client's room and assess the client, including a recheck of the blood pressure","Correct. A significant change in condition needs RN assessment right away."],
+["Tell the AP to give the client a glass of water and raise the foot of the bed","The nurse needs to assess first. The AP cannot decide on interventions for an abnormal finding."],
+["Document the reading and report it at the end of the shift","An abnormal and changed finding needs action now."]],
+k:"The RN keeps accountability for delegated tasks. Abnormal findings reported by an AP get prompt RN assessment."},
+
+{t:'mc',s:'mgmt',tp:'Prioritizing care',d:3,
+q:"A nurse is caring for four clients. Which client should the nurse see first?",
+o:[["+A client 2 hours after a thyroidectomy whose throat feels tight","Correct. Neck swelling or a hematoma after thyroid surgery can compress the airway. Airway comes first."],
+["A client who has a stage 3 pressure injury and needs a dressing change","A scheduled dressing change is important but not urgent."],
+["A client who has type 2 diabetes and a fasting glucose of 182 mg/dL (normal 70–99)","High but not immediately dangerous. It can be addressed after the airway concern."],
+["A client who is anxious about a biopsy scheduled for this afternoon","Anxiety needs attention but is not a physical threat."]],
+k:"Airway beats everything. After neck surgery, a feeling of tightness, stridor, or difficulty swallowing can mean the airway is being compressed."},
+
+{t:'mc',s:'mgmt',tp:'Legal & ethical practice',d:2,
+q:"A provider prescribes a medication dose that is four times higher than the usual dose. The nurse calls the provider, who says to give it as written. Which action should the nurse take next?",
+o:[["Give the medication, since the provider confirmed the prescription","The nurse is responsible for any medication they give and must not give a dose they believe is unsafe."],
+["Give half the prescribed dose and document the reason in the chart","Nurses cannot change the dose on their own."],
+["Ask another nurse who is more experienced to give the medication","Passing an unsafe order to another nurse does not protect the client."],
+["+Hold the medication and contact the charge nurse or nursing supervisor","Correct. When a concern is not resolved, the nurse follows the chain of command."]],
+k:"Unsafe order: clarify with the provider → if not resolved, hold and go up the chain of command (charge nurse, supervisor) → document the facts."},
+
+{t:'mc',s:'mgmt',tp:'Legal & ethical practice',d:2,
+q:"A nurse tells a competent client who wants to leave the unit, “If you try to leave, I'll have to tie you to the bed.” Which legal violation has the nurse committed?",
+o:[["Battery","Battery is touching a client without consent. No touch has occurred."],
+["+Assault","Correct. Assault is a threat that makes a person fear harmful or unwanted contact."],
+["Defamation","Defamation is a false statement that damages a person's reputation."],
+["Negligence","Negligence is failing to provide the expected standard of care, which leads to harm."]],
+k:"Assault = threat. Battery = touch without consent. False imprisonment = unjustified restraint or confinement. Defamation = slander (spoken) or libel (written)."},
+
+{t:'mc',s:'mgmt',tp:'Advance directives & advocacy',d:2,
+q:"A client asks the nurse what a durable power of attorney for health care does. Which explanation should the nurse give?",
+o:[["“It lets the person you choose manage your bank accounts and property.”","That describes a financial power of attorney."],
+["“It lists the treatments you do and don't want, such as a feeding tube.”","That describes a living will."],
+["+“It names a person to decide for you if you can't.”","Correct. The health care proxy acts only when the client cannot make their own decisions."],
+["“It lets your family override your treatment wishes if they disagree.”","A health care proxy carries out the client's wishes. It does not let others override them."]],
+k:"Living will = written treatment wishes. Durable power of attorney for health care = a named decision-maker (proxy). Both take effect only when the client cannot decide."},
+
+{t:'mc',s:'mgmt',tp:'Quality & performance improvement',d:3,
+q:"A client on a surgical unit dies after receiving a tenfold overdose of IV insulin. The unit manager starts a root cause analysis. Which statement best describes the purpose of this process?",
+o:[["To determine which nurse made the error so the nurse can be disciplined","Root cause analysis looks at systems, not individual blame."],
+["+To find the system failures behind the error","Correct. RCA identifies underlying causes so they can be fixed and the error prevented."],
+["To decide whether the family should be told about the error","Disclosure is required regardless and is not the purpose of an RCA."],
+["To calculate how much the error cost the facility in liability and extra care","Cost is not the focus of root cause analysis."]],
+k:"Sentinel event (unexpected death or serious harm) → root cause analysis → system fixes. Just culture: report errors and near misses without fear."},
+
+{t:'mc',s:'mgmt',tp:'Documentation',d:1,
+q:"A nurse notices an error in a handwritten entry they made in a client's paper chart earlier in the shift. Which action should the nurse take?",
+o:[["Use correction fluid over the error and write the correct information","Erasing or covering an entry looks like tampering with a legal record."],
+["Tear out the page and rewrite the entire note neatly with the correct information","Removing pages from a medical record is never acceptable."],
+["+Draw one line through it, initial it, and add the correct entry","Correct. A single line keeps the original visible and shows who corrected it."],
+["Leave the entry and write the correct information in the margin","Margin notes are unclear and not an accepted correction method."]],
+k:"Charting: draw one line, write “error” or “mistaken entry,” initial it, and keep the original readable. Late entries are labeled with the current time. Never chart for someone else."},
+
+{t:'sata',s:'mgmt',tp:'Documentation',d:2,
+q:"A nurse is reviewing documentation with a new graduate nurse. Which entries follow safe documentation practices? Select all that apply.",
+o:[["+“Morphine 2 mg IV given at 1015.”","Correct. The dose has no trailing zero and the units are clear."],
+["“Insulin 10 U given SubQ.”","“U” is on the Do Not Use list. Write “units.”"],
+["“Digoxin .125 mg PO given.”","A missing leading zero can be misread as 125 mg. Write 0.125 mg."],
+["+“Client states, ‘My pain is a 3 now.’”","Correct. Quoting the client is objective."],
+["“Client seems to be in a bad mood today.”","This is subjective opinion. Chart observed behavior instead."]],
+k:"Do Not Use: U (write units), IU, q.d./q.o.d., trailing zeros (1.0 mg), missing leading zeros (.5 mg), MS/MSO₄. Chart facts, quotes, and times."},
+
+/* ===== SAFETY & INFECTION CONTROL (10) ===== */
+{t:'mc',s:'safety',tp:'Isolation & PPE',d:2,
+q:"A nurse is caring for a client who has influenza. Which action should the nurse take?",
+o:[["Place the client in a negative-pressure airborne infection isolation room","Influenza spreads by droplets. A negative-pressure room is for airborne diseases such as TB."],
+["+Wear a surgical mask when working within 3 to 6 feet of the client","Correct. Droplet precautions require a surgical mask when close to the client."],
+["Wear an N95 respirator only when the client is coughing","Droplet precautions use a surgical mask every time the nurse is near the client."],
+["Have the client wear an N95 respirator when leaving the room","The client wears a surgical mask during transport."]],
+k:"Droplet (influenza, pertussis, mumps, meningitis, mycoplasma): private room, surgical mask within 3–6 ft, client wears surgical mask during transport."},
+
+{t:'ord',s:'safety',tp:'Hand hygiene & asepsis',d:3,
+q:"A nurse is preparing to put on sterile gloves using the open method. In what order should the nurse perform these steps? (Place the first step at the top.)",
+o:[["Perform hand hygiene and open the outer package on a clean, dry surface","Hand hygiene comes first, and the package is opened on a clean, dry surface above waist level."],
+["Open the inner wrapper, touching only the outside edges","Only the outer edges of the inner wrapper are handled."],
+["Pick up the first glove by the folded cuff with the nondominant hand and slide on the dominant hand","The bare hand touches only the inside of the cuff."],
+["Slide the gloved fingers under the cuff of the second glove and pull it on","The gloved hand touches only the sterile outside of the second glove."]],
+k:"Sterile gloves: bare hand touches only the inside cuff. Gloved hand touches only sterile surfaces. Keep hands above the waist."},
+
+{t:'mc',s:'safety',tp:'Infection control basics',d:2,
+q:"A nurse teaches a client with a cough to cover the mouth and nose with a tissue and throw it away. This action breaks which link in the chain of infection?",
+o:[["Reservoir","The reservoir is where the organism lives and grows, such as a person or contaminated water."],
+["+Portal of exit","Correct. Covering a cough blocks organisms from leaving the body through the respiratory tract."],
+["Mode of transmission","This link is how the organism moves, such as by hands or equipment."],
+["Susceptible host","This link is the person who could become infected, which is protected by vaccines and good nutrition."]],
+k:"Chain of infection: agent → reservoir → portal of exit → mode of transmission → portal of entry → susceptible host. Hand hygiene breaks the mode of transmission."},
+
+{t:'sata',s:'safety',tp:'Infection control basics',d:2,
+q:"A nurse is assessing a client for signs of a systemic infection. Which findings should the nurse expect? Select all that apply.",
+o:[["+Fever","Correct. Fever is a body-wide response to infection."],
+["+WBC 15,400/mm³ (normal 5,000–10,000)","Correct. Leukocytosis signals a systemic response."],
+["Redness limited to the skin around an incision","Redness at one site is a local sign of infection."],
+["+Malaise and loss of appetite","Correct. These are general (systemic) symptoms."],
+["+Tachycardia","Correct. Heart rate rises with fever and systemic infection."],
+["Warmth over a single IV site","Warmth at one site is a local sign."]],
+k:"Local infection: redness, warmth, swelling, pain, drainage at one site. Systemic: fever, high WBC, malaise, fatigue, tachycardia, enlarged lymph nodes."},
+
+{t:'ord',s:'safety',tp:'Fire & equipment safety',d:1,
+q:"A nurse is using a fire extinguisher on a small trash-can fire. In what order should the nurse perform the steps? (Place the first step at the top.)",
+o:[["Pull the pin","P: Pull the pin to unlock the handle."],
+["Aim the nozzle at the base of the fire","A: Aim low, at the fuel, not the flames."],
+["Squeeze the handle","S: Squeeze to release the agent."],
+["Sweep from side to side","S: Sweep across the base until the fire is out."]],
+k:"PASS: Pull, Aim, Squeeze, Sweep. Use it only after RACE: Rescue, Alarm, Contain."},
+
+{t:'mc',s:'safety',tp:'Occupational safety',d:3,
+q:"A nurse is caring for a client who has a sealed radioactive implant for cervical cancer. Which action should the nurse take?",
+o:[["Assign a pregnant nurse to the client because the implant is sealed","Pregnant staff should not care for clients with radiation implants."],
+["+Plan care to limit time in the room and stay as far from the implant as possible","Correct. Time, distance, and shielding reduce radiation exposure."],
+["Remove the implant with bare hands if it becomes dislodged","A dislodged implant is picked up with long-handled forceps and placed in a lead container."],
+["Allow children under 16 to visit for up to 1 hour each day","Visitors under 16 and pregnant visitors are not allowed, and visits are short and at a distance."]],
+k:"Radiation implants: private room, sign on the door, dosimeter badge, limit time (often 30 min/shift), keep distance, lead shielding, no pregnant staff or visitors, long forceps and lead container at bedside."},
+
+{t:'sata',s:'safety',tp:'Allergy & latex safety',d:2,
+q:"A nurse is admitting a client who has a latex allergy. Which foods should the nurse ask the client about because they can cause a cross-reaction? Select all that apply.",
+o:[["+Bananas","Correct. Banana shares proteins with latex."],
+["+Avocados","Correct. Avocado is a common cross-reactive food."],
+["+Kiwi","Correct. Kiwi is linked with latex allergy."],
+["Rice","Rice is not linked with latex allergy."],
+["+Chestnuts","Correct. Chestnut is a cross-reactive food."],
+["Eggs","Eggs are not linked with latex allergy."]],
+k:"Latex-fruit syndrome: banana, avocado, kiwi, chestnut (also tomato, potato, papaya). Use latex-free equipment and a latex-free room."},
+
+{t:'sata',s:'safety',tp:'Home safety across the lifespan',d:1,
+q:"A nurse is teaching the parents of a toddler how to prevent poisoning at home. Which instructions should the nurse include? Select all that apply.",
+o:[["+Keep medicines and cleaning products in locked cabinets","Correct. Toddlers climb and explore, so locks are needed."],
+["+Save the Poison Control number (1-800-222-1222) in your phone","Correct. Poison Control gives immediate advice."],
+["Give syrup of ipecac if your child swallows something harmful","Ipecac is no longer recommended."],
+["+Keep products in their original containers","Correct. Original containers keep labels and child-resistant caps."],
+["Call medicine “candy” so your child will take it","Calling medicine candy encourages children to take it on their own."]],
+k:"Poison prevention: lock it up, original containers, child-resistant caps, never call medicine candy, Poison Control 1-800-222-1222, no ipecac."},
+
+{t:'mc',s:'safety',tp:'Home safety across the lifespan',d:2,
+q:"A nurse is visiting an older adult client at home. Which finding is the priority safety concern?",
+o:[["The client keeps a night-light on in the hallway between the bedroom and the bathroom","A night-light is a safety measure."],
+["+A gas space heater in a closed bedroom with no CO detector","Correct. A gas heater in a closed room without a detector risks carbon monoxide poisoning, which can be fatal."],
+["The client has grab bars installed next to the toilet and in the shower","Grab bars reduce the risk of falls."],
+["The client keeps a list of emergency numbers by the phone","This is a recommended safety measure."]],
+k:"Home safety for older adults: CO and smoke detectors, no space heaters in closed rooms, remove throw rugs, good lighting, grab bars, water heater 120 °F or lower."},
+
+{t:'mc',s:'safety',tp:'Client identification & procedures',d:2,
+q:"A nurse is assisting with a bedside thoracentesis. Which action should take place immediately before the procedure begins?",
+o:[["Ask the client to sign the consent form after the procedure is explained","Consent is obtained before the client is prepared, not at the last moment."],
+["+Conduct a time-out with the team","Correct. The time-out confirms the client, procedure, and site and is done right before the procedure begins."],
+["Give the client a full meal so they will not become hypoglycemic","Food does not need to be given before the procedure."],
+["Mark the procedure site after the client is sedated","Site marking is done before sedation with the client's participation."]],
+k:"Universal Protocol: pre-procedure verification → site marking (client awake, involved) → time-out immediately before starting."},
+
+/* ===== HEALTH PROMOTION (6) ===== */
+{t:'mc',s:'health',tp:'Growth & development',d:2,
+q:"A nurse is caring for a 2-year-old who insists on feeding themselves even though it is messy. According to Erikson, which developmental task does this reflect?",
+o:[["Trust vs. mistrust","Trust is the infant task, met when caregivers reliably meet needs."],
+["+Autonomy vs. shame and doubt","Correct. Toddlers build independence by doing things themselves."],
+["Initiative vs. guilt","Initiative is the preschool task of planning and starting activities."],
+["Industry vs. inferiority","Industry is the school-age task of building skills and competence."]],
+k:"Support toddler autonomy: offer simple choices, allow self-feeding and dressing, keep routines."},
+
+{t:'mc',s:'health',tp:'Growth & development',d:2,
+q:"A nurse is preparing a 4-year-old for a blood draw. Which approach is appropriate for the child's developmental stage?",
+o:[["Give a detailed explanation of how blood cells are counted","Preschoolers cannot understand abstract or detailed explanations."],
+["+Let the child put a bandage on a doll's arm before the procedure","Correct. Preschoolers learn through play and have magical thinking, so simple, hands-on preparation helps."],
+["Tell the child the day before so they have plenty of time to get ready for it","Preparation is done shortly before the procedure, since young children have a limited sense of time."],
+["Explain that the needle is being used because the child was bad","Preschoolers may already see procedures as punishment. The nurse corrects that idea."]],
+k:"Piaget: preoperational (2–7 yr) = magical thinking, egocentric, learns by play. Use dolls, simple words, prep right before, and reassure it isn't a punishment."},
+
+{t:'mc',s:'health',tp:'Screening & immunizations',d:2,
+q:"A 30-year-old client asks the nurse which vaccine they need regularly as an adult. Which response should the nurse give?",
+o:[["“You need a measles, mumps, and rubella booster every 5 years.”","Most adults need no MMR booster after the childhood series."],
+["“You need the shingles vaccine every year starting now, since shingles is common in adults.”","The recombinant zoster vaccine is a 2-dose series starting at age 50."],
+["+“A tetanus booster every 10 years and a flu shot every year.”","Correct. Adults need Td or Tdap every 10 years and a yearly flu vaccine."],
+["“You need the pneumococcal vaccine now and every year after.”","Pneumococcal vaccine is given at 65, or earlier only for certain risk conditions."]],
+k:"Adult vaccines: flu yearly, Td/Tdap every 10 yr (Tdap in each pregnancy), zoster at 50+ (2 doses), pneumococcal at 65+."},
+
+{t:'mc',s:'health',tp:'Client teaching',d:3,
+q:"A client who smokes says, “I know I should quit sometime in the next few months, but I'm not ready to set a date.” Which stage of change is the client in?",
+o:[["Precontemplation","Precontemplation means the client does not see a problem or intend to change."],
+["+Contemplation","Correct. The client is thinking about changing within about 6 months but has not committed."],
+["Preparation","Preparation means the client plans to change soon and has taken small steps, like setting a date."],
+["Action","Action means the client has already changed the behavior."]],
+k:"Stages of change: precontemplation → contemplation → preparation → action → maintenance. Match teaching to the stage (pros and cons for contemplation)."},
+
+{t:'mc',s:'health',tp:'Physical assessment',d:1,
+q:"A nurse is assessing a client's skin temperature. Which part of the hand should the nurse use?",
+o:[["Fingertips","Fingertips detect fine detail such as texture and pulses."],
+["Palm","The palm is used for vibration (fremitus)."],
+["+Dorsal surface","Correct. The back of the hand is the most sensitive to temperature."],
+["Ulnar edge","The ulnar edge is also used for vibration."]],
+k:"Palpation: dorsal hand = temperature; finger pads = texture, pulses, size; palm or ulnar surface = vibration."},
+
+{t:'sata',s:'health',tp:'Aging changes',d:2,
+q:"A nurse is caring for an 80-year-old client. Which findings are expected changes of aging? Select all that apply.",
+o:[["+Decreased skin elasticity","Correct. Loss of collagen and elastin reduces elasticity."],
+["+Difficulty hearing high-pitched sounds","Correct. Presbycusis affects high frequencies first."],
+["Sudden confusion that started yesterday","Acute confusion is delirium, not normal aging. It needs a workup."],
+["+Needing more light to read","Correct. Pupils get smaller and the lens yellows, so more light is needed."],
+["Urinary incontinence","Incontinence is common but is not a normal part of aging, and it should be assessed."]],
+k:"Expected aging: thin dry skin, presbyopia, presbycusis, slower GI motility, decreased bladder capacity, less muscle mass. Not normal: sudden confusion, incontinence, falls."},
+
+/* ===== PSYCHOSOCIAL (4) ===== */
+{t:'mc',s:'psych',tp:'Therapeutic communication',d:2,
+q:"A client who has advanced heart failure says, “I'm just a burden on my family now.” Which response by the nurse is therapeutic?",
+o:[["“Your family loves you and doesn't think of you that way.”","This is false reassurance and dismisses what the client feels."],
+["“You shouldn't think like that.”","Disapproving blocks the client from sharing feelings."],
+["+“You feel like a burden. What makes you feel that way?”","Correct. Reflecting the feeling and exploring opens the conversation."],
+["“Everyone with heart failure feels that way at some point.”","Generalizing minimizes the client's individual experience."]],
+k:"Reflect the feeling, then explore it. Avoid reassuring, disapproving, generalizing, and advising."},
+
+{t:'sata',s:'psych',tp:'Grief, loss & end of life',d:2,
+q:"A nurse is caring for a client who is actively dying. The family asks what changes to expect. Which findings should the nurse include? Select all that apply.",
+o:[["+Mottled, cool skin on the hands and feet","Correct. Circulation decreases at the end of life."],
+["+Periods of apnea alternating with deep breaths (Cheyne-Stokes)","Correct. This is a common breathing pattern near death."],
+["Increased appetite and thirst","Intake decreases as the body slows down."],
+["+Noisy breathing from secretions in the throat","Correct. The “death rattle” is from secretions the client cannot clear."],
+["+Decreased urine output","Correct. Kidney perfusion falls near death."]],
+k:"Signs of approaching death: mottling, cool extremities, Cheyne-Stokes, noisy secretions, less urine, less intake, more sleep. Hearing may remain, so keep talking to the client."},
+
+{t:'mc',s:'psych',tp:'Stress & coping',d:3,
+q:"A client in the emergency department is pacing, breathing rapidly, and cannot follow directions after a car crash. The nurse recognizes severe anxiety. Which action should the nurse take?",
+o:[["Teach the client how the injuries will be treated","A client with severe anxiety cannot focus on or retain teaching."],
+["Leave the client alone in a quiet room to calm down for a few minutes","Clients with severe anxiety should not be left alone."],
+["Ask the client to describe in detail what happened in the crash","Detailed recall may increase anxiety at this level."],
+["+Stay with the client and use short, simple sentences","Correct. Calm presence, clear brief direction, and lower stimulation help lower anxiety."]],
+k:"Mild/moderate anxiety: can learn, use problem solving. Severe/panic: stay, short simple sentences, calm voice, reduce stimuli, safety first, teach later."},
+
+{t:'mc',s:'psych',tp:'Cultural & spiritual care',d:2,
+q:"A client who is a Jehovah's Witness has a hemoglobin of 7.8 g/dL (normal female 12–16, male 14–18) before surgery and refuses a blood transfusion. Which action should the nurse take?",
+o:[["Explain that the client could die and must accept the transfusion","Pressuring a competent adult violates their autonomy."],
+["Ask the family to convince the client to accept the blood","The decision belongs to the competent client."],
+["Give the transfusion during surgery while the client is under anesthesia","Giving blood against the client's refusal is battery."],
+["+Respect the decision and notify the provider so blood alternatives can be discussed","Correct. The nurse supports autonomy and advocates for alternatives such as volume expanders or erythropoietin."]],
+k:"Respect religious and cultural decisions of competent adults. Advocate for acceptable alternatives and document the informed refusal."},
+
+/* ===== BASIC CARE & COMFORT (8) ===== */
+{t:'sata',s:'comfort',tp:'Skin & pressure injury prevention',d:2,
+q:"A nurse is caring for a client who is immobile and has a Braden score of 12. Which actions should the nurse include to prevent pressure injury? Select all that apply.",
+o:[["+Reposition the client at least every 2 hours","Correct. Regular turning relieves pressure on bony areas."],
+["+Keep the head of the bed at 30° or lower unless contraindicated","Correct. Higher elevation increases shear on the sacrum."],
+["Massage reddened bony prominences","Massage can damage tissue that is already at risk."],
+["+Use a lift sheet to move the client up in bed","Correct. Lifting instead of dragging prevents friction and shear."],
+["Place the client on a donut-shaped cushion","Donut cushions reduce blood flow to surrounding tissue."]],
+k:"Braden 6–23, lower = higher risk (18 or less is at risk). Prevent: turn every 2 hr, HOB 30° or lower, lift sheet, pressure-redistribution surface, manage moisture, nutrition and protein."},
+
+{t:'mc',s:'comfort',tp:'Positioning & mobility',d:2,
+q:"A nurse is teaching a client how to go up stairs with crutches. Which instruction should the nurse give?",
+o:[["“Move the crutches up first, then your strong leg.”","Going up, the strong leg leads. The crutches stay with the weak leg."],
+["“Move your injured leg up first, then your crutches.”","The injured leg follows when going up."],
+["+“Step up with your strong leg first, then bring up the crutches and the weak leg.”","Correct. “Up with the good”: the strong leg lifts the body, then the crutches and injured leg follow."],
+["“Move both crutches and both legs up at the same time.”","This is unstable and could cause a fall."]],
+k:"Stairs: up with the good (strong leg first), down with the bad (crutches and weak leg first)."},
+
+{t:'sata',s:'comfort',tp:'Positioning & mobility',d:2,
+q:"A nurse is caring for a client who has been on bed rest for 2 weeks. Which complications of immobility should the nurse monitor for? Select all that apply.",
+o:[["+Orthostatic hypotension","Correct. Blood pressure regulation weakens with bed rest."],
+["+Atelectasis","Correct. Shallow breathing and pooled secretions collapse alveoli."],
+["+Renal calculi","Correct. Calcium released from bone can form kidney stones."],
+["Increased muscle mass","Muscles atrophy with immobility."],
+["+Constipation","Correct. GI motility slows."],
+["Increased bone density","Bones lose calcium and density with immobility."]],
+k:"Immobility affects every system: contractures and atrophy, bone loss, orthostatic hypotension and DVT, atelectasis and pneumonia, constipation, urinary stasis and stones, pressure injuries, depression."},
+
+{t:'mc',s:'comfort',tp:'Nutrition & feeding',d:2,
+q:"A nurse is feeding a client who has dysphagia after a stroke. Which action should the nurse take?",
+o:[["Have the client lie on the unaffected side while eating","Lying down increases the risk of aspiration."],
+["Use a straw for thin liquids so the client can control the amount","Straws make liquids move faster and increase aspiration risk."],
+["+Have the client tuck the chin when swallowing","Correct. A chin tuck (with the client sitting upright at 90°) helps protect the airway."],
+["Place food on the affected side of the mouth to strengthen the weak muscles","Food is placed on the unaffected side, where the client has better control."]],
+k:"Dysphagia feeding: upright 90°, chin tuck, small bites, food on the strong side, thickened liquids as ordered, no straws, stay upright 30 min after."},
+
+{t:'mc',s:'comfort',tp:'Urinary elimination',d:3,
+q:"A nurse is inserting an indwelling urinary catheter for a female client and accidentally inserts the catheter into the vagina. Which action should the nurse take?",
+o:[["Remove the catheter, wipe it with an antiseptic, and reinsert it into the urethra","The catheter is now contaminated and cannot be reused."],
+["+Leave it in place and insert a new sterile catheter","Correct. The misplaced catheter stays in the vagina as a landmark for the urethra, and a new sterile catheter prevents infection."],
+["Remove the catheter and finish the procedure using the same sterile gloves","The gloves may be contaminated, and the nurse needs a new sterile catheter."],
+["Leave the catheter in place and document that urine did not return","The catheter must be placed correctly in the urethra."]],
+k:"Missed into the vagina: leave it in as a landmark, get a new sterile kit, insert into the urethra, then remove the misplaced one."},
+
+{t:'mc',s:'comfort',tp:'Bowel elimination',d:2,
+q:"A nursing home resident who has not had a bowel movement in 5 days now has small amounts of liquid stool leaking. Which condition should the nurse suspect?",
+o:[["+Fecal impaction","Correct. Liquid stool can seep around a hard mass of stool."],
+["Viral gastroenteritis","Gastroenteritis causes frequent loose stools, not leakage after days without a bowel movement."],
+["Lactose intolerance","Lactose intolerance causes diarrhea and bloating after dairy, not a 5-day gap."],
+["Normal aging","Leakage after 5 days without a BM is not normal."]],
+k:"Fecal impaction: no BM for days, oozing liquid stool, rectal fullness, abdominal pain, confusion in older adults. Digital removal may be prescribed; watch for vagal response (bradycardia)."},
+
+{t:'mc',s:'comfort',tp:'Pain & comfort measures',d:2,
+q:"A nurse is assessing pain in a client who has advanced dementia and cannot describe their pain. Which approach should the nurse use?",
+o:[["Use the 0-to-10 numeric rating scale","The client cannot reliably self-report a number."],
+["Assume the client is not in pain if they are not crying","Absence of crying does not mean absence of pain."],
+["+Use a behavioral tool such as the PAINAD scale","Correct. PAINAD scores breathing, vocalizing, facial expression, body language, and consolability."],
+["Ask the family to choose a number for the client's pain","Family input helps, but a validated behavioral scale is used."]],
+k:"Nonverbal pain: PAINAD (dementia), FLACC (young children and nonverbal clients), CPOT (ICU). Pain is what the client says it is, when they can say it."},
+
+{t:'mc',s:'comfort',tp:'Hygiene',d:3,
+q:"An older adult client who has dementia becomes agitated and strikes out during morning bathing. Which approach should the nurse use?",
+o:[["Get two more staff members to hold the client while bathing quickly","Restraining increases fear and agitation."],
+["Skip bathing for the rest of the week until the client is calmer and more cooperative","Hygiene is still needed. The nurse adjusts the approach."],
+["Explain in detail why a shower is necessary for health","Long explanations overwhelm clients who have dementia."],
+["+Try a towel bath using simple one-step directions","Correct. A towel bath at the client's usual time in a warm, private room, with simple cues, reduces agitation."]],
+k:"Bathing a client with dementia: keep the routine, warm room, privacy, one-step cues, towel or bag bath, stop and try later if agitated."},
+
+/* ===== PHARMACOLOGICAL & PARENTERAL (5) ===== */
+{t:'fill',s:'pharm',tp:'Dosage calculation',d:2,
+q:"A provider prescribes gentamicin 2 mg/kg IV every 8 hr for a client who weighs 176 lb. How many mg should the nurse give per dose? (Round to the nearest whole number.)",
+a:160, tol:0, u:'mg',
+w:"Convert pounds to kilograms: 176 lb ÷ 2.2 = 80 kg. Then 2 mg/kg × 80 kg = 160 mg per dose.",
+k:"Weight-based dosing: convert lb to kg first (÷ 2.2), then multiply by the mg/kg dose."},
+
+{t:'fill',s:'pharm',tp:'Dosage calculation',d:3,
+q:"A provider prescribes heparin 1,200 units/hr by continuous IV infusion. Available is heparin 25,000 units in 500 mL of 0.45% sodium chloride. How many mL/hr should the nurse set the pump to deliver? (Round to the nearest whole number.)",
+a:24, tol:0, u:'mL/hr',
+w:"Concentration: 25,000 units ÷ 500 mL = 50 units/mL. Rate: 1,200 units/hr ÷ 50 units/mL = 24 mL/hr.",
+k:"Find the concentration (units per mL), then divide the ordered units/hr by it."},
+
+{t:'mc',s:'pharm',tp:'Analgesics & opioid safety',d:2,
+q:"A nurse is teaching a client who will use patient-controlled analgesia (PCA) after surgery. Which statement by the client indicates understanding?",
+o:[["“My wife can press the button for me while I'm sleeping.”","Only the client presses the button. Family pressing it bypasses the safety of sedation."],
+["+“I'll press it when my pain starts.”","Correct. Dosing when pain starts, before it gets bad, keeps pain controlled, and the lockout prevents overdose."],
+["“I can press the button as often as I want and get a dose each time.”","The lockout interval limits how often a dose is delivered."],
+["“I should wait until my pain is a 10 before using it.”","Waiting for severe pain makes it harder to control."]],
+k:"PCA: only the client pushes the button (no PCA by proxy). Lockout prevents overdose. Monitor sedation and respiratory rate; sedation comes before respiratory depression."},
+
+{t:'mc',s:'pharm',tp:'IV therapy & central lines',d:3,
+q:"A nurse is changing the cap on a client's central venous catheter. The client suddenly becomes short of breath with chest pain and a drop in blood pressure. The nurse suspects an air embolism. Which action should the nurse take first?",
+o:[["Elevate the head of the bed to high-Fowler's","Upright positioning lets air travel more easily to the brain and lungs."],
+["+Clamp the catheter and turn the client to the left side","Correct. Clamping stops more air from entering, and left side-lying with the head lowered traps air in the right atrium."],
+["Flush the catheter with 10 mL of saline to clear the air","Flushing could push more air into circulation."],
+["Remove the central line and hold firm pressure over the insertion site","Removal is a provider decision and does not stop air already in circulation."]],
+k:"Air embolism: clamp, left side with head down (Trendelenburg), oxygen, notify provider. Prevent: clamp before opening, Valsalva during cap changes or removal."},
+
+{t:'mc',s:'pharm',tp:'Medication administration',d:2,
+q:"A nurse is applying a new transdermal fentanyl patch for a client. Which action should the nurse take?",
+o:[["Apply the new patch over the same area as the old patch","Using the same site irritates the skin and changes absorption."],
+["Cut the patch in half to lower the dose if the client is very drowsy","Cutting the patch can release a dangerous amount of drug at once."],
+["+Remove the old patch first","Correct. Removing the old patch prevents double dosing. The new patch goes on a clean, dry, hairless site."],
+["Apply a heating pad over the patch to improve absorption","Heat speeds absorption and can cause an overdose."]],
+k:"Patches: remove the old one, rotate sites, clean dry hairless skin, date and initial, no heat, fold used fentanyl patches sticky-side together and dispose per policy."},
+
+/* ===== REDUCTION OF RISK POTENTIAL (6) ===== */
+{t:'mc',s:'risk',tp:'Lab values',d:2,
+q:"A nurse is reviewing laboratory results for a client who takes warfarin for atrial fibrillation. Which result should the nurse report to the provider?",
+o:[["INR 2.5 (normal 0.8–1.1; goal on warfarin 2–3)","This is within the therapeutic range for warfarin."],
+["Platelets 210,000/mm³ (normal 150,000–400,000)","This is within the expected range."],
+["+INR 4.6 (normal 0.8–1.1; goal on warfarin 2–3)","Correct. An INR above the goal range increases the risk of bleeding."],
+["Potassium 4.2 mEq/L (normal 3.5–5.0) and sodium 139 mEq/L (normal 135–145)","This is within the expected range."]],
+k:"Warfarin is monitored with the INR (goal usually 2–3). Heparin is monitored with the aPTT. Antidote for warfarin: vitamin K."},
+
+{t:'mc',s:'risk',tp:'Vital signs technique',d:2,
+q:"A nurse counts a client's radial pulse and finds it irregular. Which action should the nurse take?",
+o:[["Count the radial pulse for 15 seconds and multiply by 4","A short count is inaccurate with an irregular rhythm."],
+["+Count the apical pulse for a full minute","Correct. An irregular pulse is counted apically for 60 seconds."],
+["Check the pulse with a pulse oximeter instead","Oximeters may miss weak beats in an irregular rhythm."],
+["Recheck the radial pulse in 4 hours","An irregular pulse needs to be measured accurately now."]],
+k:"Irregular pulse: apical for 1 full minute. Pulse deficit = apical minus radial, measured by two nurses at the same time."},
+
+{t:'mc',s:'risk',tp:'Specimen collection',d:1,
+q:"A nurse is checking a client's capillary blood glucose. Which action should the nurse take?",
+o:[["Clean the site with alcohol and puncture it while still wet","Wet alcohol can mix with the blood and give a false result."],
+["Puncture the center pad of the fingertip","The center has more nerve endings and is more painful."],
+["+Puncture the side of the fingertip after the alcohol dries","Correct. The sides of the fingertip have fewer nerve endings and good blood flow."],
+["Squeeze the finger hard from the base to get a large drop","Squeezing hard adds tissue fluid and alters the result."]],
+k:"Capillary glucose: wash hands with warm water, let alcohol dry, side of the fingertip, hang the hand down, wipe the first drop if policy says to, don't squeeze hard."},
+
+{t:'mc',s:'risk',tp:'Postoperative care',d:3,
+q:"A client who is 5 days postoperative after abdominal surgery coughs and says, “Something just gave way.” The nurse sees loops of bowel through the incision. Which action should the nurse take first?",
+o:[["Push the bowel gently back into the abdomen","Touching or replacing the organs can injure them and cause infection."],
+["Help the client to a high-Fowler's position","High Fowler's raises abdominal pressure. Low Fowler's with knees bent reduces strain."],
+["+Cover it with a sterile saline-moistened towel","Correct. A moist sterile covering protects the exposed organs from drying and contamination."],
+["Leave the room to call the surgeon right away and get an order","The nurse stays with the client and has someone else call the surgeon."]],
+k:"Evisceration: stay with the client, cover with sterile saline-moistened dressing, low Fowler's with knees bent, monitor for shock, NPO, notify surgeon. Prevent: splint the incision when coughing."},
+
+{t:'mc',s:'risk',tp:'Preoperative care',d:2,
+q:"A nurse is reviewing a client's medication history before an elective surgery next week. Which supplement should the nurse tell the client to stop before surgery?",
+o:[["Calcium carbonate","Calcium does not usually increase surgical risk."],
+["+Ginkgo biloba","Correct. Ginkgo increases bleeding risk and is usually stopped before surgery."],
+["Vitamin D","Vitamin D does not usually increase surgical risk."],
+["A daily multivitamin","A multivitamin is not usually a surgical risk."]],
+k:"Supplements that raise bleeding risk: garlic, ginger, ginkgo, ginseng (the four Gs), fish oil, vitamin E. St. John's wort interacts with anesthesia drugs."},
+
+{t:'mc',s:'risk',tp:'Diagnostic procedures',d:3,
+q:"A client is scheduled for a CT scan with IV contrast. Which finding should the nurse report to the provider before the scan?",
+o:[["The client is allergic to penicillin and had a rash with amoxicillin as a child","Penicillin allergy does not increase the risk of contrast reactions."],
+["The client had nothing to eat for 4 hours","Fasting may be part of the preparation."],
+["+Metformin use and creatinine 2.1 mg/dL (normal 0.6–1.2)","Correct. Contrast can worsen kidney function, and with metformin this raises the risk of lactic acidosis."],
+["The client's blood pressure is 128/80 mm Hg and heart rate is 76/min","This is an expected finding."]],
+k:"Before IV contrast: check allergies (previous contrast reaction), kidney function (creatinine), metformin (usually held at the time of and 48 hr after), pregnancy. After: encourage fluids."},
+
+/* ===== PHYSIOLOGICAL ADAPTATION (3) ===== */
+{t:'mc',s:'phys',tp:'Oxygen therapy & airway',d:2,
+q:"A nurse places a client on a nonrebreather mask. Which finding shows the mask is working correctly?",
+o:[["The reservoir bag collapses completely with each breath","A collapsing bag means the client is not getting enough oxygen flow."],
+["+The bag stays partly inflated","Correct. The reservoir bag should stay at least partly inflated during inhalation, which shows enough oxygen is flowing."],
+["The oxygen flow is set at 4 L/min to prevent drying of the mucous membranes","A nonrebreather needs a high flow, usually 10–15 L/min."],
+["The mask fits loosely so the client can talk easily","The mask should fit snugly to deliver high oxygen concentration."]],
+k:"Nonrebreather: 10–15 L/min, bag stays inflated, snug fit, delivers up to about 90–95%. Simple mask 5–8 L/min. Nasal cannula 1–6 L/min."},
+
+{t:'sata',s:'phys',tp:'Fluid, electrolytes & thermoregulation',d:3,
+q:"A client who takes furosemide has a potassium of 2.9 mEq/L (normal 3.5–5.0). Which findings should the nurse expect? Select all that apply.",
+o:[["+Muscle weakness","Correct. Low potassium impairs muscle contraction."],
+["+Irregular heart rhythm","Correct. Hypokalemia can cause dysrhythmias, including U waves on the ECG."],
+["Hyperactive bowel sounds","Hypokalemia slows the GI tract, causing decreased bowel sounds and constipation."],
+["+Leg cramps","Correct. Muscle cramps are common with low potassium."],
+["Tall, peaked T waves","Tall peaked T waves are a sign of hyperkalemia."]],
+k:"Hypokalemia: weakness, cramps, decreased bowel sounds, flat T and U waves, dysrhythmias. Loop and thiazide diuretics waste potassium."},
+
+{t:'mc',s:'phys',tp:'Wound care & drains',d:2,
+q:"A nurse is emptying a client's closed-suction (Jackson-Pratt) drain. Which action should the nurse take after emptying it?",
+o:[["Leave the drain bulb open to air so it can drain freely","An open bulb loses suction."],
+["Rinse the inside of the bulb with tap water to keep it from clogging with clots","Opening the drain to tap water contaminates the system."],
+["Fill the bulb with sterile saline before closing it to keep the tubing open","The bulb should be empty so it can create suction."],
+["+Squeeze the bulb flat and close the port to restore suction","Correct. Compressing the bulb before closing creates the negative pressure that pulls drainage out."]],
+k:"JP/Hemovac: empty when half full, measure and record, compress and close to restore suction, secure to clothing. Drainage goes from sanguineous → serosanguineous → serous."},
+
+/* ===== CLINICAL JUDGMENT CASE ITEMS (9) ===== */
+{t:'hl',s:'cj',tp:'Recognize cues: urosepsis',d:2,cs:'B1',
+q:"The nurse is reviewing the client's 1400 assessment. Highlight the findings that require immediate follow-up.",
+o:[["+Drowsy and oriented to name only","Correct. A change from the client's baseline (alert, oriented ×3) is an early sign of sepsis in older adults."],
+["+Urine cloudy with sediment and a strong odor","Correct. Cloudy, foul urine suggests a urinary tract infection."],
+["+Catheter bag resting on the floor","Correct. A bag on the floor is a CAUTI risk and must be corrected."],
+["+120 mL urine output in the last 4 hr","Correct. This is 30 mL/hr, at the minimum, and has fallen with low BP."],
+["Lungs clear","Expected finding."],
+["Hip incision clean, dry, edges approximated","Expected finding. The source is not the incision."]],
+k:"In older adults, new confusion is often the first sign of infection or sepsis. Compare with baseline."},
+
+{t:'cz',s:'cj',tp:'Analyze cues: urosepsis',d:3,cs:'B1',
+q:"Complete the following sentence by choosing from the lists of options.",
+c:"The client is most likely developing {1} from a {2}, as shown by the client's {3}.",
+b:[[["+sepsis","Correct. Infection plus fever, tachycardia, tachypnea, hypotension, high WBC, and high lactate meets sepsis criteria."],["hypovolemic shock from bleeding","The incision is dry and there is no sign of blood loss."],["delirium from medication","The fever, high WBC, and infected urine point to infection, not medications."],["dehydration only","Dehydration alone does not cause fever, high WBC, and high lactate."]],
+[["+catheter-associated urinary tract infection","Correct. The catheter has been in for 6 days and urinalysis is positive."],["surgical site infection","The incision is clean and well approximated."],["pneumonia","Lungs are clear and SpO₂ is near baseline."],["pressure injury","No skin breakdown is described."]],
+[["+lactate 3.1 mmol/L (normal 0.5–2.2) and BP 92/54 mm Hg","Correct. High lactate and low BP show poor tissue perfusion."],["SpO₂ 94% on room air","This is a small change and not the key finding."],["creatinine 1.4 mg/dL (normal 0.6–1.2) alone","Creatinine is mildly high but does not show sepsis by itself."],["respiratory rate 16/min","This was the admission value. The current RR is 24/min."]]],
+k:"Sepsis: suspected infection + signs of organ dysfunction (hypotension, high lactate, confusion, low urine output)."},
+
+{t:'sata',s:'cj',tp:'Take actions: urosepsis',d:2,cs:'B1',
+q:"Which actions should the nurse take? Select all that apply.",
+o:[["+Obtain blood cultures before giving the first dose of ceftriaxone","Correct. Cultures before antibiotics give accurate results."],
+["+Start the 0.9% sodium chloride bolus as prescribed","Correct. Fluid resuscitation treats hypotension in sepsis."],
+["+Remove the indwelling catheter and collect the urine culture from the new catheter","Correct. The infected catheter is the source and is replaced per the order."],
+["Hold the antibiotic until culture results return","Antibiotics should start within 1 hr of recognizing sepsis, after cultures are drawn."],
+["+Calculate the mean arterial pressure and notify the provider if it is less than 65 mm Hg","Correct. MAP = (SBP + 2 × DBP) ÷ 3 = (92 + 108) ÷ 3 ≈ 67. Monitor closely and notify below 65."],
+["Encourage the client to take oral fluids instead of IV fluids","The client is drowsy, which makes oral intake unsafe, and IV fluids are needed for hypotension."]],
+k:"Sepsis bundle: lactate, cultures before antibiotics, broad-spectrum antibiotics within 1 hr, 30 mL/kg crystalloid for hypotension or lactate 4 or higher, remove the source."},
+
+{t:'hl',s:'cj',tp:'Recognize cues: opioid respiratory depression',d:2,cs:'B2',
+q:"The nurse is reviewing the 0200 nurses' notes. Highlight the findings that require follow-up.",
+o:[["+History of obstructive sleep apnea","Correct. Sleep apnea greatly increases the risk of opioid-induced respiratory depression."],
+["+Husband has been pressing the PCA button","Correct. PCA by proxy bypasses the built-in safety of sedation."],
+["+Snoring loudly","Correct. Snoring in a sedated client can signal airway obstruction."],
+["+Falls asleep mid-sentence","Correct. This is POSS 3, frequently drowsy and drifts off during conversation."],
+["+Pupils constricted","Correct. Pinpoint pupils are a sign of opioid effect."],
+["Abdominal dressing dry","Expected finding."]],
+k:"Risk factors for opioid respiratory depression: sleep apnea, older age, obesity, first 24 hr after surgery, other sedatives, PCA by proxy."},
+
+{t:'mc',s:'cj',tp:'Take actions: opioid respiratory depression',d:3,cs:'B2',
+q:"Which action should the nurse take first?",
+o:[["Give ondansetron 4 mg IV to prevent vomiting and aspiration while drowsy","There is no sign of nausea. This does not address the respiratory depression."],
+["Increase the PCA lockout interval to 15 minutes","Changing PCA settings needs a provider order and does not treat the current respiratory depression."],
+["+Stop the PCA, stimulate the client, and prepare to give naloxone as ordered","Correct. Stopping the opioid and stimulating the client come first. RR 9/min and POSS 3 also meet the naloxone criteria, so the nurse prepares to give it."],
+["Explain to the husband why he should not press the button","Teaching is important but comes after the client is safe."]],
+k:"POSS 3 or 4 with RR under 10: stop the opioid, stimulate, support airway and oxygen, give naloxone in small doses, call the provider, monitor closely."},
+
+{t:'sn',s:'cj',tp:'Evaluate outcomes: opioid respiratory depression',d:2,cs:'B2',n:3,
+q:"After treatment, the nurse reassesses the client. Select the 3 findings that indicate the client's condition is improving.",
+o:[["+Respiratory rate 16/min with regular depth","Correct. Breathing is back to a normal rate and depth."],
+["+SpO₂ 95% on 2 L/min nasal cannula","Correct. Oxygenation is back to the earlier baseline."],
+["+Awake and able to stay awake during conversation (POSS 2 or lower)","Correct. Sedation level has improved."],
+["Pain rated 9 on a scale of 0 to 10 with tachycardia","Severe pain shows naloxone reversed analgesia too much. The nurse reports this, but it is not improvement."],
+["Snoring resumed with SpO₂ 89%","This shows renewed sedation. Naloxone may be wearing off."]],
+k:"Naloxone can wear off before the opioid does, so monitor sedation and RR for at least 1–2 hr after. Titrate naloxone so pain relief isn't completely reversed."},
+
+{t:'cz',s:'cj',tp:'Analyze cues: diabetic foot ulcer',d:2,cs:'B3',
+q:"Complete the following sentence by choosing from the lists of options.",
+c:"The client's foot ulcer is most likely related to {1}, and the client's A1C shows {2}.",
+b:[[["+peripheral neuropathy","Correct. Decreased sensation to monofilament means the client could not feel the blister."],["venous insufficiency","Venous ulcers occur near the ankle, not on the ball of the foot."],["an allergic reaction to the boots","Nothing suggests an allergy."],["a pressure injury from bed rest","The client is active and was not on bed rest."]],
+[["+poor glucose control over the past 2 to 3 months","Correct. A1C 9.4% (normal less than 5.7%) reflects average glucose over about 3 months."],["good glucose control","An A1C above 7% shows poor control for most adults with diabetes."],["an acute low blood sugar","A1C reflects long-term glucose, not a single low."],["kidney failure","A1C does not measure kidney function."]]],
+k:"A1C goal for most adults with diabetes is under 7%. Neuropathy + poor circulation + high glucose = poor healing and high risk of infection."},
+
+{t:'mc',s:'cj',tp:'Generate solutions: diabetic foot ulcer',d:2,cs:'B3',
+q:"The nurse is planning care for the client. Which outcome is the priority?",
+o:[["The client will lose 10 lb (4.5 kg) before discharge","Weight loss is a long-term goal and not realistic before discharge."],
+["The client will describe the symptoms of hypoglycemia","Important teaching, but not the priority with an active foot infection."],
+["+The client's wound will show decreasing redness and drainage within 72 hours","Correct. The active infection is the most urgent problem, and the outcome is specific and measurable."],
+["The client will find a new job that allows home-cooked meals","This is not a realistic or nursing-focused outcome."]],
+k:"Outcomes are client-centered, specific, measurable, realistic, and time-bound. Address the most urgent actual problem first."},
+
+{t:'sn',s:'cj',tp:'Evaluate outcomes: diabetic foot ulcer',d:2,cs:'B3',n:3,
+q:"The nurse is evaluating the client's understanding of discharge teaching. Select the 3 client statements that indicate understanding.",
+o:[["+“I'll look at the bottoms of my feet with a mirror every night.”","Correct. Daily inspection catches injuries the client cannot feel."],
+["+“I'll always wear socks with my work boots and check inside my boots before putting them on.”","Correct. Socks and checking shoes prevent friction and hidden objects."],
+["“I'll soak my feet in warm water each evening to keep them clean.”","Soaking dries and macerates skin and risks burns."],
+["+“I'll call my provider if I see a blister, a cut, or redness on my feet.”","Correct. Early reporting prevents serious infection."],
+["“My foot will heal faster if I walk on it without the boot.”","The offloading boot takes pressure off the wound and must be worn."],
+["“I'll use a heating pad on my feet when they feel cold.”","Reduced sensation means heating pads can cause burns."]],
+k:"Evaluate teaching by the client's own words. Diabetic foot care: daily checks, socks and proper shoes, no soaking or heat, report any injury, glucose control."}
+]});
+
+
+(function(){
+'use strict';
+var SYS = {
+  mgmt:{name:'Management of Care', bp:'9 items', target:9, part:1},
+  safety:{name:'Safety & Infection Control', bp:'10 items', target:10, part:1},
+  health:{name:'Health Promotion', bp:'6 items', target:6, part:1},
+  psych:{name:'Psychosocial Integrity', bp:'4 items', target:4, part:1},
+  comfort:{name:'Basic Care & Comfort', bp:'8 items', target:8, part:1},
+  pharm:{name:'Pharm & Parenteral', bp:'5 items', target:5, part:1},
+  risk:{name:'Reduction of Risk', bp:'6 items', target:6, part:1},
+  phys:{name:'Physiological Adaptation', bp:'3 items', target:3, part:1},
+  cj:{name:'Clinical Judgment cases', bp:'9 items', target:9, part:2}
+};
+var SYS_ORDER = ['mgmt','safety','health','psych','comfort','pharm','risk','phys','cj'];
+var EXAM_IDS = [1,2];
+var DIFF = {1:'Easy',2:'Medium',3:'Hard'};
+var TYPE = {
+  mc:{name:'Multiple choice', max:1, instr:'Select one answer.'},
+  sata:{name:'Select all that apply', max:2, instr:'Select all that apply.'},
+  ord:{name:'Ordered response', max:1, instr:'Use the arrows to put the items in order, first at the top.'},
+  fill:{name:'Fill in the blank', max:1, instr:'Type a number.'},
+  sn:{name:'Select N', max:1, instr:''},
+  hl:{name:'Highlight', max:1, instr:'Tap or click each finding to highlight it. Tap again to remove it.'},
+  cz:{name:'Drop-down cloze', max:1, instr:'Choose an option from each drop-down.'}
+};
+var KEY = 'fundFinalExams.v1';
+var app = document.getElementById('app');
+var tip = document.getElementById('tip');
+
+/* ---------- storage ---------- */
+function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)||'null'); if(s && s.exams) return s; }catch(e){} return {exams:{}}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+var S = load();
+function ex(id){ if(!S.exams[id]) S.exams[id] = {resp:{}, done:{}, cur:0, attempts:[], active:false}; return S.exams[id]; }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+// [[value|ref]] -> lab chip ; **x** -> bold ; table rows "||a|b||"
+function fmt(s){
+  if(s==null) return '';
+  var h = esc(s);
+  h = h.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, function(_,v,r){ return '<span class="lab">'+v+'<span class="ref">ref '+r+'</span></span>'; });
+  h = h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  h = h.replace(/\((normal [^)]+)\)/g,'<span class="ref">$1</span>');
+  h = h.replace(/\n/g,'<br>');
+  return h;
+}
+function stemHtml(s){
+  // support simple tables: lines starting with | are table rows; first row = header
+  var lines = s.split('\n'), out = [], tbl = null;
+  function flush(){ if(tbl){ out.push('<div class="tablewrap"><table>'+tbl.join('')+'</table></div>'); tbl=null; } }
+  lines.forEach(function(l){
+    if(/^\|/.test(l)){
+      var cells = l.replace(/^\||\|$/g,'').match(/(\[\[[^\]]*\]\]|[^|])+/g) || [];
+      if(!tbl){ tbl=[]; tbl.push('<tr>'+cells.map(function(c){return '<th>'+fmt(c.trim())+'</th>';}).join('')+'</tr>'); }
+      else tbl.push('<tr>'+cells.map(function(c){return '<td>'+fmt(c.trim())+'</td>';}).join('')+'</tr>');
+    } else { flush(); if(l.trim()) out.push('<p>'+fmt(l)+'</p>'); }
+  });
+  flush();
+  return out.join('');
+}
+function seeded(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return function(){ h+=0x6D2B79F5; var t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+function perm(n, key){ var a=[]; for(var i=0;i<n;i++) a.push(i); var r=seeded(key); for(var j=n-1;j>0;j--){ var k=Math.floor(r()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; } return a; }
+function isRight(o){ return o[0].charAt(0)==='+'; }
+function otext(o){ return isRight(o) ? o[0].slice(1) : o[0]; }
+function r2(x){ return Math.round(x*100)/100; }
+function pct(p,m){ return m ? Math.round(p/m*1000)/10 : 0; }
+function fmtPts(x){ return (Math.round(x*100)/100).toString(); }
+
+/* ---------- exam prep ---------- */
+var EX = {};
+(window.EXAMS||[]).forEach(function(e){
+  e.qs.forEach(function(q,i){ q.id = 'e'+e.id+'q'+(i+1); q.max = (q.t==='sata'||q.t==='hl') ? q.o.filter(isRight).length : q.t==='sn' ? q.n : q.t==='cz' ? q.b.length : 1; });
+  // mix systems: deterministic shuffle of question order
+  var order = perm(e.qs.length, 'order-exam-'+e.id);
+  e.list = order.map(function(i){ return e.qs[i]; });
+  EX[e.id] = e;
+});
+
+function score(q, r){
+  if(r==null) return 0;
+  if(q.t==='mc') return isRight(q.o[r]) ? 1 : 0;
+  if(q.t==='ord'){ return r.every(function(x,i){ return x===i; }) ? 1 : 0; }
+  if(q.t==='fill'){ var v=parseNum(r); return (v!=null && Math.abs(v-q.a)<=(q.tol||0)+1e-9) ? 1 : 0; }
+  if(q.t==='sata'||q.t==='hl'){
+    var nC = q.o.filter(isRight).length, c=0, w=0;
+    r.forEach(function(i){ if(isRight(q.o[i])) c++; else w++; });
+    return Math.max(0,c-w);
+  }
+  if(q.t==='sn'){ var cc=0; r.forEach(function(i){ if(isRight(q.o[i])) cc++; }); return cc; }
+  var ok = q.b.map(function(bl,i){ return r[i]!=null && r[i]>=0 && isRight(bl[r[i]]); });
+  if(q.t==='cz'){ return ok.filter(Boolean).length; }
+  if(q.t==='dy'){ return (ok[0]&&ok[1]) ? 2 : 0; }
+  if(q.t==='tr'){ return (ok[0]?1:0) + ((ok[0]&&ok[1])?1:0) + ((ok[0]&&ok[2])?1:0); }
+  return 0;
+}
+function parseNum(x){ if(x==null) return null; var t=String(x).replace(/,/g,'').trim(); if(!/^-?\d*\.?\d+$/.test(t)) return null; return parseFloat(t); }
+function scoreNote(q, r, pts){
+  if(q.t==='ord') return 'All-or-nothing scoring: every item must be in the right place to earn the point.';
+  if(q.t==='fill') return 'Exact-answer scoring: the number must match after rounding as the question directs.';
+  if(q.t==='sata'||q.t==='hl'){
+    var nC=q.o.filter(isRight).length,c=0,w=0; r.forEach(function(i){ if(isRight(q.o[i])) c++; else w++; });
+    return 'NCLEX +/− scoring: '+c+' correct pick'+(c===1?'':'s')+' minus '+w+' incorrect pick'+(w===1?'':'s')+' = '+Math.max(0,c-w)+' of '+nC+' possible.';
+  }
+  if(q.t==='sn'){ var cc=0; r.forEach(function(i){ if(isRight(q.o[i])) cc++; }); return '0/1 scoring: '+cc+' of '+q.n+' picks correct, 1 point each. Wrong picks earn 0 but do not subtract.'; }
+  if(q.t==='cz'){ var k=q.b.filter(function(bl,i){return r[i]>=0&&isRight(bl[r[i]]);}).length; return '0/1 scoring per drop-down: '+k+' of '+q.b.length+' correct.'; }
+  if(q.t==='dy') return 'Rationale scoring: the dyad earns credit only when both drop-downs are correct.';
+  if(q.t==='tr') return 'Rationale scoring: 1 pt for the condition, plus 1 pt for each finding that is correctly paired with a correct condition.';
+  return '';
+}
+
+/* ---------- routing ---------- */
+var view = {name:'home'};
+function go(v){ view=v; hideTip(); render(); window.scrollTo(0,0); }
+function render(){
+  if(view.name==='home') renderHome();
+  else if(view.name==='exam') renderExam();
+  else if(view.name==='results') renderResults();
+  linkTerms(app);
+}
+
+/* ---------- home ---------- */
+function latest(id){ var a=ex(id).attempts; return a.length ? a[a.length-1] : null; }
+function renderHome(){
+  var h = '';
+  h += '<header class="masthead"><div class="eyebrow">NURA 320 · Nursing Fundamentals · ATI RN Fundamentals</div><h1>Fundamentals Practice Exams</h1>'+
+       '<p>Two more full-length practice exams for the ATI RN Fundamentals final, 60 questions each, dealt by the same blueprint as the 60-item ATI practice assessment (Form B). Every question is new: none repeats between these two exams or from the study lab\'s question bank and its 60-question practice exam. They are written in ATI\'s voice and formats: multiple choice, select all that apply, ordered response, dosage fill-in-the-blank, and Next Gen case items with chart tabs (highlight, drop-down, and select N). Rationales show right after you submit, and Back reopens any answered question.</p></header>';
+  h += '<div class="blueprint">'+SYS_ORDER.map(function(k){ return '<div class="bp sys-'+k+'"><b>'+SYS[k].name+'</b><span>'+SYS[k].bp+'</span></div>'; }).join('')+'</div>';
+  h += '<div class="exams" style="margin-top:16px">';
+  EXAM_IDS.forEach(function(id){
+    var e=EX[id], st=ex(id), L=latest(id), answered=Object.keys(st.done).length;
+    var status, btns;
+    if(st.active && answered>0){ status='In progress: '+answered+' of '+e.list.length+' answered'; btns='<button class="btn primary" data-act="resume" data-id="'+id+'">Resume</button>'; }
+    else if(L){ status='Last score'; btns='<button class="btn" data-act="results" data-id="'+id+'">Results</button><button class="btn primary" data-act="start" data-id="'+id+'">Retake</button>'; }
+    else { status='60 questions · about 90 min'; btns='<button class="btn primary" data-act="start" data-id="'+id+'">Start exam</button>'; }
+    if(st.active && answered>0 && L) btns += '<button class="btn" data-act="results" data-id="'+id+'">Last results</button>';
+    h += '<div class="examcard"><div class="eyebrow">Practice exam</div><div class="num">Exam '+id+'</div>'+
+      '<div class="status">'+status+(L && !(st.active&&answered>0) ? '<div class="score">'+pct(L.pts,L.max)+'% <span class="muted" style="font-size:.85rem;font-weight:600">('+fmtPts(L.pts)+' / '+L.max+' pts)</span></div>' : '')+'</div>'+
+      '<div class="btns">'+btns+'</div></div>';
+  });
+  h += '</div>';
+  h += '<section class="panel" style="margin-top:16px"><div><h2>Your progress</h2><p class="muted">Latest score on each exam, overall and by study guide section.</p></div>'+progressChart()+'</section>';
+  h += '<details class="panel" style="margin-top:16px"><summary>How these exams are scored</summary>'+
+    '<ul class="scoring-list">'+
+    '<li><b>Multiple choice</b> (1 pt): right or wrong.</li>'+
+    '<li><b>Select all that apply</b> and <b>highlight</b> (1 pt per correct answer): +/− scoring. Each correct pick earns 1 point and each incorrect pick takes 1 away, never below zero. The point value is hidden until you submit so it doesn\'t give away how many to pick.</li>'+
+    '<li><b>Select N</b> (1 pt per correct pick): wrong picks earn 0 but do not subtract.</li>'+
+    '<li><b>Drop-down cloze</b> (1 pt per drop-down): each drop-down scores on its own.</li>'+
+    '<li><b>Ordered response</b> and <b>dosage fill-in-the-blank</b> (1 pt): all or nothing, like ATI.</li>'+
+    '</ul><p class="muted">Each exam follows the Form B blueprint: Management of Care 9, Safety & Infection Control 10, Health Promotion 6, Psychosocial 4, Basic Care & Comfort 8, Pharm & Parenteral 5, Reduction of Risk 6, Physiological Adaptation 3, and 9 Clinical Judgment case items. Case items show chart tabs above the question; open every tab before answering. Lab values show their normal range next to them, the way the NCLEX and ATI do. Dotted-underlined terms show a definition on hover or tap. The ATI area and topic of each question appear after you answer it.</p>'+
+    '<p class="muted">Scores are saved only in this browser. Each person in your group sees their own.</p>'+
+    '<div class="row"><button class="btn ghost" data-act="askreset">Clear all my saved scores</button></div><div id="resetbox"></div></details>';
+  app.innerHTML = '<div class="stack">'+h+'</div>';
+  app.querySelectorAll('[data-act]').forEach(function(b){ b.addEventListener('click', homeAct); });
+}
+function homeAct(ev){
+  var a=ev.currentTarget.getAttribute('data-act'), id=+ev.currentTarget.getAttribute('data-id');
+  if(a==='start'){ var st=ex(id); st.resp={}; st.done={}; st.cur=0; st.active=true; save(); go({name:'exam', id:id}); }
+  else if(a==='resume'){ go({name:'exam', id:id}); }
+  else if(a==='results'){ go({name:'results', id:id}); }
+  else if(a==='askreset'){ document.getElementById('resetbox').innerHTML='<div class="confirm"><span>Delete every saved answer and score on this device?</span><button class="btn" data-x="yes">Delete</button><button class="btn ghost" data-x="no">Keep them</button></div>';
+    document.querySelectorAll('[data-x]').forEach(function(b){ b.addEventListener('click',function(){ if(b.getAttribute('data-x')==='yes'){ S={exams:{}}; save(); } render(); }); }); }
+}
+function partPct(a,part){ var p=0,m=0; SYS_ORDER.forEach(function(k){ if(SYS[k].part===part && a.sys[k]){ p+=a.sys[k][0]; m+=a.sys[k][1]; } }); return pct(p,m); }
+function progressChart(){
+  var pts=EXAM_IDS.map(function(id){ return latest(id); });
+  if(!pts.some(Boolean)) return '<p class="muted">Finish Exam 1 to see your baseline here. Exam 2 will plot against it.</p>';
+  var W=640,H=260,L=44,R=120,T=16,B=36, iw=W-L-R, ih=H-T-B;
+  function x(i){ return L + iw*(0.15+0.7*i/(EXAM_IDS.length-1)); } function y(v){ return T + ih*(1-v/100); }
+  var s='<div class="chartwrap"><svg class="chart" viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:420px" role="img" aria-label="Score by exam">';
+  [0,25,50,75,100].forEach(function(v){ s+='<line x1="'+L+'" x2="'+(L+iw)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>'; });
+  s+='<line x1="'+L+'" x2="'+(L+iw)+'" y1="'+y(77)+'" y2="'+y(77)+'" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/><text x="'+(L+iw+6)+'" y="'+(y(77)+4)+'">77% line</text>';
+  EXAM_IDS.forEach(function(_,i){ s+='<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle" class="lbl">Exam '+(i+1)+'</text>'; });
+  var series = [{k:'ALL',color:'var(--accent)',w:4,label:'Overall'},{k:'P1',color:'var(--p1)',w:2,label:'Client-needs items'},{k:'P2',color:'var(--p2)',w:2,label:'Clinical Judgment cases'}];
+  var lastY = [];
+  series.forEach(function(se){
+    var p=[]; pts.forEach(function(a,i){ if(!a) return; var v = se.k==='ALL' ? pct(a.pts,a.max) : partPct(a, se.k==='P1'?1:2); p.push([x(i),y(v),v]); });
+    if(p.length>1) s+='<polyline fill="none" stroke="'+se.color+'" stroke-width="'+se.w+'" stroke-linejoin="round" stroke-linecap="round" points="'+p.map(function(q){return q[0]+','+q[1];}).join(' ')+'"/>';
+    p.forEach(function(q,j){ s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(se.w+2)+'" fill="'+se.color+'"><title>'+se.label+': '+q[2]+'%</title></circle>'; });
+    if(se.k==='ALL') p.forEach(function(q){ s+='<text x="'+q[0]+'" y="'+(q[1]-12)+'" text-anchor="middle" class="lbl">'+q[2]+'%</text>'; });
+  });
+  s+='</svg></div>';
+  s+='<div class="legend">'+series.map(function(se){ return '<span style="color:'+se.color+'"><i></i><span style="color:var(--muted)">'+se.label+'</span></span>'; }).join('')+'</div>';
+  return s;
+}
+
+/* ---------- exam ---------- */
+function renderExam(){
+  var e=EX[view.id], st=ex(view.id), n=e.list.length;
+  if(st.cur>=n) st.cur=n-1;
+  var q=e.list[st.cur], done=!!st.done[q.id], r=st.resp[q.id];
+  var answered=Object.keys(st.done).length;
+  var h='<div class="topbar"><div class="row"><button class="btn ghost" id="exit">← Save &amp; exit</button><span class="spacer"></span><b style="font-family:var(--display)">Exam '+view.id+'</b><span class="muted">Question '+(st.cur+1)+' of '+n+'</span></div>'+
+        '<div class="progress"><i style="width:'+(answered/n*100)+'%"></i></div></div>';
+  h+='<article class="qcard"><div class="qmeta">'+
+     '<span class="chip d'+q.d+'"><span class="bars">'+[1,2,3].map(function(i){return '<i class="'+(i<=q.d?'on':'')+'" style="height:'+(3+i*2)+'px"></i>';}).join('')+'</span>'+DIFF[q.d]+'</span>'+
+     (done?'<span class="chip sys-'+q.s+'"><span class="dot"></span>'+esc(SYS[q.s].name)+'</span><span class="chip topicchip">'+esc(q.tp)+'</span>':'')+'<span class="spacer"></span><span class="qtype">'+TYPE[q.t].name+'</span></div>';
+  if(q.cs) h+=renderCase(q);
+  h+='<div class="stem">'+stemHtml(q.q)+'</div>';
+  var instr = q.t==='sn' ? 'Select '+q.n+'.' : TYPE[q.t].instr;
+  if(q.t!=='sata' && instr) h+='<div class="instr">'+instr+'</div>';
+  if(q.t==='mc'||q.t==='sata'||q.t==='sn') h+=renderOpts(q, r, done);
+  else if(q.t==='hl') h+=renderHl(q, r, done);
+  else if(q.t==='ord') h+=renderOrd(q, r, done);
+  else if(q.t==='fill') h+=renderFill(q, r, done);
+  else h+=renderCloze(q, r, done);
+  if(done){
+    var pts=score(q,r), cls = pts>=q.max?'full':(pts>0?'part':'zero');
+    h+='<div class="feedback '+cls+'"><div class="pts">'+(cls==='full'?'Correct':cls==='part'?'Partly correct':'Incorrect')+' · '+fmtPts(pts)+' / '+q.max+' pts</div>'+
+       (q.t!=='mc' ? '<div class="muted" style="font-size:.9rem">'+scoreNote(q,r,pts)+'</div>' : '')+'</div>';
+    if(q.k) h+='<div class="takeaway"><b>Key point:</b> '+fmt(q.k)+'</div>';
+    var g=(window.GUIDE||{})[q.tp]; if(g && g.topics) h+='<div class="row" style="font-size:.92rem"><span class="muted">Study it:</span>'+g.topics.map(function(t){ return '<a href="index.html#topic/'+t+'">'+esc(topicName(t))+' →</a>'; }).join('')+'</div>';
+  }
+  h+='</article>';
+  var canSubmit = ready(q, r);
+  h+='<div class="navrow"><button class="btn" id="back" '+(st.cur===0?'disabled':'')+'>← Back</button><span class="spacer"></span>';
+  if(!done) h+='<button class="btn primary" id="submit" '+(canSubmit?'':'disabled')+'>Submit answer</button>';
+  else if(st.cur<n-1) h+='<button class="btn primary" id="next">Next question →</button>';
+  else h+='<button class="btn primary" id="finish">'+(answered===n?'See my results':'Finish ('+answered+' of '+n+' answered)')+'</button>';
+  h+='</div>';
+  if(done && st.cur<n-1 && answered===n) h+='<div class="row" style="margin-top:8px"><span class="spacer"></span><button class="btn" id="finish2">See my results</button></div>';
+  // navigator
+  h+='<details style="margin-top:18px"><summary class="muted" style="cursor:pointer">Jump to a question</summary><div class="navgrid">'+
+     e.list.map(function(qq,i){ var d=st.done[qq.id]; var c=''; if(d){ var p=score(qq,st.resp[qq.id]); c=p>=qq.max?'full':(p>0?'part':'zero'); }
+       var reachable = d || i===firstOpen(e,st);
+       return '<button data-j="'+i+'" class="'+c+(i===st.cur?' cur':'')+'" '+(reachable?'':'disabled')+' aria-label="Question '+(i+1)+'">'+(i+1)+'</button>'; }).join('')+
+     '</div><p class="muted" style="font-size:.85rem;margin-top:6px">Answered questions open with their rationales. Unanswered questions open in order.</p></details>';
+  app.innerHTML=h;
+  bindExam(q, done);
+}
+function firstOpen(e,st){ for(var i=0;i<e.list.length;i++){ if(!st.done[e.list[i].id]) return i; } return e.list.length-1; }
+function ready(q,r){
+  if(q.t==='ord') return true;
+  if(r==null) return false;
+  if(q.t==='mc') return true;
+  if(q.t==='fill') return parseNum(r)!=null;
+  if(q.t==='hl') return r.length>0;
+  if(q.t==='sata') return r.length>0;
+  if(q.t==='sn') return r.length===q.n;
+  return r.every(function(x){ return x!=null && x>=0; });
+}
+function renderOpts(q, r, done){
+  var multi = q.t!=='mc', order = perm(q.o.length, q.id), sel = multi ? (r||[]) : (r==null?[]:[r]);
+  var h='<div class="opts" role="'+(multi?'group':'radiogroup')+'">';
+  order.forEach(function(i, pos){
+    var o=q.o[i], chosen = sel.indexOf(i)>-1, right=isRight(o);
+    var cls='opt '+(multi?'check':'radio'), tag='';
+    if(!done && chosen) cls+=' sel';
+    if(done){
+      if(chosen && right){ cls+=' right'; tag='Your pick · correct'; }
+      else if(chosen && !right){ cls+=' wrong'; tag='Your pick · incorrect'; }
+      else if(!chosen && right){ cls+=' missed'; tag='Correct answer'+(multi?' (missed)':''); }
+    }
+    var mk = chosen ? (multi?'✓':'●') : '';
+    h+='<button class="'+cls+'" data-o="'+i+'" '+(done?'disabled':'')+' role="'+(multi?'checkbox':'radio')+'" aria-checked="'+chosen+'">'+
+       '<span class="line"><span class="mark" aria-hidden="true">'+mk+'</span><span>'+String.fromCharCode(65+pos)+'. '+fmt(otext(o))+(tag?'<br><span class="tag">'+tag+'</span>':'')+'</span></span>'+
+       (done?'<span class="rat'+(right||chosen?'':' dim')+'">'+fmt(o[1])+'</span>':'')+'</button>';
+  });
+  return h+'</div>';
+}
+var TOPIC_NAMES={deleg:'Delegation',handoff:'Handoff & continuity',legal:'Legal & ethical',timemgmt:'Time management',priority:'Priorities',falls:'Falls & restraints',ergo:'Ergonomics',infection:'Infection control',homesafe:'Home & fire safety',medsafety:'Medication & client safety',teach:'Client teaching',screen:'Screening',growth:'Growth & development',coping:'Coping',therapeutic:'Therapeutic communication',grief:'Grief & end of life',mobility:'Mobility',hygiene:'Hygiene',diets:'Diets & feeding',elim:'Elimination',skin:'Skin & pressure injury',pain:'Pain',medadmin:'Medication administration',inject:'Injections & insulin',ivtherapy:'IV therapy',enteral:'Enteral tubes',calc:'Dosage calculation',vitals:'Vital signs',labs:'Labs & specimens',postop:'Perioperative care',trach:'Oxygen & trach care',wound:'Wound care',neurofluid:'Fluids, seizures & neuro',ncjmm:'Clinical judgment model'};
+function topicName(t){ return TOPIC_NAMES[t]||t; }
+function renderCase(q){
+  var tabs=(window.CASES||{})[q.cs]||[], sel=caseTab[q.cs]||0;
+  var h='<div class="case"><div class="casetabs" role="tablist">'+tabs.map(function(t,i){ return '<button role="tab" class="ctab'+(i===sel?' on':'')+'" aria-selected="'+(i===sel)+'" data-ct="'+i+'">'+esc(t[0])+'</button>'; }).join('')+'</div>';
+  h+='<div class="casebody" role="tabpanel">'+(tabs[sel]?fmt(tabs[sel][1]):'')+'</div></div>';
+  return h;
+}
+var caseTab={};
+function renderHl(q, r, done){
+  var sel=r||[], h='<div class="hlbox">';
+  q.o.forEach(function(o,i){
+    var chosen=sel.indexOf(i)>-1, right=isRight(o), cls='hl';
+    if(!done && chosen) cls+=' on';
+    if(done){ if(chosen&&right) cls+=' right'; else if(chosen) cls+=' wrong'; else if(right) cls+=' missed'; }
+    h+='<button class="opt '+cls+'" data-o="'+i+'" '+(done?'disabled':'')+' aria-pressed="'+chosen+'">'+fmt(otext(o))+'</button> ';
+  });
+  h+='</div>';
+  if(done){
+    h+='<div class="blankrats"><div class="blankrat"><ul>'+q.o.map(function(o,i){ var right=isRight(o), mine=sel.indexOf(i)>-1;
+      return '<li class="'+(right?'ok':'')+'"><b>'+(right?'✓ ':mine?'✗ ':'')+fmt(otext(o))+(mine?' (you highlighted)':'')+'</b>: <span>'+fmt(o[1])+'</span></li>'; }).join('')+'</ul></div></div>';
+  }
+  return h;
+}
+function ordInit(q){ return perm(q.o.length, q.id+'-ord'); }
+function renderOrd(q, r, done){
+  var a=r||ordInit(q), h='<ol class="ordlist">';
+  a.forEach(function(oi,pos){
+    var cls='orditem'; if(done) cls+= (oi===pos?' right':' wrong');
+    h+='<li class="'+cls+'"><span class="ordtext">'+fmt(otext(q.o[oi]))+(done&&oi!==pos?'<br><span class="tag">Belongs in position '+(oi+1)+'</span>':'')+'</span>'+
+      (done?'':'<span class="ordbtns"><button class="btn mini" data-up="'+pos+'" '+(pos===0?'disabled':'')+' aria-label="Move up">▲</button><button class="btn mini" data-dn="'+pos+'" '+(pos===a.length-1?'disabled':'')+' aria-label="Move down">▼</button></span>')+'</li>';
+  });
+  h+='</ol>';
+  if(done) h+='<div class="blankrats"><div class="blankrat"><div><b>Correct order</b></div><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.94rem">'+q.o.map(function(o){ return '<li><b>'+fmt(otext(o))+'</b>: '+fmt(o[1])+'</li>'; }).join('')+'</ol></div></div>';
+  return h;
+}
+function renderFill(q, r, done){
+  var v=r==null?'':String(r), ok=done && score(q,r)===1;
+  var h='<div class="fill"><input id="fillin" inputmode="decimal" autocomplete="off" value="'+esc(v)+'" '+(done?'disabled':'')+' class="'+(done?(ok?'right':'wrong'):'')+'" aria-label="Answer"> <span>'+esc(q.u)+'</span></div>';
+  if(done) h+='<div class="blankrats"><div class="blankrat"><div><b>Answer: '+q.a+' '+esc(q.u)+'</b>'+(ok?'':' · you entered '+esc(v||'nothing'))+'</div><p>'+fmt(q.w)+'</p></div></div>';
+  return h;
+}
+function renderCloze(q, r, done){
+  r = r || q.b.map(function(){return -1;});
+  var orders = q.b.map(function(bl,bi){ return perm(bl.length, q.id+'-b'+bi); });
+  var html = fmt(q.c).replace(/\{(\d)\}/g, function(_,d){
+    var bi=+d-1, bl=q.b[bi], cls='';
+    if(done) cls = (r[bi]>=0 && isRight(bl[r[bi]])) ? 'right' : 'wrong';
+    var s='<select data-b="'+bi+'" id="'+q.id+'-b'+bi+'" class="'+cls+'" '+(done?'disabled':'')+' aria-label="Drop-down '+(bi+1)+'"><option value="-1">Select…</option>';
+    orders[bi].forEach(function(oi){ s+='<option value="'+oi+'" '+(r[bi]===oi?'selected':'')+'>'+esc(otext(bl[oi]))+'</option>'; });
+    return s+'</select>';
+  });
+  var h='<div class="cloze">'+html+'</div>';
+  if(done){
+    h+='<div class="blankrats">'+q.b.map(function(bl,bi){
+      var ok = r[bi]>=0 && isRight(bl[r[bi]]);
+      return '<div class="blankrat"><div><b>Drop-down '+(bi+1)+'</b> · <span style="color:var(--'+(ok?'good':'bad')+')">'+(ok?'correct':'incorrect')+'</span></div><ul>'+
+        orders[bi].map(function(oi){ var o=bl[oi], right=isRight(o), mine=r[bi]===oi;
+          return '<li class="'+(right?'ok':'')+'"><b>'+(right?'✓ ':mine?'✗ ':'')+esc(otext(o))+(mine?' (your pick)':'')+'</b>: <span>'+fmt(o[1])+'</span></li>'; }).join('')+'</ul></div>';
+    }).join('')+'</div>';
+  }
+  return h;
+}
+function bindExam(q, done){
+  var st=ex(view.id), e=EX[view.id];
+  document.getElementById('exit').onclick=function(){ save(); go({name:'home'}); };
+  var back=document.getElementById('back'); if(back) back.onclick=function(){ st.cur=Math.max(0,st.cur-1); save(); go(view); };
+  var next=document.getElementById('next'); if(next) next.onclick=function(){ st.cur++; save(); go(view); };
+  var fin=document.getElementById('finish'); if(fin) fin.onclick=finish;
+  var fin2=document.getElementById('finish2'); if(fin2) fin2.onclick=finish;
+  var sub=document.getElementById('submit'); if(sub) sub.onclick=function(){ if(!ready(q,st.resp[q.id])) return; st.done[q.id]=true; save(); render(); };
+  app.querySelectorAll('[data-j]').forEach(function(b){ b.onclick=function(){ st.cur=+b.getAttribute('data-j'); save(); go(view); }; });
+  app.querySelectorAll('[data-ct]').forEach(function(b){ b.onclick=function(){ caseTab[q.cs]=+b.getAttribute('data-ct'); var y=window.scrollY; render(); window.scrollTo(0,y); }; });
+  if(done) return;
+  if(q.t==='ord' && !st.resp[q.id]) st.resp[q.id]=ordInit(q);
+  app.querySelectorAll('[data-up],[data-dn]').forEach(function(b){ b.onclick=function(){
+    var a=st.resp[q.id].slice(), up=b.hasAttribute('data-up'), p=+(b.getAttribute(up?'data-up':'data-dn')), t=up?p-1:p+1, x=a[p]; a[p]=a[t]; a[t]=x; st.resp[q.id]=a; save(); var y=window.scrollY; render(); window.scrollTo(0,y); }; });
+  var fi=document.getElementById('fillin'); if(fi) fi.addEventListener('input',function(){ st.resp[q.id]=fi.value; save(); var s2=document.getElementById('submit'); if(s2) s2.disabled=!ready(q,fi.value); });
+  app.querySelectorAll('[data-o]').forEach(function(b){ b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-o');
+    if(q.t==='mc') st.resp[q.id]=i;
+    else { var a=(st.resp[q.id]||[]).slice(), k=a.indexOf(i); if(k>-1) a.splice(k,1); else { if(q.t==='sn' && a.length>=q.n) a.shift(); a.push(i); } st.resp[q.id]=a; }
+    save(); var y=window.scrollY; render(); window.scrollTo(0,y);
+  }); });
+  app.querySelectorAll('select[data-b]').forEach(function(sel){ sel.addEventListener('change',function(){
+    var a=(st.resp[q.id]||q.b.map(function(){return -1;})).slice(); a[+sel.getAttribute('data-b')]=+sel.value; st.resp[q.id]=a; save();
+    var s=document.getElementById('submit'); if(s) s.disabled=!ready(q,a);
+  }); });
+}
+function finish(){
+  var st=ex(view.id), e=EX[view.id];
+  var res={at:Date.now(), pts:0, max:0, answered:0, sys:{}, topic:{}, diff:{}, type:{}};
+  SYS_ORDER.forEach(function(k){ res.sys[k]=[0,0]; });
+  e.list.forEach(function(q){
+    var p = st.done[q.id] ? score(q, st.resp[q.id]) : 0;
+    if(st.done[q.id]) res.answered++;
+    res.pts+=p; res.max+=q.max; res.sys[q.s][0]+=p; res.sys[q.s][1]+=q.max;
+    var tk=q.s+'|'+q.tp; if(!res.topic[tk]) res.topic[tk]=[0,0,0]; res.topic[tk][0]+=p; res.topic[tk][1]+=q.max; res.topic[tk][2]++;
+    if(!res.diff[q.d]) res.diff[q.d]=[0,0]; res.diff[q.d][0]+=p; res.diff[q.d][1]+=q.max;
+    if(!res.type[q.t]) res.type[q.t]=[0,0]; res.type[q.t][0]+=p; res.type[q.t][1]+=q.max;
+  });
+  res.pts=r2(res.pts);
+  st.attempts.push(res); st.active=false; save();
+  go({name:'results', id:view.id});
+}
+
+/* ---------- results ---------- */
+function verdict(p){
+  if(p>=85) return ['On track','var(--good)','Strong, consistent understanding. Keep sharpening the hard and very hard items.'];
+  if(p>=77) return ['Near the passing line','var(--accent)','You are around the score most nursing programs require (about 77–80%; check your syllabus for your ATI level goal). Close the gaps below to build a margin.'];
+  if(p>=65) return ['Below the passing line','var(--warn)','Targeted review will move this quickly. Start with the sections and topics flagged below.'];
+  return ['Needs foundational review','var(--bad)','Go back to the study lab topics for the areas below: priorities, safety rules, technique, and what to report.'];
+}
+function deltaHtml(now, prev){ if(prev==null) return ''; var d=Math.round((now-prev)*10)/10; if(d===0) return '<span class="delta">±0</span>'; return '<span class="delta '+(d>0?'up':'down')+'">'+(d>0?'▲ +':'▼ ')+d+'</span>'; }
+function renderResults(){
+  var id=view.id, st=ex(id), A=st.attempts, res=A[A.length-1];
+  if(!res){ go({name:'home'}); return; }
+  var P=pct(res.pts,res.max), v=verdict(P);
+  var prevExam=null; for(var k=id-1;k>=1;k--){ if(latest(k)){ prevExam={id:k, a:latest(k)}; break; } }
+  var prevSame = A.length>1 ? A[A.length-2] : null;
+  var C=2*Math.PI*54, off=C*(1-P/100);
+  var h='<div class="row"><button class="btn ghost" id="home">← All exams</button></div>';
+  h+='<section class="panel"><div class="eyebrow">Exam '+id+' results</div><div class="scorehero">'+
+     '<svg class="ring" viewBox="0 0 132 132" aria-label="'+P+' percent"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--sunk)" stroke-width="14"/><circle cx="66" cy="66" r="54" fill="none" stroke="'+v[1]+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 66 66)"/><text x="66" y="72" text-anchor="middle" font-size="28">'+P+'%</text></svg>'+
+     '<div class="stack" style="gap:6px"><div class="verdict" style="color:'+v[1]+'">'+v[0]+'</div><div><b>'+fmtPts(res.pts)+' of '+res.max+' points</b> · '+res.answered+' of '+EX[id].list.length+' questions answered</div><p class="muted">'+v[2]+'</p>'+
+     (prevExam ? '<p>Compared with Exam '+prevExam.id+': <b>'+pct(prevExam.a.pts,prevExam.a.max)+'% → '+P+'%</b> '+deltaHtml(P,pct(prevExam.a.pts,prevExam.a.max))+'</p>' : '')+
+     (prevSame ? '<p class="muted">Your previous attempt at Exam '+id+': '+pct(prevSame.pts,prevSame.max)+'% '+deltaHtml(P,pct(prevSame.pts,prevSame.max))+'</p>' : '')+
+     '</div></div><p class="muted" style="font-size:.88rem">Client-needs items: <b>'+partPct(res,1)+'%</b> · Clinical Judgment cases: <b>'+partPct(res,2)+'%</b>. Select-all and highlight items use +/− scoring.</p></section>';
+  // sections
+  h+='<section class="panel"><div><h2>By ATI area</h2><p class="muted">The marker on each bar is 77%.'+(prevExam?' Change is versus Exam '+prevExam.id+'.':'')+'</p></div><div class="secbars">'+
+    SYS_ORDER.map(function(k){ var s=res.sys[k], p=pct(s[0],s[1]); var pv = prevExam ? pct(prevExam.a.sys[k][0],prevExam.a.sys[k][1]) : null;
+      return '<div class="secbar sys-'+k+'"><div class="name"><b style="color:var(--ink)">'+SYS[k].name+'</b> <span class="muted" style="font-size:.85rem">'+fmtPts(s[0])+'/'+s[1]+' pts</span></div><div class="track"><i style="width:'+p+'%"></i><span class="goal" style="left:77%"></span></div><div class="val">'+p+'% '+deltaHtml(p,pv)+'</div></div>'; }).join('')+
+    '</div></section>';
+  // focus recommendations
+  var topics = Object.keys(res.topic).map(function(tk){ var t=res.topic[tk], sp=tk.split('|'); return {sys:sp[0], tp:sp[1], p:t[0], m:t[1], n:t[2], pc:pct(t[0],t[1])}; });
+  var weak = topics.filter(function(t){ return t.pc<77; }).sort(function(a,b){ return a.pc-b.pc || b.m-a.m; });
+  var sysRank = SYS_ORDER.slice().sort(function(a,b){ return pct(res.sys[a][0],res.sys[a][1]) - pct(res.sys[b][0],res.sys[b][1]); });
+  h+='<section class="panel"><div><h2>What to study next</h2><p class="muted">Your weakest section is <b style="color:var(--ink)">'+SYS[sysRank[0]].name+'</b>'+(pct(res.sys[sysRank[0]][0],res.sys[sysRank[0]][1])<77?'':' (still above 77%)')+'. These topics cost you the most points, worst first, with what to review for each and links to the matching topics in the <a href="index.html">Fundamentals study lab</a>.</p></div><div class="focus">';
+  if(!weak.length) h+='<p>Every topic scored 77% or better. Use the missed-question review below and retake on a different day.</p>';
+  weak.slice(0,6).forEach(function(t){
+    var g=(window.GUIDE||{})[t.tp]||{};
+    h+='<div class="focusitem sys-'+t.sys+'"><div class="row"><b style="color:var(--ink)">'+esc(t.tp)+'</b><span class="chip sys-'+t.sys+'"><span class="dot"></span>'+SYS[t.sys].name+'</span><span class="spacer"></span><span class="muted" style="font-family:var(--mono);font-size:.85rem">'+fmtPts(t.p)+'/'+t.m+' pts</span></div>'+
+      (g.focus?'<p>'+fmt(g.focus)+'</p>':'')+(g.topics?'<div class="row" style="font-size:.92rem">'+g.topics.map(function(x){ return '<a href="index.html#topic/'+x+'">'+esc(topicName(x))+' →</a>'; }).join('')+'</div>':'')+'</div>';
+  });
+  if(weak.length>6) h+='<p class="muted">Also below 77%: '+weak.slice(6).map(function(t){return esc(t.tp);}).join(', ')+'.</p>';
+  h+='</div></section>';
+  // topic table
+  h+='<details class="panel"><summary>Every topic on this exam</summary><div class="tablewrap"><table class="topics"><tr><th>Topic</th><th>Section</th><th>Qs</th><th>Score</th></tr>'+
+     topics.sort(function(a,b){ return SYS_ORDER.indexOf(a.sys)-SYS_ORDER.indexOf(b.sys) || a.pc-b.pc; }).map(function(t){ return '<tr><td>'+esc(t.tp)+'</td><td class="sys-'+t.sys+'">'+SYS[t.sys].name+'</td><td class="num">'+t.n+'</td><td class="num" style="color:var(--'+(t.pc>=77?'good':t.pc>=50?'warn':'bad')+')">'+t.pc+'%</td></tr>'; }).join('')+
+     '</table></div></details>';
+  // difficulty & type
+  h+='<details class="panel"><summary>By difficulty and question format</summary><div class="tablewrap"><table class="topics"><tr><th>Difficulty</th><th>Score</th></tr>'+
+     [1,2,3].filter(function(d){return res.diff[d];}).map(function(d){ var x=res.diff[d]; return '<tr><td class="d'+d+'">'+DIFF[d]+'</td><td class="num">'+fmtPts(x[0])+'/'+x[1]+' · '+pct(x[0],x[1])+'%</td></tr>'; }).join('')+
+     '</table><table class="topics" style="margin-top:12px"><tr><th>Format</th><th>Score</th></tr>'+
+     Object.keys(TYPE).filter(function(t){return res.type[t];}).map(function(t){ var x=res.type[t]; return '<tr><td>'+TYPE[t].name+'</td><td class="num">'+fmtPts(x[0])+'/'+x[1]+' · '+pct(x[0],x[1])+'%</td></tr>'; }).join('')+
+     '</table></div><p class="muted" style="font-size:.9rem">If select-all-that-apply is your lowest format, you are probably over-picking: under +/− scoring, a wrong pick cancels a right one.</p></details>';
+  // missed review
+  var e=EX[id], missed=e.list.map(function(q,i){return [q,i];}).filter(function(x){ var q=x[0]; return st.done[q.id] && score(q,st.resp[q.id])<q.max; });
+  h+='<section class="panel"><h2>Review missed questions</h2>'+(missed.length?'<p class="muted">Open any question to see your answer and every rationale.</p><div class="navgrid">'+missed.map(function(x){ var p=score(x[0],st.resp[x[0].id]); return '<button data-rev="'+x[1]+'" class="'+(p>0?'part':'zero')+'">'+(x[1]+1)+'</button>'; }).join('')+'</div>':'<p>No missed questions. Nice work.</p>')+'</section>';
+  h+='<section class="panel"><h2>Progress across exams</h2>'+progressChart()+'</section>';
+  var nextId = id<EXAM_IDS.length ? id+1 : null;
+  h+='<div class="row">'+(nextId?'<button class="btn primary" id="nextExam">'+(latest(nextId)?'Retake':'Start')+' Exam '+nextId+'</button>':'')+'<button class="btn" id="retake">Retake Exam '+id+'</button></div>';
+  app.innerHTML='<div class="stack">'+h+'</div>';
+  document.getElementById('home').onclick=function(){ go({name:'home'}); };
+  document.getElementById('retake').onclick=function(){ st.resp={}; st.done={}; st.cur=0; st.active=true; save(); go({name:'exam',id:id}); };
+  var ne=document.getElementById('nextExam'); if(ne) ne.onclick=function(){ var s2=ex(nextId); if(!(s2.active && Object.keys(s2.done).length)){ s2.resp={}; s2.done={}; s2.cur=0; s2.active=true; save(); } go({name:'exam',id:nextId}); };
+  app.querySelectorAll('[data-rev]').forEach(function(b){ b.onclick=function(){ go({name:'review', id:id, i:+b.getAttribute('data-rev')}); }; });
+}
+// review mode reuses exam rendering read-only on a snapshot of the finished attempt
+var _renderExam = renderExam;
+render = (function(orig){ return function(){
+  if(view.name==='review'){
+    var st=ex(view.id); var saved={cur:st.cur, active:st.active};
+    st.cur=view.i; _renderExam();
+    st.cur=saved.cur;
+    var top=app.querySelector('.topbar .row'); top.innerHTML='<button class="btn ghost" id="toRes">← Back to results</button><span class="spacer"></span><b style="font-family:var(--display)">Exam '+view.id+' review</b><span class="muted">Question '+(view.i+1)+'</span>';
+    document.getElementById('toRes').onclick=function(){ go({name:'results',id:view.id}); };
+    var nav=app.querySelector('.navrow'); nav.innerHTML='<button class="btn" id="rb" '+(view.i===0?'disabled':'')+'>← Previous</button><span class="spacer"></span><button class="btn primary" id="rn" '+(view.i>=EX[view.id].list.length-1?'disabled':'')+'>Next →</button>';
+    document.getElementById('rb').onclick=function(){ go({name:'review',id:view.id,i:view.i-1}); };
+    document.getElementById('rn').onclick=function(){ go({name:'review',id:view.id,i:view.i+1}); };
+    var det=app.querySelector('details'); if(det) det.remove();
+    var f2=document.getElementById('finish2'); if(f2) f2.parentNode.remove();
+    linkTerms(app); return;
+  }
+  orig();
+}; })(render);
+
+/* ---------- glossary tooltips ---------- */
+var G = window.GLOSS || {}, gRe=null, gMap={};
+(function(){
+  var keys=Object.keys(G); keys.forEach(function(k){ gMap[k.toLowerCase()]=k; });
+  keys.sort(function(a,b){ return b.length-a.length; });
+  if(!keys.length) return;
+  var src = keys.map(function(k){ return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|');
+  gRe = new RegExp('(^|[^A-Za-z0-9])('+src+')(?![A-Za-z0-9])','gi');
+})();
+function linkTerms(root){
+  if(!gRe) return;
+  var scopes = root.querySelectorAll('.qcard, .focusitem');
+  scopes.forEach(function(scope){
+    var used={}, walker=document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+      var p=n.parentNode; while(p && p!==scope){ if(p.nodeName==='SELECT'||p.nodeName==='OPTION'||(p.classList&&p.classList.contains('opt')&&!p.disabled)||(p.classList&&(p.classList.contains('term')||p.classList.contains('ref')||p.classList.contains('chip')||p.classList.contains('tag')||p.classList.contains('qtype')))) return NodeFilter.FILTER_REJECT; p=p.parentNode; }
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text=node.nodeValue, out=[], last=0, m, changed=false; gRe.lastIndex=0;
+      while((m=gRe.exec(text))){
+        var term=m[2], key=gMap[term.toLowerCase()];
+        // abbreviations (contain an uppercase letter in the key beyond the first) must match case
+        if(!key){ continue; }
+        // abbreviations (two or more capitals, e.g. ALL, ICP, SpO2) must match exactly so "all" or "ms" never link
+        if(/[A-Z].*[A-Z]/.test(key) && term!==key) continue;
+        if(used[key]) continue;
+        used[key]=true; changed=true;
+        var start=m.index+m[1].length;
+        out.push(document.createTextNode(text.slice(last,start)));
+        var sp=document.createElement('span'); sp.className='term'; sp.tabIndex=0; sp.setAttribute('data-term',key); sp.textContent=term; out.push(sp);
+        last=start+term.length;
+      }
+      if(!changed) return;
+      out.push(document.createTextNode(text.slice(last)));
+      var frag=document.createDocumentFragment(); out.forEach(function(x){frag.appendChild(x);}); node.parentNode.replaceChild(frag,node);
+    });
+  });
+}
+var lastPointer='mouse', tipFor=null;
+document.addEventListener('pointerdown',function(e){ lastPointer=e.pointerType||'mouse'; if(tipFor && !(e.target.closest&&e.target.closest('.term'))) hideTip(); },true);
+function showTip(el){
+  var k=el.getAttribute('data-term'); tip.innerHTML='<b>'+esc(k)+'</b>'+esc(G[k]); tip.hidden=false; tipFor=el;
+  var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, vw=window.innerWidth;
+  var left=Math.min(Math.max(12, r.left + r.width/2 - tw/2), vw - tw - 12);
+  var top = r.top - th - 8; if(top<8) top = r.bottom + 8;
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+function hideTip(){ tip.hidden=true; tipFor=null; }
+document.addEventListener('mouseover',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(t && lastPointer==='mouse') showTip(t); });
+document.addEventListener('mouseout',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(t && lastPointer==='mouse') hideTip(); });
+document.addEventListener('focusin',function(e){ if(e.target.classList&&e.target.classList.contains('term')) showTip(e.target); });
+document.addEventListener('focusout',function(e){ if(e.target.classList&&e.target.classList.contains('term')) hideTip(); });
+document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.term'); if(!t) return;
+  if(lastPointer!=='mouse'){ e.preventDefault(); e.stopPropagation(); if(tipFor===t) hideTip(); else showTip(t); } },true);
+window.addEventListener('scroll',function(){ if(tipFor && lastPointer==='mouse') hideTip(); else if(tipFor) showTip(tipFor); },{passive:true});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') hideTip(); });
+
+render();
+})();
+
+</script>
+
